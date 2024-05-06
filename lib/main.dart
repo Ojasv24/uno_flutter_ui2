@@ -3,7 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:graphql_flutter/graphql_flutter.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:uno_flutter_ui2/client.dart';
-import 'package:uno_flutter_ui2/src/page/game_page copy.dart';
+import 'package:uno_flutter_ui2/src/page/game_page.dart';
 
 void main() {
   runApp(const ProviderScope(

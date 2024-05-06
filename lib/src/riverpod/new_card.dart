@@ -17,23 +17,5 @@ class NewCard with _$NewCard {
 }
 
 
-// class NewCard {
-//   Fragment$CardFragmnet card;
-//   (double x, double y) cardPostion;
-//   double cardRotaion;
-//   double cardHeight;
-//   bool isSelected;
-//   Key key;
-//   NewCard({
-//     required this.cardPostion,
-//     required this.card,
-//     required this.cardRotaion,
-//     required this.cardHeight,
-//     required this.isSelected,
-//     required this.key,
-//   });
-// }
-
-
 
 

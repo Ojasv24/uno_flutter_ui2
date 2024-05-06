@@ -1,22 +1,15 @@
 import 'dart:math';
-
 import 'package:fast_immutable_collections/fast_immutable_collections.dart';
 import 'package:flutter/material.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
-import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:uno_flutter_ui2/schema.graphql.dart';
 import 'package:uno_flutter_ui2/src/graphql/subscription.graphql.dart';
 import 'package:uno_flutter_ui2/src/riverpod/new_card.dart';
+import 'package:uno_flutter_ui2/src/riverpod/new_player.dart';
 
 part 'state_bloc.freezed.dart';
 part 'state_bloc.g.dart';
-
-class NewPlayer {
-  Fragment$PlayerFragment player;
-  double playerPostion;
-  NewPlayer({required this.playerPostion, required this.player});
-}
 
 @freezed
 class RoomState with _$RoomState {
@@ -35,6 +28,7 @@ class RoomState with _$RoomState {
     required int pickCount,
     required bool requireChoose,
     required bool isFirstTap,
+    required int cardOffset,
   }) = _RoomState;
 }
 
@@ -46,7 +40,7 @@ class RoomStateBloc extends _$RoomStateBloc {
   // Player Cards Orginal Values
   final playerCardHeight = 240.0;
   final double playerCardCenterX = screenHeight - 250;
-  final double playerCardCenterY = screenWidth / 2 - 80;
+  final double playerCardCenterY = screenWidth / 2 - 50;
   final offset = 50.0;
   final double playerCardRotation = 0;
   // Cetner Cards Orginal Values
@@ -67,24 +61,22 @@ class RoomStateBloc extends _$RoomStateBloc {
         cardCount: 0,
         name: '',
       ),
-      topCard: [
-        NewCard(
-          key: const Key('1'),
-          card: Fragment$CardFragmnet(
-            color: Enum$Color.RED,
-            id: '1',
-            number: '2',
-            cardType: Enum$CardType.$unknown,
-          ),
-          cardPostion: (centerCardX, centerCardY),
-          cardRotaion: 0,
-          cardHeight: centerCardHeight,
-          isSelected: false,
-        )
-      ].lock,
+      topCard: <NewCard>[].lock,
       lastColor: '',
       lastNumber: 0,
-      players: <NewPlayer>[].lock,
+      players: [
+        NewPlayer(
+          cardCount: 8,
+          playerInfo: Fragment$PlayerFragment(
+            name: '',
+            cardCount: 0,
+          ),
+          isVertical: true,
+          postion: (1080 / 2 - 50, 160),
+          key: GlobalKey(),
+          cards: <NewCard>[].lock,
+        ),
+      ].lock,
       cards: <NewCard>[].lock,
       currentPlayer: '',
       gameDirection: Enum$Direction.$unknown,
@@ -92,11 +84,11 @@ class RoomStateBloc extends _$RoomStateBloc {
       pickCount: 0,
       requireChoose: false,
       isFirstTap: false,
+      cardOffset: 0,
     );
   }
 
   void startGame() {
-    print("start");
     state = state.copyWith(
       topCard: [
         NewCard(
@@ -117,45 +109,16 @@ class RoomStateBloc extends _$RoomStateBloc {
         name: 'Ojasv',
         cardCount: 8,
       ),
+      // players: [].lock
     );
-    firstTimeSetCards();
-  }
 
-  void getCardPosition(int cardLen) {}
+    firstTimeSetCards();
+    setOtherPlayerCards(state.players[0]);
+  }
 
   void firstTimeSetCards() {
     List<NewCard> cards = [];
     const cardlen = 18;
-    List<(double, double)> cardPosList = [];
-    // if (cards.length % 2 == 0) {
-    var leftI = 1;
-    var rightI = 0;
-    print((playerCardCenterX, playerCardCenterY));
-    for (int i = 0; i < cardlen; i++) {
-      var cardPos = (0.0, 0.0);
-      if (i >= 14) {
-        if (i % 2 == 0) {
-          cardPos = (playerCardCenterX, playerCardCenterY - (offset * rightI));
-          // rightI += 1;
-        } else {
-          cardPos = (playerCardCenterX, playerCardCenterY + (offset * leftI));
-          // leftI += 1;
-        }
-      } else {
-        if (i % 2 == 0) {
-          cardPos = (playerCardCenterX, playerCardCenterY - (offset * rightI));
-          rightI += 1;
-        } else {
-          cardPos = (playerCardCenterX, playerCardCenterY + (offset * leftI));
-          leftI += 1;
-        }
-      }
-
-      cardPosList.add(cardPos);
-    }
-    // sort with second value
-    cardPosList.sort((a, b) => a.$2.compareTo(b.$2));
-    print(cardPosList);
     for (int i = 0; i < cardlen; i++) {
       cards.add(NewCard(
         key: GlobalKey(),
@@ -165,7 +128,7 @@ class RoomStateBloc extends _$RoomStateBloc {
           number: '2',
           cardType: Enum$CardType.NUMBER_CARD,
         ),
-        cardPostion: cardPosList[i],
+        cardPostion: (0, 0),
         // cardPostion: (200, 200),
         cardRotaion: 0,
         cardHeight: playerCardHeight,
@@ -175,107 +138,154 @@ class RoomStateBloc extends _$RoomStateBloc {
     state = state.copyWith(
       cards: cards.lock,
     );
-    print("called");
+    resetCardPosition();
   }
 
   void shiftLeftCards() {
-    List<NewCard> cards = [];
-    final cardlen = state.cards.length;
-    List<(double, double)> cardPosList = [];
-    print(state.cards.map((e) => print(e.cardPostion)));
-    var countOfRightCardsOnSamePostion = 0;
-    for (int i = state.cards.length - 1; i > 0; i--) {
-      if (state.cards[i].cardPostion.$2 == state.cards[i - 1].cardPostion.$2) {
-        countOfRightCardsOnSamePostion += 1;
-      } else {
-        break;
-      }
-    }
-    print(countOfRightCardsOnSamePostion);
-    cardPosList = [state.cards[0].cardPostion];
-    var indx = 1;
-    for (int i = 1; i < state.cards.length; i++) {
-      while (state.cards[i].cardPostion == state.cards[0].cardPostion) {
-        cardPosList.add(state.cards[0].cardPostion);
-        i += 1;
-        continue;
-      }
-      if (countOfRightCardsOnSamePostion != 0) {
-        cardPosList.add(state.cards[0].cardPostion);
-        countOfRightCardsOnSamePostion -= 1;
-        continue;
-      }
-      print(state.cards[i].cardPostion.$2);
-      var cardPos = (
-        state.cards[i].cardPostion.$1,
-        state.cards[i].cardPostion.$2 - (offset)
-      );
-      cardPosList.add(cardPos);
-      indx += 1;
-    }
-    List<NewCard> ncards = state.cards.toList();
-    for (int i = 0; i < cards.length; i++) {
-      ncards[i] = ncards[i].copyWith(cardPostion: cardPosList[i]);
-      // cards[i].cardPostion = cardPosList[i];
-      cards.add(cards[i]);
+    if (state.cards.length <= 15 ||
+        state.cardOffset > (state.cards.length - 15)) {
+      print("Can't shift left");
+      return;
     }
     state = state.copyWith(
-      cards: ncards.lock,
+      cardOffset: state.cardOffset + 1,
     );
-
-    print(cards.map((e) => print(e.cardPostion)));
+    restPlayerCards();
   }
 
-  void restPlayerCards() {
-    // List<NewCard> cards = [];
-    // final cardlen = state.cards.length;
-    // List<(double, double)> cardPosList = [];
-    // // if (cards.length % 2 == 0) {
-    // var leftI = 1;
-    // var rightI = 0;
-    // for (int i = 0; i < state.cards.length; i++) {
-    //   var cardPos = (0.0, 0.0);
-    //   if (i % 2 == 0) {
-    //     cardPos = (playerCardCenterX, playerCardCenterY - (offset * rightI));
-    //     rightI += 1;
-    //   } else {
-    //     cardPos = (playerCardCenterX, playerCardCenterY + (offset * leftI));
-    //     leftI += 1;
-    //   }
-    //   cardPosList.add(cardPos);
-    // }
-    // // sort with second value
-    // cardPosList.sort((a, b) => a.$2.compareTo(b.$2));
-    // cards = state.cards.toList();
-    // for (int i = 0; i < state.cards.length; i++) {
-    //   // state.cards[i].cardPostion = cardPosList[i];
-    //   // state.cards[i].cardRotaion = playerCardRotation;
-    //   // state.cards[i].cardHeight = playerCardHeight;
-    //   // state.cards[i].isSelected = false;
+  void shiftRightCards() {
+    if (state.cards.length <= 15 || state.cardOffset == 0) {
+      print("Can't shift right");
+      return;
+    }
+    state = state.copyWith(
+      cardOffset: state.cardOffset - 1,
+    );
+    restPlayerCards();
+  }
 
-    //   cards[i] = state.cards[i].copyWith(
-    //     cardPostion: cardPosList[i],
-    //     cardRotaion: playerCardRotation,
-    //     cardHeight: playerCardHeight,
-    //     isSelected: false,
-    //   );
+  void setOtherPlayerCards(NewPlayer player) {
+    final players = state.players.remove(player);
+    final cardsLen = player.cardCount;
+    print(cardsLen);
+    final List<(double, double)> cardPos = [];
+    var startCardPos = (0.0, 0.0);
+    if (player.isVertical) {
+      startCardPos = (
+        player.postion.$1 - (cardsLen / 2) * (offset - 10),
+        player.postion.$2
+      );
+      for (int i = 0; i < cardsLen; i++) {
+        cardPos.add((startCardPos.$1 + i * (offset - 10), startCardPos.$2));
+      }
+    } else {
+      startCardPos = (
+        player.postion.$1,
+        player.postion.$2 + (cardsLen / 2) * (offset - 20)
+      );
+      for (int i = 0; i < cardsLen; i++) {
+        cardPos.add((startCardPos.$1, startCardPos.$2 + i * (offset - 20)));
+      }
+    }
+    List<NewCard> cards = [];
+    if (player.cards.isEmpty) {
+      for (int i = 0; i < cardsLen; i++) {
+        cards.add(NewCard(
+          key: GlobalKey(),
+          card: Fragment$CardFragmnet(
+            color: Enum$Color.BLUE,
+            id: i.toString(),
+            number: '5',
+            cardType: Enum$CardType.NUMBER_CARD,
+          ),
+          cardPostion: cardPos[i],
+          // cardPostion: (200, 200),
+          cardRotaion: player.isVertical ? 0.25 : 0,
+          cardHeight: 190,
+          isSelected: false,
+        ));
+      }
+    } else {
+      for (int i = 0; i < cardsLen; i++) {
+        cards.add(player.cards[i].copyWith(
+          cardPostion: cardPos[i],
+        ));
+      }
+    }
+    player = player.copyWith(
+      cards: cards.lock,
+    );
 
-    //   cards.add(state.cards[i]);
-    // }
+    state = state.copyWith(players: players.add(player));
+  }
 
-    // state = state.copyWith(
-    //   cards: cards.lock,
-    //   isFirstTap: false,
-    // );
+  void removeCardsForOtherPlayer(NewPlayer player, Key key) {
+    final card = player.cards.where((element) => element.key == key).first;
+    final newPlayers = state.players.remove(player);
+    final updatePlayer = player.copyWith(
+        cards: player.cards.remove(card), cardCount: player.cardCount - 1);
 
+    state = state.copyWith(
+      players: newPlayers.add(updatePlayer),
+      topCard: state.topCard.add(
+        card.copyWith(
+            isSelected: false,
+            cardRotaion: atan((centerCardY - card.cardPostion.$2) /
+                    (centerCardX - card.cardPostion.$1) *
+                    -0.05) *
+                0.25,
+            cardPostion: (centerCardX + Random().nextInt(30), centerCardY),
+            cardHeight: centerCardHeight,
+            card: Fragment$CardFragmnet(
+              color: Enum$Color.GREEN,
+              id: card.card.id,
+              number: card.card.number,
+              cardType: Enum$CardType.NUMBER_CARD,
+            )),
+      ),
+    );
+    // print(state.players[0].cards.length);
+    setOtherPlayerCards(updatePlayer);
+  }
+
+  void resetCardPosition() {
     final cardLen = state.cards.length;
-    final startCardPos =
-        (playerCardCenterX - (cardLen / 2) * offset, playerCardCenterY);
+    final startCardPos = cardLen <= 15
+        ? (playerCardCenterX, playerCardCenterY - (cardLen / 2) * offset)
+        : (playerCardCenterX, playerCardCenterY - (15 / 2) * offset);
+    final endCardPos = (startCardPos.$1, startCardPos.$2 + (offset * 14));
+
+    final noOfCardOverLapFromStart = cardLen - 15 - state.cardOffset;
+    final noOfCardOverLapFromEnd = state.cardOffset;
+    final cardPos = [];
+
+    for (int i = 0; i < noOfCardOverLapFromStart; i++) {
+      cardPos.add((startCardPos.$1, startCardPos.$2));
+    }
+
+    for (int i = 0;
+        i < cardLen - noOfCardOverLapFromStart - noOfCardOverLapFromEnd;
+        i++) {
+      cardPos.add((startCardPos.$1, startCardPos.$2 + (offset * i)));
+    }
+
+    for (int i = 0; i < noOfCardOverLapFromEnd; i++) {
+      cardPos.add((endCardPos.$1, endCardPos.$2));
+    }
 
     state = state.copyWith(
       cards: state.cards
-          .map((e) => e.copyWith(
-              cardPostion: startCardPos,
+          .mapIndexedAndLast((index, item, isLast) =>
+              item.copyWith(cardPostion: cardPos[index]))
+          .toIList(),
+    );
+  }
+
+  void restPlayerCards() {
+    resetCardPosition();
+    state = state.copyWith(
+      cards: state.cards
+          .mapIndexedAndLast((e, i, l) => i.copyWith(
               cardRotaion: playerCardRotation,
               cardHeight: playerCardHeight,
               isSelected: false))
@@ -286,47 +296,8 @@ class RoomStateBloc extends _$RoomStateBloc {
 
   void removeCard(Key key) {
     final card = state.cards.where((element) => element.key == key).first;
-    // var newCardsList =
-    //     state.cards.where((element) => element.key != key).toList();
-
-    var newCardsList = state.cards.remove(card);
-
-    var topCardList = state.topCard;
-    // List<NewCard> newTopCardList = [...state.topCard, card];
-
-    newCardsList.where((element) => element.key == card.key).first.copyWith(
-        cardRotaion: atan((centerCardY - card.cardPostion.$2) /
-            (centerCardX - card.cardPostion.$1) *
-            -0.05),
-        cardPostion: (centerCardX + Random().nextInt(30), centerCardY),
-        cardHeight: centerCardHeight,
-        isSelected: true);
-
-    // newTopCardList
-    //         .where((element) => element.key == card.key)
-    //         .first
-    //         .cardRotaion =
-    //     atan((centerCardY - card.cardPostion.$2) /
-    //         (centerCardX - card.cardPostion.$1) *
-    //         -0.05);
-
-    // newTopCardList
-    //     .where((element) => element.key == card.key)
-    //     .first
-    //     .cardPostion = (centerCardX + Random().nextInt(30), centerCardY);
-
-    // newTopCardList
-    //     .where((element) => element.key == card.key)
-    //     .first
-    //     .cardHeight = centerCardHeight;
-
-    // newTopCardList
-    //     .where((element) => element.key == card.key)
-    //     .first
-    //     .isSelected = true;
-
     state = state.copyWith(
-      topCard: topCardList.add(card.copyWith(
+      topCard: state.topCard.add(card.copyWith(
         isSelected: false,
         cardRotaion: atan((centerCardY - card.cardPostion.$2) /
             (centerCardX - card.cardPostion.$1) *
@@ -340,69 +311,32 @@ class RoomStateBloc extends _$RoomStateBloc {
   }
 
   void makeBigForSelection(Key key) {
-    NewCard centerCard;
-    NewCard leftCard;
-    NewCard rightCard;
-    var cards = state.cards.toList();
+    final card = state.cards.where((element) => element.key == key).first;
+    final cards = state.cards.toList();
+
     for (int i = 0; i < cards.length; i++) {
       if (cards[i].key == key) {
-        centerCard = cards[i];
-        if (i != 0) {
-          leftCard = cards[i - 1];
-          // cards[i - 1].cardHeight = 280;
-          // cards[i - 1].cardPostion =
-          //     (leftCard.cardPostion.$1 - 80, leftCard.cardPostion.$2 - 30);
-          // cards[i - 1].cardRotaion =
-          //     cards[i - 1].cardRotaion - 0.03;
-
-          leftCard = cards[i - 1].copyWith(
-            cardHeight: 280,
-            cardPostion: (
-              leftCard.cardPostion.$1 - 80,
-              leftCard.cardPostion.$2 - 30
-            ),
-            cardRotaion: cards[i - 1].cardRotaion - 0.03,
-          );
-        }
-        if (i != cards.length - 1 && (i == i - 1 || cards.length == 2)) {
-          rightCard = cards[i + 1];
-          // cards[i + 1].cardHeight = 280;
-          // state.cards[i + 1].cardPostion =
-          //     (rightCard.cardPostion.$1 - 30, rightCard.cardPostion.$2 + 50);
-          // state.cards[i + 1].cardRotaion =
-          //     state.cards[i + 1].cardRotaion + 0.03;
-
-          cards[i + 1] = cards[i + 1].copyWith(
-            cardHeight: 280,
-            cardPostion: (
-              rightCard.cardPostion.$1 - 30,
-              rightCard.cardPostion.$2 + 50
-            ),
-            cardRotaion: cards[i + 1].cardRotaion + 0.03,
-          );
-        }
-        var card = cards[i];
-        // state.cards[i].cardHeight = 300;
-        // state.cards[i].cardPostion =
-        //     (card.cardPostion.$1 - 200, card.cardPostion.$2);
-        // state.cards[i].cardHeight = 300;
-        // state.cards[i].isSelected = true;
-
         cards[i] = cards[i].copyWith(
           cardHeight: 300,
           cardPostion: (card.cardPostion.$1 - 200, card.cardPostion.$2),
           isSelected: true,
         );
+        if (i != 0) {
+          cards[i - 1] = cards[i - 1].copyWith(
+            cardHeight: 280,
+            cardPostion: (
+              cards[i - 1].cardPostion.$1 - 80,
+              cards[i - 1].cardPostion.$2 - 30
+            ),
+            cardRotaion: cards[i - 1].cardRotaion - 0.03,
+          );
+        }
+
+        state = state.copyWith(
+          cards: cards.lock,
+          isFirstTap: true,
+        );
       }
     }
-    state = state.copyWith(
-      cards: cards.lock,
-      isFirstTap: true,
-    );
-    // state = state.copyWith(
-    //   cards: [
-
-    //   ],
-    // );
   }
 }

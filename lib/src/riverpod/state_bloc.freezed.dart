@@ -31,6 +31,7 @@ mixin _$RoomState {
   int get pickCount => throw _privateConstructorUsedError;
   bool get requireChoose => throw _privateConstructorUsedError;
   bool get isFirstTap => throw _privateConstructorUsedError;
+  int get cardOffset => throw _privateConstructorUsedError;
 
   @JsonKey(ignore: true)
   $RoomStateCopyWith<RoomState> get copyWith =>
@@ -56,7 +57,8 @@ abstract class $RoomStateCopyWith<$Res> {
       IList<Fragment$CardFragmnet> validmoves,
       int pickCount,
       bool requireChoose,
-      bool isFirstTap});
+      bool isFirstTap,
+      int cardOffset});
 }
 
 /// @nodoc
@@ -86,6 +88,7 @@ class _$RoomStateCopyWithImpl<$Res, $Val extends RoomState>
     Object? pickCount = null,
     Object? requireChoose = null,
     Object? isFirstTap = null,
+    Object? cardOffset = null,
   }) {
     return _then(_value.copyWith(
       id: null == id
@@ -144,6 +147,10 @@ class _$RoomStateCopyWithImpl<$Res, $Val extends RoomState>
           ? _value.isFirstTap
           : isFirstTap // ignore: cast_nullable_to_non_nullable
               as bool,
+      cardOffset: null == cardOffset
+          ? _value.cardOffset
+          : cardOffset // ignore: cast_nullable_to_non_nullable
+              as int,
     ) as $Val);
   }
 }
@@ -170,7 +177,8 @@ abstract class _$$RoomStateImplCopyWith<$Res>
       IList<Fragment$CardFragmnet> validmoves,
       int pickCount,
       bool requireChoose,
-      bool isFirstTap});
+      bool isFirstTap,
+      int cardOffset});
 }
 
 /// @nodoc
@@ -198,6 +206,7 @@ class __$$RoomStateImplCopyWithImpl<$Res>
     Object? pickCount = null,
     Object? requireChoose = null,
     Object? isFirstTap = null,
+    Object? cardOffset = null,
   }) {
     return _then(_$RoomStateImpl(
       id: null == id
@@ -256,6 +265,10 @@ class __$$RoomStateImplCopyWithImpl<$Res>
           ? _value.isFirstTap
           : isFirstTap // ignore: cast_nullable_to_non_nullable
               as bool,
+      cardOffset: null == cardOffset
+          ? _value.cardOffset
+          : cardOffset // ignore: cast_nullable_to_non_nullable
+              as int,
     ));
   }
 }
@@ -277,7 +290,8 @@ class _$RoomStateImpl implements _RoomState {
       required this.validmoves,
       required this.pickCount,
       required this.requireChoose,
-      required this.isFirstTap});
+      required this.isFirstTap,
+      required this.cardOffset});
 
   @override
   final String id;
@@ -307,10 +321,12 @@ class _$RoomStateImpl implements _RoomState {
   final bool requireChoose;
   @override
   final bool isFirstTap;
+  @override
+  final int cardOffset;
 
   @override
   String toString() {
-    return 'RoomState(id: $id, playerName: $playerName, winnerName: $winnerName, topCard: $topCard, lastColor: $lastColor, lastNumber: $lastNumber, players: $players, cards: $cards, currentPlayer: $currentPlayer, gameDirection: $gameDirection, validmoves: $validmoves, pickCount: $pickCount, requireChoose: $requireChoose, isFirstTap: $isFirstTap)';
+    return 'RoomState(id: $id, playerName: $playerName, winnerName: $winnerName, topCard: $topCard, lastColor: $lastColor, lastNumber: $lastNumber, players: $players, cards: $cards, currentPlayer: $currentPlayer, gameDirection: $gameDirection, validmoves: $validmoves, pickCount: $pickCount, requireChoose: $requireChoose, isFirstTap: $isFirstTap, cardOffset: $cardOffset)';
   }
 
   @override
@@ -341,7 +357,9 @@ class _$RoomStateImpl implements _RoomState {
             (identical(other.requireChoose, requireChoose) ||
                 other.requireChoose == requireChoose) &&
             (identical(other.isFirstTap, isFirstTap) ||
-                other.isFirstTap == isFirstTap));
+                other.isFirstTap == isFirstTap) &&
+            (identical(other.cardOffset, cardOffset) ||
+                other.cardOffset == cardOffset));
   }
 
   @override
@@ -360,7 +378,8 @@ class _$RoomStateImpl implements _RoomState {
       const DeepCollectionEquality().hash(validmoves),
       pickCount,
       requireChoose,
-      isFirstTap);
+      isFirstTap,
+      cardOffset);
 
   @JsonKey(ignore: true)
   @override
@@ -384,7 +403,8 @@ abstract class _RoomState implements RoomState {
       required final IList<Fragment$CardFragmnet> validmoves,
       required final int pickCount,
       required final bool requireChoose,
-      required final bool isFirstTap}) = _$RoomStateImpl;
+      required final bool isFirstTap,
+      required final int cardOffset}) = _$RoomStateImpl;
 
   @override
   String get id;
@@ -414,6 +434,8 @@ abstract class _RoomState implements RoomState {
   bool get requireChoose;
   @override
   bool get isFirstTap;
+  @override
+  int get cardOffset;
   @override
   @JsonKey(ignore: true)
   _$$RoomStateImplCopyWith<_$RoomStateImpl> get copyWith =>

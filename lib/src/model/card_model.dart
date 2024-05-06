@@ -97,10 +97,14 @@ class UnoCardModel extends StatelessWidget {
                             padding: EdgeInsets.only(
                                 bottom: padding, right: padding),
                             child: card.cardType != Enum$CardType.CHOOSE_COLOR
-                                ? getCardIcon(
-                                    card,
-                                    textSize,
-                                    card.number,
+                                ? Transform.flip(
+                                    flipY: true,
+                                    flipX: true,
+                                    child: getCardIcon(
+                                      card,
+                                      textSize,
+                                      card.number,
+                                    ),
                                   )
                                 : const SizedBox(
                                     height: 10,
