@@ -18,10 +18,13 @@ final _privateConstructorUsedError = UnsupportedError(
 mixin _$NewPlayer {
   Fragment$PlayerFragment get playerInfo => throw _privateConstructorUsedError;
   (double, double) get postion => throw _privateConstructorUsedError;
+  ({double height, double left, double top, double width}) get whiteBoxSize =>
+      throw _privateConstructorUsedError;
   int get cardCount => throw _privateConstructorUsedError;
   IList<NewCard> get cards => throw _privateConstructorUsedError;
   bool get isVertical => throw _privateConstructorUsedError;
   Key get key => throw _privateConstructorUsedError;
+  double get cardHeight => throw _privateConstructorUsedError;
 
   @JsonKey(ignore: true)
   $NewPlayerCopyWith<NewPlayer> get copyWith =>
@@ -36,10 +39,12 @@ abstract class $NewPlayerCopyWith<$Res> {
   $Res call(
       {Fragment$PlayerFragment playerInfo,
       (double, double) postion,
+      ({double height, double left, double top, double width}) whiteBoxSize,
       int cardCount,
       IList<NewCard> cards,
       bool isVertical,
-      Key key});
+      Key key,
+      double cardHeight});
 }
 
 /// @nodoc
@@ -57,10 +62,12 @@ class _$NewPlayerCopyWithImpl<$Res, $Val extends NewPlayer>
   $Res call({
     Object? playerInfo = null,
     Object? postion = null,
+    Object? whiteBoxSize = null,
     Object? cardCount = null,
     Object? cards = null,
     Object? isVertical = null,
     Object? key = null,
+    Object? cardHeight = null,
   }) {
     return _then(_value.copyWith(
       playerInfo: null == playerInfo
@@ -71,6 +78,10 @@ class _$NewPlayerCopyWithImpl<$Res, $Val extends NewPlayer>
           ? _value.postion
           : postion // ignore: cast_nullable_to_non_nullable
               as (double, double),
+      whiteBoxSize: null == whiteBoxSize
+          ? _value.whiteBoxSize
+          : whiteBoxSize // ignore: cast_nullable_to_non_nullable
+              as ({double height, double left, double top, double width}),
       cardCount: null == cardCount
           ? _value.cardCount
           : cardCount // ignore: cast_nullable_to_non_nullable
@@ -87,6 +98,10 @@ class _$NewPlayerCopyWithImpl<$Res, $Val extends NewPlayer>
           ? _value.key
           : key // ignore: cast_nullable_to_non_nullable
               as Key,
+      cardHeight: null == cardHeight
+          ? _value.cardHeight
+          : cardHeight // ignore: cast_nullable_to_non_nullable
+              as double,
     ) as $Val);
   }
 }
@@ -102,10 +117,12 @@ abstract class _$$NewPlayerImplCopyWith<$Res>
   $Res call(
       {Fragment$PlayerFragment playerInfo,
       (double, double) postion,
+      ({double height, double left, double top, double width}) whiteBoxSize,
       int cardCount,
       IList<NewCard> cards,
       bool isVertical,
-      Key key});
+      Key key,
+      double cardHeight});
 }
 
 /// @nodoc
@@ -121,10 +138,12 @@ class __$$NewPlayerImplCopyWithImpl<$Res>
   $Res call({
     Object? playerInfo = null,
     Object? postion = null,
+    Object? whiteBoxSize = null,
     Object? cardCount = null,
     Object? cards = null,
     Object? isVertical = null,
     Object? key = null,
+    Object? cardHeight = null,
   }) {
     return _then(_$NewPlayerImpl(
       playerInfo: null == playerInfo
@@ -135,6 +154,10 @@ class __$$NewPlayerImplCopyWithImpl<$Res>
           ? _value.postion
           : postion // ignore: cast_nullable_to_non_nullable
               as (double, double),
+      whiteBoxSize: null == whiteBoxSize
+          ? _value.whiteBoxSize
+          : whiteBoxSize // ignore: cast_nullable_to_non_nullable
+              as ({double height, double left, double top, double width}),
       cardCount: null == cardCount
           ? _value.cardCount
           : cardCount // ignore: cast_nullable_to_non_nullable
@@ -151,6 +174,10 @@ class __$$NewPlayerImplCopyWithImpl<$Res>
           ? _value.key
           : key // ignore: cast_nullable_to_non_nullable
               as Key,
+      cardHeight: null == cardHeight
+          ? _value.cardHeight
+          : cardHeight // ignore: cast_nullable_to_non_nullable
+              as double,
     ));
   }
 }
@@ -161,15 +188,19 @@ class _$NewPlayerImpl implements _NewPlayer {
   _$NewPlayerImpl(
       {required this.playerInfo,
       required this.postion,
+      required this.whiteBoxSize,
       required this.cardCount,
       required this.cards,
       required this.isVertical,
-      required this.key});
+      required this.key,
+      required this.cardHeight});
 
   @override
   final Fragment$PlayerFragment playerInfo;
   @override
   final (double, double) postion;
+  @override
+  final ({double height, double left, double top, double width}) whiteBoxSize;
   @override
   final int cardCount;
   @override
@@ -178,10 +209,12 @@ class _$NewPlayerImpl implements _NewPlayer {
   final bool isVertical;
   @override
   final Key key;
+  @override
+  final double cardHeight;
 
   @override
   String toString() {
-    return 'NewPlayer(playerInfo: $playerInfo, postion: $postion, cardCount: $cardCount, cards: $cards, isVertical: $isVertical, key: $key)';
+    return 'NewPlayer(playerInfo: $playerInfo, postion: $postion, whiteBoxSize: $whiteBoxSize, cardCount: $cardCount, cards: $cards, isVertical: $isVertical, key: $key, cardHeight: $cardHeight)';
   }
 
   @override
@@ -192,17 +225,29 @@ class _$NewPlayerImpl implements _NewPlayer {
             (identical(other.playerInfo, playerInfo) ||
                 other.playerInfo == playerInfo) &&
             (identical(other.postion, postion) || other.postion == postion) &&
+            (identical(other.whiteBoxSize, whiteBoxSize) ||
+                other.whiteBoxSize == whiteBoxSize) &&
             (identical(other.cardCount, cardCount) ||
                 other.cardCount == cardCount) &&
             const DeepCollectionEquality().equals(other.cards, cards) &&
             (identical(other.isVertical, isVertical) ||
                 other.isVertical == isVertical) &&
-            (identical(other.key, key) || other.key == key));
+            (identical(other.key, key) || other.key == key) &&
+            (identical(other.cardHeight, cardHeight) ||
+                other.cardHeight == cardHeight));
   }
 
   @override
-  int get hashCode => Object.hash(runtimeType, playerInfo, postion, cardCount,
-      const DeepCollectionEquality().hash(cards), isVertical, key);
+  int get hashCode => Object.hash(
+      runtimeType,
+      playerInfo,
+      postion,
+      whiteBoxSize,
+      cardCount,
+      const DeepCollectionEquality().hash(cards),
+      isVertical,
+      key,
+      cardHeight);
 
   @JsonKey(ignore: true)
   @override
@@ -215,15 +260,24 @@ abstract class _NewPlayer implements NewPlayer {
   factory _NewPlayer(
       {required final Fragment$PlayerFragment playerInfo,
       required final (double, double) postion,
+      required final ({
+        double height,
+        double left,
+        double top,
+        double width
+      }) whiteBoxSize,
       required final int cardCount,
       required final IList<NewCard> cards,
       required final bool isVertical,
-      required final Key key}) = _$NewPlayerImpl;
+      required final Key key,
+      required final double cardHeight}) = _$NewPlayerImpl;
 
   @override
   Fragment$PlayerFragment get playerInfo;
   @override
   (double, double) get postion;
+  @override
+  ({double height, double left, double top, double width}) get whiteBoxSize;
   @override
   int get cardCount;
   @override
@@ -232,6 +286,8 @@ abstract class _NewPlayer implements NewPlayer {
   bool get isVertical;
   @override
   Key get key;
+  @override
+  double get cardHeight;
   @override
   @JsonKey(ignore: true)
   _$$NewPlayerImplCopyWith<_$NewPlayerImpl> get copyWith =>

@@ -11,9 +11,16 @@ class NewPlayer with _$NewPlayer {
   factory NewPlayer({
     required Fragment$PlayerFragment playerInfo,
     required (double, double) postion,
+    required ({
+      double width,
+      double height,
+      double top,
+      double left
+    }) whiteBoxSize,
     required int cardCount,
     required IList<NewCard> cards,
     required bool isVertical,
     required Key key,
+    required double cardHeight,
   }) = _NewPlayer;
 }

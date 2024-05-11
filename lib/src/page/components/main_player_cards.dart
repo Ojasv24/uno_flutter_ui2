@@ -25,7 +25,6 @@ List<Widget> getMainPlayerCards(WidgetRef ref) {
             return UnoCardModel(
               card: state.cards[i].card,
               onPressed: () {
-                print("HI");
                 final card = state.cards[i];
                 if (!state.isFirstTap) {
                   stateNotifier.makeBigForSelection(card.key);
@@ -37,10 +36,6 @@ List<Widget> getMainPlayerCards(WidgetRef ref) {
                   stateNotifier.restPlayerCards();
                   stateNotifier.makeBigForSelection(card.key);
                 }
-                print(MediaQuery.of(context).size.height);
-                print(state.cards[i].cardHeight);
-                print(constraints.maxHeight);
-                // stateNotifier.makeBigForSelection(card.key);
               },
               height: constraints.maxHeight,
             );
