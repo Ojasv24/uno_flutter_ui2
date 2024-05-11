@@ -70,26 +70,11 @@ class Gamepage extends HookConsumerWidget {
                             number: '2',
                             cardType: Enum$CardType.NUMBER_CARD,
                           ),
-                          height: 220,
+                          height: 200,
+                          width: 120,
                         ),
                       ),
                     ),
-                  ),
-                  Positioned(
-                    top: 1080 - 500,
-                    left: 100,
-                    child: Transform.rotate(
-                        angle: 0,
-                        child: Container(
-                          color: Colors.red,
-                          width: 100,
-                          height: 100,
-                        )),
-                  ),
-                  Container(
-                    color: Colors.red,
-                    width: 100,
-                    height: 100,
                   ),
                   ...getCenterCards(ref),
                   ...getMainPlayerCards(ref),

@@ -6,7 +6,7 @@ part of 'state_bloc.dart';
 // RiverpodGenerator
 // **************************************************************************
 
-String _$roomStateBlocHash() => r'b58daa91bd0c49cbdfd690884129ecf9d8dd76e8';
+String _$roomStateBlocHash() => r'9335eb934fb3a0603a031e57d5428366c276edd8';
 
 /// See also [RoomStateBloc].
 @ProviderFor(RoomStateBloc)

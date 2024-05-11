@@ -20,6 +20,7 @@ mixin _$NewCard {
   (double, double) get cardPostion => throw _privateConstructorUsedError;
   double get cardRotaion => throw _privateConstructorUsedError;
   double get cardHeight => throw _privateConstructorUsedError;
+  double get cardWidth => throw _privateConstructorUsedError;
   bool get isSelected => throw _privateConstructorUsedError;
   Key get key => throw _privateConstructorUsedError;
 
@@ -37,6 +38,7 @@ abstract class $NewCardCopyWith<$Res> {
       (double, double) cardPostion,
       double cardRotaion,
       double cardHeight,
+      double cardWidth,
       bool isSelected,
       Key key});
 }
@@ -58,6 +60,7 @@ class _$NewCardCopyWithImpl<$Res, $Val extends NewCard>
     Object? cardPostion = null,
     Object? cardRotaion = null,
     Object? cardHeight = null,
+    Object? cardWidth = null,
     Object? isSelected = null,
     Object? key = null,
   }) {
@@ -77,6 +80,10 @@ class _$NewCardCopyWithImpl<$Res, $Val extends NewCard>
       cardHeight: null == cardHeight
           ? _value.cardHeight
           : cardHeight // ignore: cast_nullable_to_non_nullable
+              as double,
+      cardWidth: null == cardWidth
+          ? _value.cardWidth
+          : cardWidth // ignore: cast_nullable_to_non_nullable
               as double,
       isSelected: null == isSelected
           ? _value.isSelected
@@ -102,6 +109,7 @@ abstract class _$$NewCardImplCopyWith<$Res> implements $NewCardCopyWith<$Res> {
       (double, double) cardPostion,
       double cardRotaion,
       double cardHeight,
+      double cardWidth,
       bool isSelected,
       Key key});
 }
@@ -121,6 +129,7 @@ class __$$NewCardImplCopyWithImpl<$Res>
     Object? cardPostion = null,
     Object? cardRotaion = null,
     Object? cardHeight = null,
+    Object? cardWidth = null,
     Object? isSelected = null,
     Object? key = null,
   }) {
@@ -140,6 +149,10 @@ class __$$NewCardImplCopyWithImpl<$Res>
       cardHeight: null == cardHeight
           ? _value.cardHeight
           : cardHeight // ignore: cast_nullable_to_non_nullable
+              as double,
+      cardWidth: null == cardWidth
+          ? _value.cardWidth
+          : cardWidth // ignore: cast_nullable_to_non_nullable
               as double,
       isSelected: null == isSelected
           ? _value.isSelected
@@ -161,6 +174,7 @@ class _$NewCardImpl implements _NewCard {
       required this.cardPostion,
       required this.cardRotaion,
       required this.cardHeight,
+      required this.cardWidth,
       required this.isSelected,
       required this.key});
 
@@ -173,13 +187,15 @@ class _$NewCardImpl implements _NewCard {
   @override
   final double cardHeight;
   @override
+  final double cardWidth;
+  @override
   final bool isSelected;
   @override
   final Key key;
 
   @override
   String toString() {
-    return 'NewCard(card: $card, cardPostion: $cardPostion, cardRotaion: $cardRotaion, cardHeight: $cardHeight, isSelected: $isSelected, key: $key)';
+    return 'NewCard(card: $card, cardPostion: $cardPostion, cardRotaion: $cardRotaion, cardHeight: $cardHeight, cardWidth: $cardWidth, isSelected: $isSelected, key: $key)';
   }
 
   @override
@@ -194,14 +210,16 @@ class _$NewCardImpl implements _NewCard {
                 other.cardRotaion == cardRotaion) &&
             (identical(other.cardHeight, cardHeight) ||
                 other.cardHeight == cardHeight) &&
+            (identical(other.cardWidth, cardWidth) ||
+                other.cardWidth == cardWidth) &&
             (identical(other.isSelected, isSelected) ||
                 other.isSelected == isSelected) &&
             (identical(other.key, key) || other.key == key));
   }
 
   @override
-  int get hashCode => Object.hash(
-      runtimeType, card, cardPostion, cardRotaion, cardHeight, isSelected, key);
+  int get hashCode => Object.hash(runtimeType, card, cardPostion, cardRotaion,
+      cardHeight, cardWidth, isSelected, key);
 
   @JsonKey(ignore: true)
   @override
@@ -216,6 +234,7 @@ abstract class _NewCard implements NewCard {
       required final (double, double) cardPostion,
       required final double cardRotaion,
       required final double cardHeight,
+      required final double cardWidth,
       required final bool isSelected,
       required final Key key}) = _$NewCardImpl;
 
@@ -227,6 +246,8 @@ abstract class _NewCard implements NewCard {
   double get cardRotaion;
   @override
   double get cardHeight;
+  @override
+  double get cardWidth;
   @override
   bool get isSelected;
   @override

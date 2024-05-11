@@ -28,7 +28,7 @@ List<Widget> showOtherPlayer(WidgetRef ref, NewPlayer player) {
     playerWidget.add(AnimatedPositioned(
         key: player.cards[i].key,
         height: player.cards[i].cardHeight,
-        width: player.cards[i].cardHeight / 1.8,
+        width:  player.cards[i].cardWidth,
         duration: const Duration(milliseconds: 500),
         top: (player.cards[i].cardPostion.$1),
         left: (player.cards[i].cardPostion.$2),
@@ -46,6 +46,7 @@ List<Widget> showOtherPlayer(WidgetRef ref, NewPlayer player) {
                       player, player.cards[i].key);
                 },
                 height: constraints.maxHeight,
+                width: constraints.maxWidth,
               );
             },
           ),

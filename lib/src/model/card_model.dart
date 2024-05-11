@@ -13,12 +13,14 @@ class UnoCardModel extends StatelessWidget {
       required this.card,
       required this.height,
       this.onPressed,
-      this.bordercolor})
+      this.bordercolor,
+      required this.width})
       : super(
           key: key,
         );
   final Fragment$CardFragmnet card;
   final double height;
+  final double width;
   final VoidCallback? onPressed;
   final Color? bordercolor;
 
@@ -29,7 +31,7 @@ class UnoCardModel extends StatelessWidget {
     final color = unoColors[card.color];
     return SizedBox(
       height: height,
-      width: height / 1.8,
+      width: width,
       child: Material(
         color: Colors.transparent,
         child: InkWell(

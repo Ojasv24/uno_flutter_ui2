@@ -11,7 +11,7 @@ List<Widget> getMainPlayerCards(WidgetRef ref) {
     cardList.add(AnimatedPositioned(
       key: state.cards[i].key,
       height: state.cards[i].cardHeight,
-      width: state.cards[i].cardHeight / 1.8,
+      width: state.cards[i].cardWidth,
       duration: const Duration(milliseconds: 500),
       top: (state.cards[i].cardPostion.$1),
       left: (state.cards[i].cardPostion.$2),
@@ -38,6 +38,7 @@ List<Widget> getMainPlayerCards(WidgetRef ref) {
                 }
               },
               height: constraints.maxHeight,
+              width: constraints.maxWidth,
             );
           },
         ),

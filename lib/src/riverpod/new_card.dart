@@ -11,6 +11,7 @@ class NewCard with _$NewCard {
     required (double x, double y) cardPostion,
     required double cardRotaion,
     required double cardHeight,
+    required double cardWidth,
     required bool isSelected,
     required Key key,
   }) = _NewCard;

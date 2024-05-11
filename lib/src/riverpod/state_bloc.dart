@@ -10,6 +10,9 @@ import 'package:uno_flutter_ui2/src/riverpod/constants/screen_constants.dart';
 import 'package:uno_flutter_ui2/src/riverpod/new_card.dart';
 import 'package:uno_flutter_ui2/src/riverpod/new_player.dart';
 
+import 'constants/center_cards_constants.dart';
+import 'constants/main_player_cards_constants.dart';
+
 part 'state_bloc.freezed.dart';
 part 'state_bloc.g.dart';
 
@@ -36,17 +39,6 @@ class RoomState with _$RoomState {
 
 @riverpod
 class RoomStateBloc extends _$RoomStateBloc {
-  // Player Cards Orginal Values
-  final playerCardHeight = 240.0;
-  final double playerCardCenterX = screenHeight - 250;
-  final double playerCardCenterY = screenWidth / 2 - 50;
-  final offset = 50.0;
-  final double playerCardRotation = 0;
-  // Cetner Cards Orginal Values
-  final centerCardHeight = 220.0;
-  final centerCardY = screenWidth / 2 - 130;
-  final centerCardX = screenHeight / 2 - 150;
-
   @override
   RoomState build() {
     // startGame();
@@ -89,6 +81,7 @@ class RoomStateBloc extends _$RoomStateBloc {
           cardPostion: (centerCardX, centerCardY),
           cardRotaion: 0.25,
           cardHeight: centerCardHeight,
+          cardWidth: centerCardWidth,
           isSelected: false,
         )
       ].lock,
@@ -101,9 +94,9 @@ class RoomStateBloc extends _$RoomStateBloc {
 
     firstTimeSetCards();
     var players = state.players.toList();
-
-    for (int i = 0; i < 1; i++) {
-      final pos = twoPlayerPostitons[i];
+    var noOfPlayers = fivePlayerPostitons;
+    for (int i = 0; i < noOfPlayers.length; i++) {
+      final pos = noOfPlayers[i];
       players.add(
         NewPlayer(
           cardCount: 8,
@@ -122,11 +115,11 @@ class RoomStateBloc extends _$RoomStateBloc {
           postion: pos.isVertical
               ? (
                   (pos.top + pos.height / 2) - (pos.cardHeight * 0.66 / 1.8),
-                  160
+                  pos.isLeft ? 160 : screenWidth - 160 - pos.cardHeight,
                 )
               : (
-                  140,
-                  (pos.left + pos.height / 2) - (pos.cardHeight * 0.5),
+                  90,
+                  (pos.left + pos.width / 2) - (pos.cardHeight * 0.30 / 1.8),
                 ),
           key: GlobalKey(),
           cards: <NewCard>[].lock,
@@ -134,7 +127,7 @@ class RoomStateBloc extends _$RoomStateBloc {
       );
     }
     state = state.copyWith(players: players.lock);
-    for (int i = 0; i < 1; i++) {
+    for (int i = 0; i < noOfPlayers.length; i++) {
       setOtherPlayerCards(state.players[i]);
     }
   }
@@ -156,6 +149,7 @@ class RoomStateBloc extends _$RoomStateBloc {
         cardRotaion: 0,
         cardHeight: playerCardHeight,
         isSelected: false,
+        cardWidth: playerCardWidth,
       ));
     }
     state = state.copyWith(
@@ -216,18 +210,18 @@ class RoomStateBloc extends _$RoomStateBloc {
       startCardPos = cardsLen <= 8
           ? (
               newPlayer.postion.$1,
-              newPlayer.postion.$2 + (cardsLen / 2) * (offset - 20)
+              newPlayer.postion.$2 - (cardsLen / 2) * (offset - 10),
             )
           : (
               newPlayer.postion.$1,
-              newPlayer.postion.$2 + (8 / 2) * (offset - 20)
+              newPlayer.postion.$2 - (8 / 2) * (offset - 10)
             );
       for (int i = 0; i < cardsLen; i++) {
         if (i + 1 >= 8) {
-          cardPos.add((startCardPos.$1, startCardPos.$2 + 7 * (offset - 20)));
+          cardPos.add((startCardPos.$1, startCardPos.$2 + 7 * (offset - 10)));
           continue;
         }
-        cardPos.add((startCardPos.$1, startCardPos.$2 + i * (offset - 20)));
+        cardPos.add((startCardPos.$1, startCardPos.$2 + i * (offset - 10)));
       }
     }
     List<NewCard> cards = [];
@@ -243,7 +237,8 @@ class RoomStateBloc extends _$RoomStateBloc {
           ),
           cardPostion: cardPos[i],
           cardRotaion: newPlayer.isVertical ? -0.25 : 0,
-          cardHeight: newPlayer.cardHeight,
+          cardHeight: otherPlayerCardHeight,
+          cardWidth: otherPlayerCardWidth,
           isSelected: false,
         ));
       }
@@ -328,6 +323,7 @@ class RoomStateBloc extends _$RoomStateBloc {
           .mapIndexedAndLast((e, i, l) => i.copyWith(
               cardRotaion: playerCardRotation,
               cardHeight: playerCardHeight,
+              cardWidth: playerCardWidth,
               isSelected: false))
           .toIList(),
       isFirstTap: false,
@@ -357,13 +353,15 @@ class RoomStateBloc extends _$RoomStateBloc {
     for (int i = 0; i < cards.length; i++) {
       if (cards[i].key == key) {
         cards[i] = cards[i].copyWith(
-          cardHeight: 300,
+          cardHeight: growMainCardHeight,
+          cardWidth: growMainCardWidth,
           cardPostion: (card.cardPostion.$1 - 200, card.cardPostion.$2),
           isSelected: true,
         );
         if (i != 0) {
           cards[i - 1] = cards[i - 1].copyWith(
-            cardHeight: 280,
+            cardHeight: growSecondcardHeight,
+            cardWidth: growSecondcardWidth,
             cardPostion: (
               cards[i - 1].cardPostion.$1 - 80,
               cards[i - 1].cardPostion.$2 - 30
