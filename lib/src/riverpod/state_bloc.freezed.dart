@@ -32,6 +32,11 @@ mixin _$RoomState {
   bool get requireChoose => throw _privateConstructorUsedError;
   bool get isFirstTap => throw _privateConstructorUsedError;
   int get cardOffset => throw _privateConstructorUsedError;
+  Subscription$ListenState$roomState? get currentState =>
+      throw _privateConstructorUsedError;
+  Subscription$ListenState$roomState? get prevState =>
+      throw _privateConstructorUsedError;
+  bool get isGameStarted => throw _privateConstructorUsedError;
 
   @JsonKey(ignore: true)
   $RoomStateCopyWith<RoomState> get copyWith =>
@@ -58,7 +63,10 @@ abstract class $RoomStateCopyWith<$Res> {
       int pickCount,
       bool requireChoose,
       bool isFirstTap,
-      int cardOffset});
+      int cardOffset,
+      Subscription$ListenState$roomState? currentState,
+      Subscription$ListenState$roomState? prevState,
+      bool isGameStarted});
 }
 
 /// @nodoc
@@ -89,6 +97,9 @@ class _$RoomStateCopyWithImpl<$Res, $Val extends RoomState>
     Object? requireChoose = null,
     Object? isFirstTap = null,
     Object? cardOffset = null,
+    Object? currentState = freezed,
+    Object? prevState = freezed,
+    Object? isGameStarted = null,
   }) {
     return _then(_value.copyWith(
       id: null == id
@@ -151,6 +162,18 @@ class _$RoomStateCopyWithImpl<$Res, $Val extends RoomState>
           ? _value.cardOffset
           : cardOffset // ignore: cast_nullable_to_non_nullable
               as int,
+      currentState: freezed == currentState
+          ? _value.currentState
+          : currentState // ignore: cast_nullable_to_non_nullable
+              as Subscription$ListenState$roomState?,
+      prevState: freezed == prevState
+          ? _value.prevState
+          : prevState // ignore: cast_nullable_to_non_nullable
+              as Subscription$ListenState$roomState?,
+      isGameStarted: null == isGameStarted
+          ? _value.isGameStarted
+          : isGameStarted // ignore: cast_nullable_to_non_nullable
+              as bool,
     ) as $Val);
   }
 }
@@ -178,7 +201,10 @@ abstract class _$$RoomStateImplCopyWith<$Res>
       int pickCount,
       bool requireChoose,
       bool isFirstTap,
-      int cardOffset});
+      int cardOffset,
+      Subscription$ListenState$roomState? currentState,
+      Subscription$ListenState$roomState? prevState,
+      bool isGameStarted});
 }
 
 /// @nodoc
@@ -207,6 +233,9 @@ class __$$RoomStateImplCopyWithImpl<$Res>
     Object? requireChoose = null,
     Object? isFirstTap = null,
     Object? cardOffset = null,
+    Object? currentState = freezed,
+    Object? prevState = freezed,
+    Object? isGameStarted = null,
   }) {
     return _then(_$RoomStateImpl(
       id: null == id
@@ -269,6 +298,18 @@ class __$$RoomStateImplCopyWithImpl<$Res>
           ? _value.cardOffset
           : cardOffset // ignore: cast_nullable_to_non_nullable
               as int,
+      currentState: freezed == currentState
+          ? _value.currentState
+          : currentState // ignore: cast_nullable_to_non_nullable
+              as Subscription$ListenState$roomState?,
+      prevState: freezed == prevState
+          ? _value.prevState
+          : prevState // ignore: cast_nullable_to_non_nullable
+              as Subscription$ListenState$roomState?,
+      isGameStarted: null == isGameStarted
+          ? _value.isGameStarted
+          : isGameStarted // ignore: cast_nullable_to_non_nullable
+              as bool,
     ));
   }
 }
@@ -291,7 +332,10 @@ class _$RoomStateImpl implements _RoomState {
       required this.pickCount,
       required this.requireChoose,
       required this.isFirstTap,
-      required this.cardOffset});
+      required this.cardOffset,
+      required this.currentState,
+      required this.prevState,
+      required this.isGameStarted});
 
   @override
   final String id;
@@ -323,10 +367,16 @@ class _$RoomStateImpl implements _RoomState {
   final bool isFirstTap;
   @override
   final int cardOffset;
+  @override
+  final Subscription$ListenState$roomState? currentState;
+  @override
+  final Subscription$ListenState$roomState? prevState;
+  @override
+  final bool isGameStarted;
 
   @override
   String toString() {
-    return 'RoomState(id: $id, playerName: $playerName, winnerName: $winnerName, topCard: $topCard, lastColor: $lastColor, lastNumber: $lastNumber, players: $players, cards: $cards, currentPlayer: $currentPlayer, gameDirection: $gameDirection, validmoves: $validmoves, pickCount: $pickCount, requireChoose: $requireChoose, isFirstTap: $isFirstTap, cardOffset: $cardOffset)';
+    return 'RoomState(id: $id, playerName: $playerName, winnerName: $winnerName, topCard: $topCard, lastColor: $lastColor, lastNumber: $lastNumber, players: $players, cards: $cards, currentPlayer: $currentPlayer, gameDirection: $gameDirection, validmoves: $validmoves, pickCount: $pickCount, requireChoose: $requireChoose, isFirstTap: $isFirstTap, cardOffset: $cardOffset, currentState: $currentState, prevState: $prevState, isGameStarted: $isGameStarted)';
   }
 
   @override
@@ -359,7 +409,13 @@ class _$RoomStateImpl implements _RoomState {
             (identical(other.isFirstTap, isFirstTap) ||
                 other.isFirstTap == isFirstTap) &&
             (identical(other.cardOffset, cardOffset) ||
-                other.cardOffset == cardOffset));
+                other.cardOffset == cardOffset) &&
+            (identical(other.currentState, currentState) ||
+                other.currentState == currentState) &&
+            (identical(other.prevState, prevState) ||
+                other.prevState == prevState) &&
+            (identical(other.isGameStarted, isGameStarted) ||
+                other.isGameStarted == isGameStarted));
   }
 
   @override
@@ -379,7 +435,10 @@ class _$RoomStateImpl implements _RoomState {
       pickCount,
       requireChoose,
       isFirstTap,
-      cardOffset);
+      cardOffset,
+      currentState,
+      prevState,
+      isGameStarted);
 
   @JsonKey(ignore: true)
   @override
@@ -404,7 +463,10 @@ abstract class _RoomState implements RoomState {
       required final int pickCount,
       required final bool requireChoose,
       required final bool isFirstTap,
-      required final int cardOffset}) = _$RoomStateImpl;
+      required final int cardOffset,
+      required final Subscription$ListenState$roomState? currentState,
+      required final Subscription$ListenState$roomState? prevState,
+      required final bool isGameStarted}) = _$RoomStateImpl;
 
   @override
   String get id;
@@ -436,6 +498,12 @@ abstract class _RoomState implements RoomState {
   bool get isFirstTap;
   @override
   int get cardOffset;
+  @override
+  Subscription$ListenState$roomState? get currentState;
+  @override
+  Subscription$ListenState$roomState? get prevState;
+  @override
+  bool get isGameStarted;
   @override
   @JsonKey(ignore: true)
   _$$RoomStateImplCopyWith<_$RoomStateImpl> get copyWith =>

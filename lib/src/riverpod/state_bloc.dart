@@ -3,18 +3,34 @@ import 'package:fast_immutable_collections/fast_immutable_collections.dart';
 import 'package:flutter/material.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:uno_flutter_ui2/client.dart';
 import 'package:uno_flutter_ui2/schema.graphql.dart';
 import 'package:uno_flutter_ui2/src/graphql/subscription.graphql.dart';
 import 'package:uno_flutter_ui2/src/riverpod/constants/other_player_constants.dart';
-import 'package:uno_flutter_ui2/src/riverpod/constants/screen_constants.dart';
 import 'package:uno_flutter_ui2/src/riverpod/new_card.dart';
 import 'package:uno_flutter_ui2/src/riverpod/new_player.dart';
+import 'package:uno_flutter_ui2/src/riverpod/state_bloc_listen.dart';
 
 import 'constants/center_cards_constants.dart';
 import 'constants/main_player_cards_constants.dart';
 
 part 'state_bloc.freezed.dart';
 part 'state_bloc.g.dart';
+
+@riverpod
+Stream<Subscription$ListenState$roomState> listenState(
+    ListenStateRef ref) async* {
+  final client = ref.read(clientProvider);
+  // final prev = ref.read(prevStateProvider.state);
+  Subscription$ListenState$roomState? value;
+
+  await for (final val in client.subscribe$ListenState()) {
+    if (val.parsedData != null) {
+      value = val.parsedData!.roomState;
+      yield val.parsedData!.roomState;
+    }
+  }
+}
 
 @freezed
 class RoomState with _$RoomState {
@@ -34,6 +50,9 @@ class RoomState with _$RoomState {
     required bool requireChoose,
     required bool isFirstTap,
     required int cardOffset,
+    required Subscription$ListenState$roomState? currentState,
+    required Subscription$ListenState$roomState? prevState,
+    required bool isGameStarted,
   }) = _RoomState;
 }
 
@@ -42,6 +61,7 @@ class RoomStateBloc extends _$RoomStateBloc {
   @override
   RoomState build() {
     // startGame();
+    noob();
     return RoomState(
       id: '',
       playerName: Fragment$PlayerFragment(
@@ -64,85 +84,25 @@ class RoomStateBloc extends _$RoomStateBloc {
       requireChoose: false,
       isFirstTap: false,
       cardOffset: 0,
+      currentState: null,
+      prevState: null,
+      isGameStarted: false,
     );
   }
 
-  void startGame() {
-    state = state.copyWith(
-      topCard: [
-        NewCard(
-          key: GlobalKey(),
-          card: Fragment$CardFragmnet(
-            color: Enum$Color.RED,
-            id: '1',
-            number: '2',
-            cardType: Enum$CardType.$unknown,
-          ),
-          cardPostion: (centerCardX, centerCardY),
-          cardRotaion: 0.25,
-          cardHeight: centerCardHeight,
-          cardWidth: centerCardWidth,
-          isSelected: false,
-        )
-      ].lock,
-      playerName: Fragment$PlayerFragment(
-        name: 'Ojasv',
-        cardCount: 8,
-      ),
-      // players: [].lock
-    );
 
-    firstTimeSetCards();
-    var players = state.players.toList();
-    var noOfPlayers = fivePlayerPostitons;
-    for (int i = 0; i < noOfPlayers.length; i++) {
-      final pos = noOfPlayers[i];
-      players.add(
-        NewPlayer(
-          cardCount: 8,
-          playerInfo: Fragment$PlayerFragment(
-            name: '',
-            cardCount: 0,
-          ),
-          whiteBoxSize: (
-            height: pos.height,
-            left: pos.left,
-            top: pos.top,
-            width: pos.width
-          ),
-          cardHeight: pos.cardHeight,
-          isVertical: pos.isVertical,
-          postion: pos.isVertical
-              ? (
-                  (pos.top + pos.height / 2) - (pos.cardHeight * 0.66 / 1.8),
-                  pos.isLeft ? 160 : screenWidth - 160 - pos.cardHeight,
-                )
-              : (
-                  90,
-                  (pos.left + pos.width / 2) - (pos.cardHeight * 0.30 / 1.8),
-                ),
-          key: GlobalKey(),
-          cards: <NewCard>[].lock,
-        ),
-      );
-    }
-    state = state.copyWith(players: players.lock);
-    for (int i = 0; i < noOfPlayers.length; i++) {
-      setOtherPlayerCards(state.players[i]);
-    }
-  }
-
-  void firstTimeSetCards() {
+  void firstTimeSetCards(Subscription$ListenState$roomState$state gameState) {
     List<NewCard> cards = [];
-    const cardlen = 18;
+    final cardlen = gameState.cards.length;
     for (int i = 0; i < cardlen; i++) {
+      final mcard = gameState.cards[i];
       cards.add(NewCard(
         key: GlobalKey(),
         card: Fragment$CardFragmnet(
-          color: Enum$Color.RED,
-          id: i.toString(),
-          number: '2',
-          cardType: Enum$CardType.NUMBER_CARD,
+          color: mcard.color,
+          id: mcard.id,
+          number: mcard.number,
+          cardType: mcard.cardType,
         ),
         cardPostion: (0, 0),
         // cardPostion: (200, 200),
@@ -161,7 +121,6 @@ class RoomStateBloc extends _$RoomStateBloc {
   void shiftLeftCards() {
     if (state.cards.length <= 15 ||
         state.cardOffset > (state.cards.length - 15)) {
-      print("Can't shift left");
       return;
     }
     state = state.copyWith(
@@ -172,7 +131,6 @@ class RoomStateBloc extends _$RoomStateBloc {
 
   void shiftRightCards() {
     if (state.cards.length <= 15 || state.cardOffset == 0) {
-      print("Can't shift right");
       return;
     }
     state = state.copyWith(
@@ -182,7 +140,6 @@ class RoomStateBloc extends _$RoomStateBloc {
   }
 
   void setOtherPlayerCards(NewPlayer player) {
-    final players = state.players;
     final newPlayer = player;
 
     final cardsLen = newPlayer.cardCount;
@@ -242,6 +199,23 @@ class RoomStateBloc extends _$RoomStateBloc {
           isSelected: false,
         ));
       }
+    } else if (newPlayer.cards.length < cardsLen) {
+      for (int i = 0; i < cardsLen; i++) {
+        cards.add(NewCard(
+          key: GlobalKey(),
+          card: Fragment$CardFragmnet(
+            color: Enum$Color.BLUE,
+            id: i.toString(),
+            number: '5',
+            cardType: Enum$CardType.NUMBER_CARD,
+          ),
+          cardPostion: cardPos[i],
+          cardRotaion: newPlayer.isVertical ? -0.25 : 0,
+          cardHeight: otherPlayerCardHeight,
+          cardWidth: otherPlayerCardWidth,
+          isSelected: false,
+        ));
+      }
     } else {
       for (int i = 0; i < cardsLen; i++) {
         cards.add(newPlayer.cards[i].copyWith(
@@ -257,8 +231,15 @@ class RoomStateBloc extends _$RoomStateBloc {
     );
   }
 
-  void removeCardsForOtherPlayer(NewPlayer player, Key key) {
-    final card = player.cards.where((element) => element.key == key).first;
+  NewPlayer getPlayerUsingName(String name) {
+    return state.players
+        .where((element) => element.playerInfo.name == name)
+        .first;
+  }
+
+  void removeCardsForOtherPlayer(
+      NewPlayer player, Fragment$CardFragmnet aCard) {
+    final card = player.cards.elementAt(Random().nextInt(player.cardCount));
     final updatePlayer = player.copyWith(
         cards: player.cards.remove(card), cardCount: player.cardCount - 1);
 
@@ -272,15 +253,19 @@ class RoomStateBloc extends _$RoomStateBloc {
                 -0.05),
             cardPostion: (centerCardX + Random().nextInt(30), centerCardY),
             cardHeight: centerCardHeight,
-            card: Fragment$CardFragmnet(
-              color: Enum$Color.GREEN,
-              id: card.card.id,
-              number: card.card.number,
-              cardType: Enum$CardType.NUMBER_CARD,
-            )),
+            cardWidth: centerCardWidth,
+            card: aCard),
       ),
     );
     setOtherPlayerCards(updatePlayer);
+  }
+
+  void addCardsForPlayer(NewPlayer player, int cardCount) {
+    state = state.copyWith(
+        players: state.players.updateById(
+            [player.copyWith(cardCount: cardCount)], (item) => item.key));
+
+    setOtherPlayerCards(player);
   }
 
   void resetCardPosition() {
@@ -340,6 +325,7 @@ class RoomStateBloc extends _$RoomStateBloc {
             -0.05),
         cardPostion: (centerCardX + Random().nextInt(30), centerCardY),
         cardHeight: centerCardHeight,
+        cardWidth: centerCardWidth,
       )),
       cards: state.cards.remove(card),
     );
@@ -376,5 +362,26 @@ class RoomStateBloc extends _$RoomStateBloc {
         );
       }
     }
+  }
+
+  bool isCardAllowedToPlayed(String cardID) {
+    final currentState = state.currentState;
+
+    if (currentState == null) {
+      return false;
+    }
+
+    final currentPlayer = getWhichPlayerTurn(currentState.state!);
+    if (!getIsMyMove(currentPlayer)) {
+      return false;
+    }
+
+    final validMoves = currentState.state!.validmoves
+        .where((element) => element.id == cardID)
+        .toList();
+    if (validMoves.isEmpty) {
+      return false;
+    }
+    return true;
   }
 }

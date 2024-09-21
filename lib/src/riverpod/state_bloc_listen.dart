@@ -1,0 +1,178 @@
+import 'package:fast_immutable_collections/fast_immutable_collections.dart';
+import 'package:flutter/material.dart';
+import 'package:uno_flutter_ui2/client.dart';
+import 'package:uno_flutter_ui2/schema.graphql.dart';
+import 'package:uno_flutter_ui2/src/graphql/subscription.graphql.dart';
+import 'package:uno_flutter_ui2/src/riverpod/constants/other_player_constants.dart';
+import 'package:uno_flutter_ui2/src/riverpod/new_card.dart';
+import 'package:uno_flutter_ui2/src/riverpod/new_player.dart';
+import 'package:uno_flutter_ui2/src/riverpod/state_bloc.dart';
+
+import 'constants/center_cards_constants.dart';
+import 'constants/main_player_cards_constants.dart';
+import 'constants/screen_constants.dart';
+
+extension RoomStateBlocX on RoomStateBloc {
+  void noob() {
+    ref.listen(listenStateProvider, (previous, current) {
+      print(previous);
+      print(current);
+      print(current.value);
+      if (previous != null && current.value != null && !state.isGameStarted) {
+        if (current.value!.state!.cards.isNotEmpty) {
+          startGame(current.value!);
+          state = state.copyWith(
+              prevState: null,
+              currentState: current.value,
+              isGameStarted: true);
+        }
+      } else if (state.isGameStarted) {
+        final gameState = current.value!.state!;
+        final perviousState = previous!.value!.state!;
+
+        final currentPlayer = getWhichPlayerTurn(gameState);
+        final perviousPlayer = getWhichPlayerTurn(perviousState);
+
+        bool isMyMove = getIsMyMove(currentPlayer);
+        bool isMyperviousMove = getIsMyMove(perviousPlayer);
+
+        print(isMyperviousMove);
+        print(perviousPlayer);
+
+        if (isMyperviousMove) {
+          // TODO: Check for top Card
+        }
+
+        if (isMyMove) {}
+
+        if (!isMyperviousMove) {
+          makePerviousPlayerMove(perviousPlayer, gameState, perviousState);
+        }
+        state = state.copyWith(
+            prevState: previous.value, currentState: current.value);
+      }
+      print(state.isGameStarted);
+    });
+  }
+
+  void makePerviousPlayerMove(
+      String perviousPlayer,
+      Subscription$ListenState$roomState$state gameState,
+      Subscription$ListenState$roomState$state perviousGameState) {
+    final currentCardCount = gameState.players
+        .where((element) => element.name == perviousPlayer)
+        .first
+        .cardCount;
+
+    final previousCardCount = perviousGameState.players
+        .where((element) => element.name == perviousPlayer)
+        .first
+        .cardCount;
+
+    NewPlayer player = getPlayerUsingName(perviousPlayer);
+
+    Fragment$CardFragmnet topCard = gameState.topcard;
+
+    if (currentCardCount < previousCardCount) {
+      removeCardsForOtherPlayer(player, topCard);
+    } else {
+      addCardsForPlayer(player, currentCardCount);
+    }
+  }
+
+  String getWhichPlayerTurn(
+      Subscription$ListenState$roomState$state gameState) {
+    final curPlayer = int.parse(gameState.currentPlayer);
+    return gameState.players[curPlayer].name;
+  }
+
+  bool getIsMyMove(String currentPlayerTurn) {
+    if (currentPlayerTurn == ref.read(nameProvider)) {
+      return true;
+    }
+    return false;
+  }
+
+  void startGame(Subscription$ListenState$roomState roomState) {
+    var gameState = roomState.state!;
+    state = state.copyWith(
+      topCard: [
+        NewCard(
+          key: GlobalKey(),
+          card: Fragment$CardFragmnet(
+            color: gameState.topcard.color,
+            id: gameState.topcard.id,
+            number: gameState.topcard.number,
+            cardType: gameState.topcard.cardType,
+          ),
+          cardPostion: (centerCardX, centerCardY),
+          cardRotaion: 0,
+          cardHeight: centerCardHeight,
+          cardWidth: centerCardWidth,
+          isSelected: false,
+        )
+      ].lock,
+      playerName: Fragment$PlayerFragment(
+        name: ref.read(nameProvider),
+        cardCount: 8,
+      ),
+    );
+
+    firstTimeSetCards(gameState);
+
+    var players = state.players.toList();
+    var noOfPlayers = gameState.players.length;
+    var positions = <OtherPlayerConstants>[];
+    if (noOfPlayers == 2) {
+      positions = twoPlayerPostitons;
+    }
+    if (noOfPlayers == 3) {
+      positions = threePlayerPostitons;
+    }
+    if (noOfPlayers == 4) {
+      positions = fourPlayerPostitons;
+    }
+
+    if (noOfPlayers == 5) {
+      positions = fivePlayerPostitons;
+    }
+    var postionIndex = 0;
+    for (int i = 0; i < noOfPlayers; i++) {
+      if (gameState.players[i].name == ref.read(nameProvider)) continue;
+      final pos = positions[postionIndex];
+      players.add(
+        NewPlayer(
+          cardCount: gameState.players[i].cardCount,
+          playerInfo: Fragment$PlayerFragment(
+            name: gameState.players[i].name,
+            cardCount: gameState.players[i].cardCount,
+          ),
+          whiteBoxSize: (
+            height: pos.height,
+            left: pos.left,
+            top: pos.top,
+            width: pos.width
+          ),
+          cardHeight: pos.cardHeight,
+          isVertical: pos.isVertical,
+          postion: pos.isVertical
+              ? (
+                  (pos.top + pos.height / 2) - (pos.cardHeight * 0.66 / 1.8),
+                  pos.isLeft ? 160 : screenWidth - 160 - pos.cardHeight,
+                )
+              : (
+                  90,
+                  (pos.left + pos.width / 2) - (pos.cardHeight * 0.30 / 1.8),
+                ),
+          key: GlobalKey(),
+          cards: <NewCard>[].lock,
+        ),
+      );
+      postionIndex += 1;
+    }
+    state = state.copyWith(players: players.lock);
+    for (int i = 0; i < noOfPlayers - 1; i++) {
+      setOtherPlayerCards(state.players[i]);
+    }
+  }
+}

@@ -20,15 +20,14 @@ const otherPlayerCardWidth = 120.0;
 
 final twoPlayerPostitons = [
   OtherPlayerConstants(
-    top: screenHeight / 2 - 220,
-    left: 100,
-    width: 120,
-    height: 500,
+    top: 100,
+    left: screenWidth / 2 - 500 / 2,
+    width: 500,
+    height: 120,
     cardHeight: otherPlayerCardHeight,
-
-    isVertical: true,
-    isLeft: true,
-  )
+    isVertical: false,
+    isLeft: false,
+  ),
 ];
 
 final threePlayerPostitons = [

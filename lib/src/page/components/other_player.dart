@@ -21,14 +21,14 @@ List<Widget> showOtherPlayer(WidgetRef ref, NewPlayer player) {
     Positioned(
       top: player.whiteBoxSize.top,
       left: player.whiteBoxSize.left,
-      child: Text(player.cards.length.toString()),
+      child: Text(state.currentPlayer),
     ),
   ];
   for (var i = 0; i < player.cards.length; i++) {
     playerWidget.add(AnimatedPositioned(
         key: player.cards[i].key,
         height: player.cards[i].cardHeight,
-        width:  player.cards[i].cardWidth,
+        width: player.cards[i].cardWidth,
         duration: const Duration(milliseconds: 500),
         top: (player.cards[i].cardPostion.$1),
         left: (player.cards[i].cardPostion.$2),
@@ -41,10 +41,7 @@ List<Widget> showOtherPlayer(WidgetRef ref, NewPlayer player) {
             builder: (context, BoxConstraints constraints) {
               return UnoCardModel(
                 card: player.cards[i].card,
-                onPressed: () {
-                  stateNotifier.removeCardsForOtherPlayer(
-                      player, player.cards[i].key);
-                },
+                onPressed: () {},
                 height: constraints.maxHeight,
                 width: constraints.maxWidth,
               );

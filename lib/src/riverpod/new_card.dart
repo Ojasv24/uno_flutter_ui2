@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:uno_flutter_ui2/src/graphql/subscription.graphql.dart';
-
 part 'new_card.freezed.dart';
 
 @freezed
@@ -16,7 +15,3 @@ class NewCard with _$NewCard {
     required Key key,
   }) = _NewCard;
 }
-
-
-
-

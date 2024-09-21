@@ -16,20 +16,18 @@ List<Widget> getCenterCards(WidgetRef ref) {
         top: state.topCard[i].cardPostion.$1,
         left: state.topCard[i].cardPostion.$2,
         curve: Curves.easeInOut,
-        child: LayoutBuilder(
-          builder: (context, BoxConstraints constraints) {
-            return AnimatedRotation(
-              duration: const Duration(milliseconds: 500),
-              turns: state.topCard[i].cardRotaion,
-              curve: Curves.easeInOut,
-              child: UnoCardModel(
-                card: state.topCard[i].card,
-                height: constraints.maxHeight,
-                width: constraints.maxWidth,
-              ),
-            );
-          },
-        ),
+        child: LayoutBuilder(builder: (context, BoxConstraints constraints) {
+          return AnimatedRotation(
+            duration: const Duration(milliseconds: 500),
+            turns: state.topCard[i].cardRotaion,
+            curve: Curves.easeInOut,
+            child: UnoCardModel(
+              card: state.topCard[i].card,
+              height: constraints.maxHeight,
+              width: constraints.maxWidth,
+            ),
+          );
+        }),
       ),
     );
   }

@@ -15,8 +15,9 @@ final roomProvider = StateProvider((ref) {
 
 final clientProvider = Provider((ref) {
   final httpLink = HttpLink(
-    'https://myuno.azurewebsites.net/graphql',
-    // 'http://192.168.29.245:8000/graphql',
+    // 'https://myuno.azurewebsites.net/graphql',
+    'http://192.168.29.245:8000/graphql',
+    // 'http://10.115.77.67:8000/graphql',
   );
 
   final authLink = AuthLink(
@@ -26,12 +27,17 @@ final clientProvider = Provider((ref) {
   Link link = authLink.concat(httpLink);
 
   final wsLink = WebSocketLink(
-    'wss://myuno.azurewebsites.net/graphql',
-    // 'ws://192.168.29.245:8000/graphql',
+    // 'wss://myuno.azurewebsites.net/graphql',
+    'ws://192.168.29.245:8000/graphql',
+    // 'ws://10.115.77.67:8000/graphql',
     config: SocketClientConfig(
+      autoReconnect: true,
+      inactivityTimeout: const Duration(hours: 1),
       initialPayload: () async {
-        // print()
-
+        // return {
+        //   "Authorization":
+        //       "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJyb29tSWQiOiI4N2QxIiwidXNlcklkIjoiUGxheWVyIDEifQ.bW4IKRWctNknbqmyHVxo0Zti9U6RXhSc2f2f7VsJkhs"
+        // };
         return {"Authorization": ref.watch(tokenProvider)};
       },
     ),

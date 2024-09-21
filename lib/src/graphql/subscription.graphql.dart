@@ -1,5 +1,9 @@
 import '../../schema.graphql.dart';
+import 'dart:async';
+import 'package:flutter/widgets.dart' as widgets;
 import 'package:gql/ast.dart';
+import 'package:graphql/client.dart' as graphql;
+import 'package:graphql_flutter/graphql_flutter.dart' as graphql_flutter;
 
 class Fragment$CardFragmnet {
   Fragment$CardFragmnet({
@@ -7,7 +11,6 @@ class Fragment$CardFragmnet {
     required this.number,
     required this.color,
     required this.cardType,
-    this.$__typename = 'Card',
   });
 
   factory Fragment$CardFragmnet.fromJson(Map<String, dynamic> json) {
@@ -15,13 +18,11 @@ class Fragment$CardFragmnet {
     final l$number = json['number'];
     final l$color = json['color'];
     final l$cardType = json['cardType'];
-    final l$$__typename = json['__typename'];
     return Fragment$CardFragmnet(
       id: (l$id as String),
       number: (l$number as String),
       color: fromJson$Enum$Color((l$color as String)),
       cardType: fromJson$Enum$CardType((l$cardType as String)),
-      $__typename: (l$$__typename as String),
     );
   }
 
@@ -33,8 +34,6 @@ class Fragment$CardFragmnet {
 
   final Enum$CardType cardType;
 
-  final String $__typename;
-
   Map<String, dynamic> toJson() {
     final _resultData = <String, dynamic>{};
     final l$id = id;
@@ -45,8 +44,6 @@ class Fragment$CardFragmnet {
     _resultData['color'] = toJson$Enum$Color(l$color);
     final l$cardType = cardType;
     _resultData['cardType'] = toJson$Enum$CardType(l$cardType);
-    final l$$__typename = $__typename;
-    _resultData['__typename'] = l$$__typename;
     return _resultData;
   }
 
@@ -56,13 +53,11 @@ class Fragment$CardFragmnet {
     final l$number = number;
     final l$color = color;
     final l$cardType = cardType;
-    final l$$__typename = $__typename;
     return Object.hashAll([
       l$id,
       l$number,
       l$color,
       l$cardType,
-      l$$__typename,
     ]);
   }
 
@@ -94,11 +89,6 @@ class Fragment$CardFragmnet {
     if (l$cardType != lOther$cardType) {
       return false;
     }
-    final l$$__typename = $__typename;
-    final lOther$$__typename = other.$__typename;
-    if (l$$__typename != lOther$$__typename) {
-      return false;
-    }
     return true;
   }
 }
@@ -125,7 +115,6 @@ abstract class CopyWith$Fragment$CardFragmnet<TRes> {
     String? number,
     Enum$Color? color,
     Enum$CardType? cardType,
-    String? $__typename,
   });
 }
 
@@ -147,7 +136,6 @@ class _CopyWithImpl$Fragment$CardFragmnet<TRes>
     Object? number = _undefined,
     Object? color = _undefined,
     Object? cardType = _undefined,
-    Object? $__typename = _undefined,
   }) =>
       _then(Fragment$CardFragmnet(
         id: id == _undefined || id == null ? _instance.id : (id as String),
@@ -160,9 +148,6 @@ class _CopyWithImpl$Fragment$CardFragmnet<TRes>
         cardType: cardType == _undefined || cardType == null
             ? _instance.cardType
             : (cardType as Enum$CardType),
-        $__typename: $__typename == _undefined || $__typename == null
-            ? _instance.$__typename
-            : ($__typename as String),
       ));
 }
 
@@ -177,7 +162,6 @@ class _CopyWithStubImpl$Fragment$CardFragmnet<TRes>
     String? number,
     Enum$Color? color,
     Enum$CardType? cardType,
-    String? $__typename,
   }) =>
       _res;
 }
@@ -219,34 +203,59 @@ const fragmentDefinitionCardFragmnet = FragmentDefinitionNode(
       directives: [],
       selectionSet: null,
     ),
-    FieldNode(
-      name: NameNode(value: '__typename'),
-      alias: null,
-      arguments: [],
-      directives: [],
-      selectionSet: null,
-    ),
   ]),
 );
 const documentNodeFragmentCardFragmnet = DocumentNode(definitions: [
   fragmentDefinitionCardFragmnet,
 ]);
 
+extension ClientExtension$Fragment$CardFragmnet on graphql.GraphQLClient {
+  void writeFragment$CardFragmnet({
+    required Fragment$CardFragmnet data,
+    required Map<String, dynamic> idFields,
+    bool broadcast = true,
+  }) =>
+      this.writeFragment(
+        graphql.FragmentRequest(
+          idFields: idFields,
+          fragment: const graphql.Fragment(
+            fragmentName: 'CardFragmnet',
+            document: documentNodeFragmentCardFragmnet,
+          ),
+        ),
+        data: data.toJson(),
+        broadcast: broadcast,
+      );
+  Fragment$CardFragmnet? readFragment$CardFragmnet({
+    required Map<String, dynamic> idFields,
+    bool optimistic = true,
+  }) {
+    final result = this.readFragment(
+      graphql.FragmentRequest(
+        idFields: idFields,
+        fragment: const graphql.Fragment(
+          fragmentName: 'CardFragmnet',
+          document: documentNodeFragmentCardFragmnet,
+        ),
+      ),
+      optimistic: optimistic,
+    );
+    return result == null ? null : Fragment$CardFragmnet.fromJson(result);
+  }
+}
+
 class Fragment$PlayerFragment {
   Fragment$PlayerFragment({
     required this.name,
     required this.cardCount,
-    this.$__typename = 'Player',
   });
 
   factory Fragment$PlayerFragment.fromJson(Map<String, dynamic> json) {
     final l$name = json['name'];
     final l$cardCount = json['cardCount'];
-    final l$$__typename = json['__typename'];
     return Fragment$PlayerFragment(
       name: (l$name as String),
       cardCount: (l$cardCount as int),
-      $__typename: (l$$__typename as String),
     );
   }
 
@@ -254,16 +263,12 @@ class Fragment$PlayerFragment {
 
   final int cardCount;
 
-  final String $__typename;
-
   Map<String, dynamic> toJson() {
     final _resultData = <String, dynamic>{};
     final l$name = name;
     _resultData['name'] = l$name;
     final l$cardCount = cardCount;
     _resultData['cardCount'] = l$cardCount;
-    final l$$__typename = $__typename;
-    _resultData['__typename'] = l$$__typename;
     return _resultData;
   }
 
@@ -271,11 +276,9 @@ class Fragment$PlayerFragment {
   int get hashCode {
     final l$name = name;
     final l$cardCount = cardCount;
-    final l$$__typename = $__typename;
     return Object.hashAll([
       l$name,
       l$cardCount,
-      l$$__typename,
     ]);
   }
 
@@ -296,11 +299,6 @@ class Fragment$PlayerFragment {
     final l$cardCount = cardCount;
     final lOther$cardCount = other.cardCount;
     if (l$cardCount != lOther$cardCount) {
-      return false;
-    }
-    final l$$__typename = $__typename;
-    final lOther$$__typename = other.$__typename;
-    if (l$$__typename != lOther$$__typename) {
       return false;
     }
     return true;
@@ -327,7 +325,6 @@ abstract class CopyWith$Fragment$PlayerFragment<TRes> {
   TRes call({
     String? name,
     int? cardCount,
-    String? $__typename,
   });
 }
 
@@ -347,7 +344,6 @@ class _CopyWithImpl$Fragment$PlayerFragment<TRes>
   TRes call({
     Object? name = _undefined,
     Object? cardCount = _undefined,
-    Object? $__typename = _undefined,
   }) =>
       _then(Fragment$PlayerFragment(
         name: name == _undefined || name == null
@@ -356,9 +352,6 @@ class _CopyWithImpl$Fragment$PlayerFragment<TRes>
         cardCount: cardCount == _undefined || cardCount == null
             ? _instance.cardCount
             : (cardCount as int),
-        $__typename: $__typename == _undefined || $__typename == null
-            ? _instance.$__typename
-            : ($__typename as String),
       ));
 }
 
@@ -371,7 +364,6 @@ class _CopyWithStubImpl$Fragment$PlayerFragment<TRes>
   call({
     String? name,
     int? cardCount,
-    String? $__typename,
   }) =>
       _res;
 }
@@ -399,56 +391,70 @@ const fragmentDefinitionPlayerFragment = FragmentDefinitionNode(
       directives: [],
       selectionSet: null,
     ),
-    FieldNode(
-      name: NameNode(value: '__typename'),
-      alias: null,
-      arguments: [],
-      directives: [],
-      selectionSet: null,
-    ),
   ]),
 );
 const documentNodeFragmentPlayerFragment = DocumentNode(definitions: [
   fragmentDefinitionPlayerFragment,
 ]);
 
+extension ClientExtension$Fragment$PlayerFragment on graphql.GraphQLClient {
+  void writeFragment$PlayerFragment({
+    required Fragment$PlayerFragment data,
+    required Map<String, dynamic> idFields,
+    bool broadcast = true,
+  }) =>
+      this.writeFragment(
+        graphql.FragmentRequest(
+          idFields: idFields,
+          fragment: const graphql.Fragment(
+            fragmentName: 'PlayerFragment',
+            document: documentNodeFragmentPlayerFragment,
+          ),
+        ),
+        data: data.toJson(),
+        broadcast: broadcast,
+      );
+  Fragment$PlayerFragment? readFragment$PlayerFragment({
+    required Map<String, dynamic> idFields,
+    bool optimistic = true,
+  }) {
+    final result = this.readFragment(
+      graphql.FragmentRequest(
+        idFields: idFields,
+        fragment: const graphql.Fragment(
+          fragmentName: 'PlayerFragment',
+          document: documentNodeFragmentPlayerFragment,
+        ),
+      ),
+      optimistic: optimistic,
+    );
+    return result == null ? null : Fragment$PlayerFragment.fromJson(result);
+  }
+}
+
 class Subscription$ListenState {
-  Subscription$ListenState({
-    required this.roomState,
-    this.$__typename = 'Subscription',
-  });
+  Subscription$ListenState({required this.roomState});
 
   factory Subscription$ListenState.fromJson(Map<String, dynamic> json) {
     final l$roomState = json['roomState'];
-    final l$$__typename = json['__typename'];
     return Subscription$ListenState(
-      roomState: Subscription$ListenState$roomState.fromJson(
-          (l$roomState as Map<String, dynamic>)),
-      $__typename: (l$$__typename as String),
-    );
+        roomState: Subscription$ListenState$roomState.fromJson(
+            (l$roomState as Map<String, dynamic>)));
   }
 
   final Subscription$ListenState$roomState roomState;
-
-  final String $__typename;
 
   Map<String, dynamic> toJson() {
     final _resultData = <String, dynamic>{};
     final l$roomState = roomState;
     _resultData['roomState'] = l$roomState.toJson();
-    final l$$__typename = $__typename;
-    _resultData['__typename'] = l$$__typename;
     return _resultData;
   }
 
   @override
   int get hashCode {
     final l$roomState = roomState;
-    final l$$__typename = $__typename;
-    return Object.hashAll([
-      l$roomState,
-      l$$__typename,
-    ]);
+    return Object.hashAll([l$roomState]);
   }
 
   @override
@@ -463,11 +469,6 @@ class Subscription$ListenState {
     final l$roomState = roomState;
     final lOther$roomState = other.roomState;
     if (l$roomState != lOther$roomState) {
-      return false;
-    }
-    final l$$__typename = $__typename;
-    final lOther$$__typename = other.$__typename;
-    if (l$$__typename != lOther$$__typename) {
       return false;
     }
     return true;
@@ -492,10 +493,7 @@ abstract class CopyWith$Subscription$ListenState<TRes> {
   factory CopyWith$Subscription$ListenState.stub(TRes res) =
       _CopyWithStubImpl$Subscription$ListenState;
 
-  TRes call({
-    Subscription$ListenState$roomState? roomState,
-    String? $__typename,
-  });
+  TRes call({Subscription$ListenState$roomState? roomState});
   CopyWith$Subscription$ListenState$roomState<TRes> get roomState;
 }
 
@@ -512,18 +510,10 @@ class _CopyWithImpl$Subscription$ListenState<TRes>
 
   static const _undefined = <dynamic, dynamic>{};
 
-  TRes call({
-    Object? roomState = _undefined,
-    Object? $__typename = _undefined,
-  }) =>
-      _then(Subscription$ListenState(
-        roomState: roomState == _undefined || roomState == null
-            ? _instance.roomState
-            : (roomState as Subscription$ListenState$roomState),
-        $__typename: $__typename == _undefined || $__typename == null
-            ? _instance.$__typename
-            : ($__typename as String),
-      ));
+  TRes call({Object? roomState = _undefined}) => _then(Subscription$ListenState(
+      roomState: roomState == _undefined || roomState == null
+          ? _instance.roomState
+          : (roomState as Subscription$ListenState$roomState)));
 
   CopyWith$Subscription$ListenState$roomState<TRes> get roomState {
     final local$roomState = _instance.roomState;
@@ -538,11 +528,7 @@ class _CopyWithStubImpl$Subscription$ListenState<TRes>
 
   TRes _res;
 
-  call({
-    Subscription$ListenState$roomState? roomState,
-    String? $__typename,
-  }) =>
-      _res;
+  call({Subscription$ListenState$roomState? roomState}) => _res;
 
   CopyWith$Subscription$ListenState$roomState<TRes> get roomState =>
       CopyWith$Subscription$ListenState$roomState.stub(_res);
@@ -577,14 +563,7 @@ const documentNodeSubscriptionListenState = DocumentNode(definitions: [
               FragmentSpreadNode(
                 name: NameNode(value: 'PlayerFragment'),
                 directives: [],
-              ),
-              FieldNode(
-                name: NameNode(value: '__typename'),
-                alias: null,
-                arguments: [],
-                directives: [],
-                selectionSet: null,
-              ),
+              )
             ]),
           ),
           FieldNode(
@@ -599,14 +578,7 @@ const documentNodeSubscriptionListenState = DocumentNode(definitions: [
                 arguments: [],
                 directives: [],
                 selectionSet: null,
-              ),
-              FieldNode(
-                name: NameNode(value: '__typename'),
-                alias: null,
-                arguments: [],
-                directives: [],
-                selectionSet: null,
-              ),
+              )
             ]),
           ),
           FieldNode(
@@ -624,14 +596,7 @@ const documentNodeSubscriptionListenState = DocumentNode(definitions: [
                   FragmentSpreadNode(
                     name: NameNode(value: 'CardFragmnet'),
                     directives: [],
-                  ),
-                  FieldNode(
-                    name: NameNode(value: '__typename'),
-                    alias: null,
-                    arguments: [],
-                    directives: [],
-                    selectionSet: null,
-                  ),
+                  )
                 ]),
               ),
               FieldNode(
@@ -657,14 +622,7 @@ const documentNodeSubscriptionListenState = DocumentNode(definitions: [
                   FragmentSpreadNode(
                     name: NameNode(value: 'PlayerFragment'),
                     directives: [],
-                  ),
-                  FieldNode(
-                    name: NameNode(value: '__typename'),
-                    alias: null,
-                    arguments: [],
-                    directives: [],
-                    selectionSet: null,
-                  ),
+                  )
                 ]),
               ),
               FieldNode(
@@ -676,14 +634,7 @@ const documentNodeSubscriptionListenState = DocumentNode(definitions: [
                   FragmentSpreadNode(
                     name: NameNode(value: 'CardFragmnet'),
                     directives: [],
-                  ),
-                  FieldNode(
-                    name: NameNode(value: '__typename'),
-                    alias: null,
-                    arguments: [],
-                    directives: [],
-                    selectionSet: null,
-                  ),
+                  )
                 ]),
               ),
               FieldNode(
@@ -709,14 +660,7 @@ const documentNodeSubscriptionListenState = DocumentNode(definitions: [
                   FragmentSpreadNode(
                     name: NameNode(value: 'CardFragmnet'),
                     directives: [],
-                  ),
-                  FieldNode(
-                    name: NameNode(value: '__typename'),
-                    alias: null,
-                    arguments: [],
-                    directives: [],
-                    selectionSet: null,
-                  ),
+                  )
                 ]),
               ),
               FieldNode(
@@ -728,14 +672,7 @@ const documentNodeSubscriptionListenState = DocumentNode(definitions: [
                   FragmentSpreadNode(
                     name: NameNode(value: 'CardFragmnet'),
                     directives: [],
-                  ),
-                  FieldNode(
-                    name: NameNode(value: '__typename'),
-                    alias: null,
-                    arguments: [],
-                    directives: [],
-                    selectionSet: null,
-                  ),
+                  )
                 ]),
               ),
               FieldNode(
@@ -752,36 +689,111 @@ const documentNodeSubscriptionListenState = DocumentNode(definitions: [
                 directives: [],
                 selectionSet: null,
               ),
-              FieldNode(
-                name: NameNode(value: '__typename'),
-                alias: null,
-                arguments: [],
-                directives: [],
-                selectionSet: null,
-              ),
             ]),
           ),
-          FieldNode(
-            name: NameNode(value: '__typename'),
-            alias: null,
-            arguments: [],
-            directives: [],
-            selectionSet: null,
-          ),
         ]),
-      ),
-      FieldNode(
-        name: NameNode(value: '__typename'),
-        alias: null,
-        arguments: [],
-        directives: [],
-        selectionSet: null,
-      ),
+      )
     ]),
   ),
   fragmentDefinitionPlayerFragment,
   fragmentDefinitionCardFragmnet,
 ]);
+Subscription$ListenState _parserFn$Subscription$ListenState(
+        Map<String, dynamic> data) =>
+    Subscription$ListenState.fromJson(data);
+
+class Options$Subscription$ListenState
+    extends graphql.SubscriptionOptions<Subscription$ListenState> {
+  Options$Subscription$ListenState({
+    String? operationName,
+    graphql.FetchPolicy? fetchPolicy,
+    graphql.ErrorPolicy? errorPolicy,
+    graphql.CacheRereadPolicy? cacheRereadPolicy,
+    Object? optimisticResult,
+    Subscription$ListenState? typedOptimisticResult,
+    graphql.Context? context,
+  }) : super(
+          operationName: operationName,
+          fetchPolicy: fetchPolicy,
+          errorPolicy: errorPolicy,
+          cacheRereadPolicy: cacheRereadPolicy,
+          optimisticResult: optimisticResult ?? typedOptimisticResult?.toJson(),
+          context: context,
+          document: documentNodeSubscriptionListenState,
+          parserFn: _parserFn$Subscription$ListenState,
+        );
+}
+
+class WatchOptions$Subscription$ListenState
+    extends graphql.WatchQueryOptions<Subscription$ListenState> {
+  WatchOptions$Subscription$ListenState({
+    String? operationName,
+    graphql.FetchPolicy? fetchPolicy,
+    graphql.ErrorPolicy? errorPolicy,
+    graphql.CacheRereadPolicy? cacheRereadPolicy,
+    Object? optimisticResult,
+    Subscription$ListenState? typedOptimisticResult,
+    graphql.Context? context,
+    Duration? pollInterval,
+    bool? eagerlyFetchResults,
+    bool carryForwardDataOnException = true,
+    bool fetchResults = false,
+  }) : super(
+          operationName: operationName,
+          fetchPolicy: fetchPolicy,
+          errorPolicy: errorPolicy,
+          cacheRereadPolicy: cacheRereadPolicy,
+          optimisticResult: optimisticResult ?? typedOptimisticResult?.toJson(),
+          context: context,
+          document: documentNodeSubscriptionListenState,
+          pollInterval: pollInterval,
+          eagerlyFetchResults: eagerlyFetchResults,
+          carryForwardDataOnException: carryForwardDataOnException,
+          fetchResults: fetchResults,
+          parserFn: _parserFn$Subscription$ListenState,
+        );
+}
+
+class FetchMoreOptions$Subscription$ListenState
+    extends graphql.FetchMoreOptions {
+  FetchMoreOptions$Subscription$ListenState(
+      {required graphql.UpdateQuery updateQuery})
+      : super(
+          updateQuery: updateQuery,
+          document: documentNodeSubscriptionListenState,
+        );
+}
+
+extension ClientExtension$Subscription$ListenState on graphql.GraphQLClient {
+  Stream<graphql.QueryResult<Subscription$ListenState>> subscribe$ListenState(
+          [Options$Subscription$ListenState? options]) =>
+      this.subscribe(options ?? Options$Subscription$ListenState());
+  graphql.ObservableQuery<Subscription$ListenState>
+      watchSubscription$ListenState(
+              [WatchOptions$Subscription$ListenState? options]) =>
+          this.watchQuery(options ?? WatchOptions$Subscription$ListenState());
+}
+
+graphql.QueryResult<Subscription$ListenState> useSubscription$ListenState(
+        Options$Subscription$ListenState options) =>
+    graphql_flutter.useSubscription(options);
+
+class Subscription$ListenState$Widget
+    extends graphql_flutter.Subscription<Subscription$ListenState> {
+  Subscription$ListenState$Widget({
+    widgets.Key? key,
+    Options$Subscription$ListenState? options,
+    required graphql_flutter.SubscriptionBuilder<Subscription$ListenState>
+        builder,
+    graphql_flutter.OnSubscriptionResult<Subscription$ListenState>?
+        onSubscriptionResult,
+  }) : super(
+          key: key,
+          options: options ?? Options$Subscription$ListenState(),
+          builder: builder,
+          onSubscriptionResult: onSubscriptionResult,
+        );
+}
 
 class Subscription$ListenState$roomState {
   Subscription$ListenState$roomState({
@@ -789,7 +801,6 @@ class Subscription$ListenState$roomState {
     required this.players,
     this.winner,
     this.state,
-    this.$__typename = 'Room',
   });
 
   factory Subscription$ListenState$roomState.fromJson(
@@ -798,7 +809,6 @@ class Subscription$ListenState$roomState {
     final l$players = json['players'];
     final l$winner = json['winner'];
     final l$state = json['state'];
-    final l$$__typename = json['__typename'];
     return Subscription$ListenState$roomState(
       id: (l$id as String),
       players: (l$players as List<dynamic>)
@@ -813,7 +823,6 @@ class Subscription$ListenState$roomState {
           ? null
           : Subscription$ListenState$roomState$state.fromJson(
               (l$state as Map<String, dynamic>)),
-      $__typename: (l$$__typename as String),
     );
   }
 
@@ -825,8 +834,6 @@ class Subscription$ListenState$roomState {
 
   final Subscription$ListenState$roomState$state? state;
 
-  final String $__typename;
-
   Map<String, dynamic> toJson() {
     final _resultData = <String, dynamic>{};
     final l$id = id;
@@ -837,8 +844,6 @@ class Subscription$ListenState$roomState {
     _resultData['winner'] = l$winner?.toJson();
     final l$state = state;
     _resultData['state'] = l$state?.toJson();
-    final l$$__typename = $__typename;
-    _resultData['__typename'] = l$$__typename;
     return _resultData;
   }
 
@@ -848,13 +853,11 @@ class Subscription$ListenState$roomState {
     final l$players = players;
     final l$winner = winner;
     final l$state = state;
-    final l$$__typename = $__typename;
     return Object.hashAll([
       l$id,
       Object.hashAll(l$players.map((v) => v)),
       l$winner,
       l$state,
-      l$$__typename,
     ]);
   }
 
@@ -894,11 +897,6 @@ class Subscription$ListenState$roomState {
     if (l$state != lOther$state) {
       return false;
     }
-    final l$$__typename = $__typename;
-    final lOther$$__typename = other.$__typename;
-    if (l$$__typename != lOther$$__typename) {
-      return false;
-    }
     return true;
   }
 }
@@ -927,7 +925,6 @@ abstract class CopyWith$Subscription$ListenState$roomState<TRes> {
     List<Fragment$PlayerFragment>? players,
     Subscription$ListenState$roomState$winner? winner,
     Subscription$ListenState$roomState$state? state,
-    String? $__typename,
   });
   TRes players(
       Iterable<Fragment$PlayerFragment> Function(
@@ -956,7 +953,6 @@ class _CopyWithImpl$Subscription$ListenState$roomState<TRes>
     Object? players = _undefined,
     Object? winner = _undefined,
     Object? state = _undefined,
-    Object? $__typename = _undefined,
   }) =>
       _then(Subscription$ListenState$roomState(
         id: id == _undefined || id == null ? _instance.id : (id as String),
@@ -969,9 +965,6 @@ class _CopyWithImpl$Subscription$ListenState$roomState<TRes>
         state: state == _undefined
             ? _instance.state
             : (state as Subscription$ListenState$roomState$state?),
-        $__typename: $__typename == _undefined || $__typename == null
-            ? _instance.$__typename
-            : ($__typename as String),
       ));
 
   TRes players(
@@ -1017,7 +1010,6 @@ class _CopyWithStubImpl$Subscription$ListenState$roomState<TRes>
     List<Fragment$PlayerFragment>? players,
     Subscription$ListenState$roomState$winner? winner,
     Subscription$ListenState$roomState$state? state,
-    String? $__typename,
   }) =>
       _res;
 
@@ -1031,42 +1023,27 @@ class _CopyWithStubImpl$Subscription$ListenState$roomState<TRes>
 }
 
 class Subscription$ListenState$roomState$winner {
-  Subscription$ListenState$roomState$winner({
-    required this.name,
-    this.$__typename = 'Player',
-  });
+  Subscription$ListenState$roomState$winner({required this.name});
 
   factory Subscription$ListenState$roomState$winner.fromJson(
       Map<String, dynamic> json) {
     final l$name = json['name'];
-    final l$$__typename = json['__typename'];
-    return Subscription$ListenState$roomState$winner(
-      name: (l$name as String),
-      $__typename: (l$$__typename as String),
-    );
+    return Subscription$ListenState$roomState$winner(name: (l$name as String));
   }
 
   final String name;
-
-  final String $__typename;
 
   Map<String, dynamic> toJson() {
     final _resultData = <String, dynamic>{};
     final l$name = name;
     _resultData['name'] = l$name;
-    final l$$__typename = $__typename;
-    _resultData['__typename'] = l$$__typename;
     return _resultData;
   }
 
   @override
   int get hashCode {
     final l$name = name;
-    final l$$__typename = $__typename;
-    return Object.hashAll([
-      l$name,
-      l$$__typename,
-    ]);
+    return Object.hashAll([l$name]);
   }
 
   @override
@@ -1081,11 +1058,6 @@ class Subscription$ListenState$roomState$winner {
     final l$name = name;
     final lOther$name = other.name;
     if (l$name != lOther$name) {
-      return false;
-    }
-    final l$$__typename = $__typename;
-    final lOther$$__typename = other.$__typename;
-    if (l$$__typename != lOther$$__typename) {
       return false;
     }
     return true;
@@ -1111,10 +1083,7 @@ abstract class CopyWith$Subscription$ListenState$roomState$winner<TRes> {
   factory CopyWith$Subscription$ListenState$roomState$winner.stub(TRes res) =
       _CopyWithStubImpl$Subscription$ListenState$roomState$winner;
 
-  TRes call({
-    String? name,
-    String? $__typename,
-  });
+  TRes call({String? name});
 }
 
 class _CopyWithImpl$Subscription$ListenState$roomState$winner<TRes>
@@ -1130,18 +1099,11 @@ class _CopyWithImpl$Subscription$ListenState$roomState$winner<TRes>
 
   static const _undefined = <dynamic, dynamic>{};
 
-  TRes call({
-    Object? name = _undefined,
-    Object? $__typename = _undefined,
-  }) =>
+  TRes call({Object? name = _undefined}) =>
       _then(Subscription$ListenState$roomState$winner(
-        name: name == _undefined || name == null
-            ? _instance.name
-            : (name as String),
-        $__typename: $__typename == _undefined || $__typename == null
-            ? _instance.$__typename
-            : ($__typename as String),
-      ));
+          name: name == _undefined || name == null
+              ? _instance.name
+              : (name as String)));
 }
 
 class _CopyWithStubImpl$Subscription$ListenState$roomState$winner<TRes>
@@ -1150,11 +1112,7 @@ class _CopyWithStubImpl$Subscription$ListenState$roomState$winner<TRes>
 
   TRes _res;
 
-  call({
-    String? name,
-    String? $__typename,
-  }) =>
-      _res;
+  call({String? name}) => _res;
 }
 
 class Subscription$ListenState$roomState$state {
@@ -1169,7 +1127,6 @@ class Subscription$ListenState$roomState$state {
     required this.validmoves,
     required this.pickCount,
     required this.requireChoose,
-    this.$__typename = 'PlayerState',
   });
 
   factory Subscription$ListenState$roomState$state.fromJson(
@@ -1184,7 +1141,6 @@ class Subscription$ListenState$roomState$state {
     final l$validmoves = json['validmoves'];
     final l$pickCount = json['pickCount'];
     final l$requireChoose = json['requireChoose'];
-    final l$$__typename = json['__typename'];
     return Subscription$ListenState$roomState$state(
       topcard:
           Fragment$CardFragmnet.fromJson((l$topcard as Map<String, dynamic>)),
@@ -1206,7 +1162,6 @@ class Subscription$ListenState$roomState$state {
           .toList(),
       pickCount: (l$pickCount as int),
       requireChoose: (l$requireChoose as bool),
-      $__typename: (l$$__typename as String),
     );
   }
 
@@ -1230,8 +1185,6 @@ class Subscription$ListenState$roomState$state {
 
   final bool requireChoose;
 
-  final String $__typename;
-
   Map<String, dynamic> toJson() {
     final _resultData = <String, dynamic>{};
     final l$topcard = topcard;
@@ -1254,8 +1207,6 @@ class Subscription$ListenState$roomState$state {
     _resultData['pickCount'] = l$pickCount;
     final l$requireChoose = requireChoose;
     _resultData['requireChoose'] = l$requireChoose;
-    final l$$__typename = $__typename;
-    _resultData['__typename'] = l$$__typename;
     return _resultData;
   }
 
@@ -1271,7 +1222,6 @@ class Subscription$ListenState$roomState$state {
     final l$validmoves = validmoves;
     final l$pickCount = pickCount;
     final l$requireChoose = requireChoose;
-    final l$$__typename = $__typename;
     return Object.hashAll([
       l$topcard,
       l$lastNumber,
@@ -1283,7 +1233,6 @@ class Subscription$ListenState$roomState$state {
       Object.hashAll(l$validmoves.map((v) => v)),
       l$pickCount,
       l$requireChoose,
-      l$$__typename,
     ]);
   }
 
@@ -1367,11 +1316,6 @@ class Subscription$ListenState$roomState$state {
     if (l$requireChoose != lOther$requireChoose) {
       return false;
     }
-    final l$$__typename = $__typename;
-    final lOther$$__typename = other.$__typename;
-    if (l$$__typename != lOther$$__typename) {
-      return false;
-    }
     return true;
   }
 }
@@ -1406,7 +1350,6 @@ abstract class CopyWith$Subscription$ListenState$roomState$state<TRes> {
     List<Fragment$CardFragmnet>? validmoves,
     int? pickCount,
     bool? requireChoose,
-    String? $__typename,
   });
   CopyWith$Fragment$CardFragmnet<TRes> get topcard;
   TRes players(
@@ -1448,7 +1391,6 @@ class _CopyWithImpl$Subscription$ListenState$roomState$state<TRes>
     Object? validmoves = _undefined,
     Object? pickCount = _undefined,
     Object? requireChoose = _undefined,
-    Object? $__typename = _undefined,
   }) =>
       _then(Subscription$ListenState$roomState$state(
         topcard: topcard == _undefined || topcard == null
@@ -1481,9 +1423,6 @@ class _CopyWithImpl$Subscription$ListenState$roomState$state<TRes>
         requireChoose: requireChoose == _undefined || requireChoose == null
             ? _instance.requireChoose
             : (requireChoose as bool),
-        $__typename: $__typename == _undefined || $__typename == null
-            ? _instance.$__typename
-            : ($__typename as String),
       ));
 
   CopyWith$Fragment$CardFragmnet<TRes> get topcard {
@@ -1546,7 +1485,6 @@ class _CopyWithStubImpl$Subscription$ListenState$roomState$state<TRes>
     List<Fragment$CardFragmnet>? validmoves,
     int? pickCount,
     bool? requireChoose,
-    String? $__typename,
   }) =>
       _res;
 

@@ -1,11 +1,13 @@
 import 'package:flutter/widgets.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
+import 'package:uno_flutter_ui2/src/graphql/mutations.graphql.dart';
 import 'package:uno_flutter_ui2/src/model/card_model.dart';
 import 'package:uno_flutter_ui2/src/riverpod/state_bloc.dart';
 
 List<Widget> getMainPlayerCards(WidgetRef ref) {
   final state = ref.watch(roomStateBlocProvider);
   final stateNotifier = ref.watch(roomStateBlocProvider.notifier);
+  final move = useMutation$Move();
   final cardList = <Widget>[];
   for (var i = 0; i < state.cards.length; i++) {
     cardList.add(AnimatedPositioned(
@@ -29,7 +31,11 @@ List<Widget> getMainPlayerCards(WidgetRef ref) {
                 if (!state.isFirstTap) {
                   stateNotifier.makeBigForSelection(card.key);
                 }
-                if (state.isFirstTap && state.cards[i].isSelected) {
+                if (state.isFirstTap &&
+                    state.cards[i].isSelected &&
+                    stateNotifier.isCardAllowedToPlayed(card.card.id)) {
+                  move.runMutation(Variables$Mutation$Move(
+                      cardId: card.card.id, cardColor: card.card.color));
                   stateNotifier.removeCard(card.key);
                 }
                 if (state.isFirstTap && !state.cards[i].isSelected) {

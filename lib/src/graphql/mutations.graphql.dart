@@ -1,5 +1,9 @@
 import '../../schema.graphql.dart';
+import 'dart:async';
+import 'package:flutter/widgets.dart' as widgets;
 import 'package:gql/ast.dart';
+import 'package:graphql/client.dart' as graphql;
+import 'package:graphql_flutter/graphql_flutter.dart' as graphql_flutter;
 
 class Variables$Mutation$JoinGame {
   factory Variables$Mutation$JoinGame({
@@ -130,41 +134,26 @@ class _CopyWithStubImpl$Variables$Mutation$JoinGame<TRes>
 }
 
 class Mutation$JoinGame {
-  Mutation$JoinGame({
-    required this.join,
-    this.$__typename = 'Mutation',
-  });
+  Mutation$JoinGame({required this.join});
 
   factory Mutation$JoinGame.fromJson(Map<String, dynamic> json) {
     final l$join = json['join'];
-    final l$$__typename = json['__typename'];
-    return Mutation$JoinGame(
-      join: (l$join as String),
-      $__typename: (l$$__typename as String),
-    );
+    return Mutation$JoinGame(join: (l$join as String));
   }
 
   final String join;
-
-  final String $__typename;
 
   Map<String, dynamic> toJson() {
     final _resultData = <String, dynamic>{};
     final l$join = join;
     _resultData['join'] = l$join;
-    final l$$__typename = $__typename;
-    _resultData['__typename'] = l$$__typename;
     return _resultData;
   }
 
   @override
   int get hashCode {
     final l$join = join;
-    final l$$__typename = $__typename;
-    return Object.hashAll([
-      l$join,
-      l$$__typename,
-    ]);
+    return Object.hashAll([l$join]);
   }
 
   @override
@@ -178,11 +167,6 @@ class Mutation$JoinGame {
     final l$join = join;
     final lOther$join = other.join;
     if (l$join != lOther$join) {
-      return false;
-    }
-    final l$$__typename = $__typename;
-    final lOther$$__typename = other.$__typename;
-    if (l$$__typename != lOther$$__typename) {
       return false;
     }
     return true;
@@ -206,10 +190,7 @@ abstract class CopyWith$Mutation$JoinGame<TRes> {
   factory CopyWith$Mutation$JoinGame.stub(TRes res) =
       _CopyWithStubImpl$Mutation$JoinGame;
 
-  TRes call({
-    String? join,
-    String? $__typename,
-  });
+  TRes call({String? join});
 }
 
 class _CopyWithImpl$Mutation$JoinGame<TRes>
@@ -225,18 +206,10 @@ class _CopyWithImpl$Mutation$JoinGame<TRes>
 
   static const _undefined = <dynamic, dynamic>{};
 
-  TRes call({
-    Object? join = _undefined,
-    Object? $__typename = _undefined,
-  }) =>
-      _then(Mutation$JoinGame(
-        join: join == _undefined || join == null
-            ? _instance.join
-            : (join as String),
-        $__typename: $__typename == _undefined || $__typename == null
-            ? _instance.$__typename
-            : ($__typename as String),
-      ));
+  TRes call({Object? join = _undefined}) => _then(Mutation$JoinGame(
+      join: join == _undefined || join == null
+          ? _instance.join
+          : (join as String)));
 }
 
 class _CopyWithStubImpl$Mutation$JoinGame<TRes>
@@ -245,11 +218,7 @@ class _CopyWithStubImpl$Mutation$JoinGame<TRes>
 
   TRes _res;
 
-  call({
-    String? join,
-    String? $__typename,
-  }) =>
-      _res;
+  call({String? join}) => _res;
 }
 
 const documentNodeMutationJoinGame = DocumentNode(definitions: [
@@ -293,54 +262,238 @@ const documentNodeMutationJoinGame = DocumentNode(definitions: [
         ],
         directives: [],
         selectionSet: null,
-      ),
-      FieldNode(
-        name: NameNode(value: '__typename'),
-        alias: null,
-        arguments: [],
-        directives: [],
-        selectionSet: null,
-      ),
+      )
     ]),
   ),
 ]);
+Mutation$JoinGame _parserFn$Mutation$JoinGame(Map<String, dynamic> data) =>
+    Mutation$JoinGame.fromJson(data);
+typedef OnMutationCompleted$Mutation$JoinGame = FutureOr<void> Function(
+  Map<String, dynamic>?,
+  Mutation$JoinGame?,
+);
+
+class Options$Mutation$JoinGame
+    extends graphql.MutationOptions<Mutation$JoinGame> {
+  Options$Mutation$JoinGame({
+    String? operationName,
+    required Variables$Mutation$JoinGame variables,
+    graphql.FetchPolicy? fetchPolicy,
+    graphql.ErrorPolicy? errorPolicy,
+    graphql.CacheRereadPolicy? cacheRereadPolicy,
+    Object? optimisticResult,
+    Mutation$JoinGame? typedOptimisticResult,
+    graphql.Context? context,
+    OnMutationCompleted$Mutation$JoinGame? onCompleted,
+    graphql.OnMutationUpdate<Mutation$JoinGame>? update,
+    graphql.OnError? onError,
+  })  : onCompletedWithParsed = onCompleted,
+        super(
+          variables: variables.toJson(),
+          operationName: operationName,
+          fetchPolicy: fetchPolicy,
+          errorPolicy: errorPolicy,
+          cacheRereadPolicy: cacheRereadPolicy,
+          optimisticResult: optimisticResult ?? typedOptimisticResult?.toJson(),
+          context: context,
+          onCompleted: onCompleted == null
+              ? null
+              : (data) => onCompleted(
+                    data,
+                    data == null ? null : _parserFn$Mutation$JoinGame(data),
+                  ),
+          update: update,
+          onError: onError,
+          document: documentNodeMutationJoinGame,
+          parserFn: _parserFn$Mutation$JoinGame,
+        );
+
+  final OnMutationCompleted$Mutation$JoinGame? onCompletedWithParsed;
+
+  @override
+  List<Object?> get properties => [
+        ...super.onCompleted == null
+            ? super.properties
+            : super.properties.where((property) => property != onCompleted),
+        onCompletedWithParsed,
+      ];
+}
+
+class WatchOptions$Mutation$JoinGame
+    extends graphql.WatchQueryOptions<Mutation$JoinGame> {
+  WatchOptions$Mutation$JoinGame({
+    String? operationName,
+    required Variables$Mutation$JoinGame variables,
+    graphql.FetchPolicy? fetchPolicy,
+    graphql.ErrorPolicy? errorPolicy,
+    graphql.CacheRereadPolicy? cacheRereadPolicy,
+    Object? optimisticResult,
+    Mutation$JoinGame? typedOptimisticResult,
+    graphql.Context? context,
+    Duration? pollInterval,
+    bool? eagerlyFetchResults,
+    bool carryForwardDataOnException = true,
+    bool fetchResults = false,
+  }) : super(
+          variables: variables.toJson(),
+          operationName: operationName,
+          fetchPolicy: fetchPolicy,
+          errorPolicy: errorPolicy,
+          cacheRereadPolicy: cacheRereadPolicy,
+          optimisticResult: optimisticResult ?? typedOptimisticResult?.toJson(),
+          context: context,
+          document: documentNodeMutationJoinGame,
+          pollInterval: pollInterval,
+          eagerlyFetchResults: eagerlyFetchResults,
+          carryForwardDataOnException: carryForwardDataOnException,
+          fetchResults: fetchResults,
+          parserFn: _parserFn$Mutation$JoinGame,
+        );
+}
+
+extension ClientExtension$Mutation$JoinGame on graphql.GraphQLClient {
+  Future<graphql.QueryResult<Mutation$JoinGame>> mutate$JoinGame(
+          Options$Mutation$JoinGame options) async =>
+      await this.mutate(options);
+  graphql.ObservableQuery<Mutation$JoinGame> watchMutation$JoinGame(
+          WatchOptions$Mutation$JoinGame options) =>
+      this.watchMutation(options);
+}
+
+class Mutation$JoinGame$HookResult {
+  Mutation$JoinGame$HookResult(
+    this.runMutation,
+    this.result,
+  );
+
+  final RunMutation$Mutation$JoinGame runMutation;
+
+  final graphql.QueryResult<Mutation$JoinGame> result;
+}
+
+Mutation$JoinGame$HookResult useMutation$JoinGame(
+    [WidgetOptions$Mutation$JoinGame? options]) {
+  final result =
+      graphql_flutter.useMutation(options ?? WidgetOptions$Mutation$JoinGame());
+  return Mutation$JoinGame$HookResult(
+    (variables, {optimisticResult, typedOptimisticResult}) =>
+        result.runMutation(
+      variables.toJson(),
+      optimisticResult: optimisticResult ?? typedOptimisticResult?.toJson(),
+    ),
+    result.result,
+  );
+}
+
+graphql.ObservableQuery<Mutation$JoinGame> useWatchMutation$JoinGame(
+        WatchOptions$Mutation$JoinGame options) =>
+    graphql_flutter.useWatchMutation(options);
+
+class WidgetOptions$Mutation$JoinGame
+    extends graphql.MutationOptions<Mutation$JoinGame> {
+  WidgetOptions$Mutation$JoinGame({
+    String? operationName,
+    graphql.FetchPolicy? fetchPolicy,
+    graphql.ErrorPolicy? errorPolicy,
+    graphql.CacheRereadPolicy? cacheRereadPolicy,
+    Object? optimisticResult,
+    Mutation$JoinGame? typedOptimisticResult,
+    graphql.Context? context,
+    OnMutationCompleted$Mutation$JoinGame? onCompleted,
+    graphql.OnMutationUpdate<Mutation$JoinGame>? update,
+    graphql.OnError? onError,
+  })  : onCompletedWithParsed = onCompleted,
+        super(
+          operationName: operationName,
+          fetchPolicy: fetchPolicy,
+          errorPolicy: errorPolicy,
+          cacheRereadPolicy: cacheRereadPolicy,
+          optimisticResult: optimisticResult ?? typedOptimisticResult?.toJson(),
+          context: context,
+          onCompleted: onCompleted == null
+              ? null
+              : (data) => onCompleted(
+                    data,
+                    data == null ? null : _parserFn$Mutation$JoinGame(data),
+                  ),
+          update: update,
+          onError: onError,
+          document: documentNodeMutationJoinGame,
+          parserFn: _parserFn$Mutation$JoinGame,
+        );
+
+  final OnMutationCompleted$Mutation$JoinGame? onCompletedWithParsed;
+
+  @override
+  List<Object?> get properties => [
+        ...super.onCompleted == null
+            ? super.properties
+            : super.properties.where((property) => property != onCompleted),
+        onCompletedWithParsed,
+      ];
+}
+
+typedef RunMutation$Mutation$JoinGame
+    = graphql.MultiSourceResult<Mutation$JoinGame> Function(
+  Variables$Mutation$JoinGame, {
+  Object? optimisticResult,
+  Mutation$JoinGame? typedOptimisticResult,
+});
+typedef Builder$Mutation$JoinGame = widgets.Widget Function(
+  RunMutation$Mutation$JoinGame,
+  graphql.QueryResult<Mutation$JoinGame>?,
+);
+
+class Mutation$JoinGame$Widget
+    extends graphql_flutter.Mutation<Mutation$JoinGame> {
+  Mutation$JoinGame$Widget({
+    widgets.Key? key,
+    WidgetOptions$Mutation$JoinGame? options,
+    required Builder$Mutation$JoinGame builder,
+  }) : super(
+          key: key,
+          options: options ?? WidgetOptions$Mutation$JoinGame(),
+          builder: (
+            run,
+            result,
+          ) =>
+              builder(
+            (
+              variables, {
+              optimisticResult,
+              typedOptimisticResult,
+            }) =>
+                run(
+              variables.toJson(),
+              optimisticResult:
+                  optimisticResult ?? typedOptimisticResult?.toJson(),
+            ),
+            result,
+          ),
+        );
+}
 
 class Mutation$StartGame {
-  Mutation$StartGame({
-    required this.startGame,
-    this.$__typename = 'Mutation',
-  });
+  Mutation$StartGame({required this.startGame});
 
   factory Mutation$StartGame.fromJson(Map<String, dynamic> json) {
     final l$startGame = json['startGame'];
-    final l$$__typename = json['__typename'];
-    return Mutation$StartGame(
-      startGame: (l$startGame as bool),
-      $__typename: (l$$__typename as String),
-    );
+    return Mutation$StartGame(startGame: (l$startGame as bool));
   }
 
   final bool startGame;
-
-  final String $__typename;
 
   Map<String, dynamic> toJson() {
     final _resultData = <String, dynamic>{};
     final l$startGame = startGame;
     _resultData['startGame'] = l$startGame;
-    final l$$__typename = $__typename;
-    _resultData['__typename'] = l$$__typename;
     return _resultData;
   }
 
   @override
   int get hashCode {
     final l$startGame = startGame;
-    final l$$__typename = $__typename;
-    return Object.hashAll([
-      l$startGame,
-      l$$__typename,
-    ]);
+    return Object.hashAll([l$startGame]);
   }
 
   @override
@@ -354,11 +507,6 @@ class Mutation$StartGame {
     final l$startGame = startGame;
     final lOther$startGame = other.startGame;
     if (l$startGame != lOther$startGame) {
-      return false;
-    }
-    final l$$__typename = $__typename;
-    final lOther$$__typename = other.$__typename;
-    if (l$$__typename != lOther$$__typename) {
       return false;
     }
     return true;
@@ -382,10 +530,7 @@ abstract class CopyWith$Mutation$StartGame<TRes> {
   factory CopyWith$Mutation$StartGame.stub(TRes res) =
       _CopyWithStubImpl$Mutation$StartGame;
 
-  TRes call({
-    bool? startGame,
-    String? $__typename,
-  });
+  TRes call({bool? startGame});
 }
 
 class _CopyWithImpl$Mutation$StartGame<TRes>
@@ -401,18 +546,10 @@ class _CopyWithImpl$Mutation$StartGame<TRes>
 
   static const _undefined = <dynamic, dynamic>{};
 
-  TRes call({
-    Object? startGame = _undefined,
-    Object? $__typename = _undefined,
-  }) =>
-      _then(Mutation$StartGame(
-        startGame: startGame == _undefined || startGame == null
-            ? _instance.startGame
-            : (startGame as bool),
-        $__typename: $__typename == _undefined || $__typename == null
-            ? _instance.$__typename
-            : ($__typename as String),
-      ));
+  TRes call({Object? startGame = _undefined}) => _then(Mutation$StartGame(
+      startGame: startGame == _undefined || startGame == null
+          ? _instance.startGame
+          : (startGame as bool)));
 }
 
 class _CopyWithStubImpl$Mutation$StartGame<TRes>
@@ -421,11 +558,7 @@ class _CopyWithStubImpl$Mutation$StartGame<TRes>
 
   TRes _res;
 
-  call({
-    bool? startGame,
-    String? $__typename,
-  }) =>
-      _res;
+  call({bool? startGame}) => _res;
 }
 
 const documentNodeMutationStartGame = DocumentNode(definitions: [
@@ -441,17 +574,210 @@ const documentNodeMutationStartGame = DocumentNode(definitions: [
         arguments: [],
         directives: [],
         selectionSet: null,
-      ),
-      FieldNode(
-        name: NameNode(value: '__typename'),
-        alias: null,
-        arguments: [],
-        directives: [],
-        selectionSet: null,
-      ),
+      )
     ]),
   ),
 ]);
+Mutation$StartGame _parserFn$Mutation$StartGame(Map<String, dynamic> data) =>
+    Mutation$StartGame.fromJson(data);
+typedef OnMutationCompleted$Mutation$StartGame = FutureOr<void> Function(
+  Map<String, dynamic>?,
+  Mutation$StartGame?,
+);
+
+class Options$Mutation$StartGame
+    extends graphql.MutationOptions<Mutation$StartGame> {
+  Options$Mutation$StartGame({
+    String? operationName,
+    graphql.FetchPolicy? fetchPolicy,
+    graphql.ErrorPolicy? errorPolicy,
+    graphql.CacheRereadPolicy? cacheRereadPolicy,
+    Object? optimisticResult,
+    Mutation$StartGame? typedOptimisticResult,
+    graphql.Context? context,
+    OnMutationCompleted$Mutation$StartGame? onCompleted,
+    graphql.OnMutationUpdate<Mutation$StartGame>? update,
+    graphql.OnError? onError,
+  })  : onCompletedWithParsed = onCompleted,
+        super(
+          operationName: operationName,
+          fetchPolicy: fetchPolicy,
+          errorPolicy: errorPolicy,
+          cacheRereadPolicy: cacheRereadPolicy,
+          optimisticResult: optimisticResult ?? typedOptimisticResult?.toJson(),
+          context: context,
+          onCompleted: onCompleted == null
+              ? null
+              : (data) => onCompleted(
+                    data,
+                    data == null ? null : _parserFn$Mutation$StartGame(data),
+                  ),
+          update: update,
+          onError: onError,
+          document: documentNodeMutationStartGame,
+          parserFn: _parserFn$Mutation$StartGame,
+        );
+
+  final OnMutationCompleted$Mutation$StartGame? onCompletedWithParsed;
+
+  @override
+  List<Object?> get properties => [
+        ...super.onCompleted == null
+            ? super.properties
+            : super.properties.where((property) => property != onCompleted),
+        onCompletedWithParsed,
+      ];
+}
+
+class WatchOptions$Mutation$StartGame
+    extends graphql.WatchQueryOptions<Mutation$StartGame> {
+  WatchOptions$Mutation$StartGame({
+    String? operationName,
+    graphql.FetchPolicy? fetchPolicy,
+    graphql.ErrorPolicy? errorPolicy,
+    graphql.CacheRereadPolicy? cacheRereadPolicy,
+    Object? optimisticResult,
+    Mutation$StartGame? typedOptimisticResult,
+    graphql.Context? context,
+    Duration? pollInterval,
+    bool? eagerlyFetchResults,
+    bool carryForwardDataOnException = true,
+    bool fetchResults = false,
+  }) : super(
+          operationName: operationName,
+          fetchPolicy: fetchPolicy,
+          errorPolicy: errorPolicy,
+          cacheRereadPolicy: cacheRereadPolicy,
+          optimisticResult: optimisticResult ?? typedOptimisticResult?.toJson(),
+          context: context,
+          document: documentNodeMutationStartGame,
+          pollInterval: pollInterval,
+          eagerlyFetchResults: eagerlyFetchResults,
+          carryForwardDataOnException: carryForwardDataOnException,
+          fetchResults: fetchResults,
+          parserFn: _parserFn$Mutation$StartGame,
+        );
+}
+
+extension ClientExtension$Mutation$StartGame on graphql.GraphQLClient {
+  Future<graphql.QueryResult<Mutation$StartGame>> mutate$StartGame(
+          [Options$Mutation$StartGame? options]) async =>
+      await this.mutate(options ?? Options$Mutation$StartGame());
+  graphql.ObservableQuery<Mutation$StartGame> watchMutation$StartGame(
+          [WatchOptions$Mutation$StartGame? options]) =>
+      this.watchMutation(options ?? WatchOptions$Mutation$StartGame());
+}
+
+class Mutation$StartGame$HookResult {
+  Mutation$StartGame$HookResult(
+    this.runMutation,
+    this.result,
+  );
+
+  final RunMutation$Mutation$StartGame runMutation;
+
+  final graphql.QueryResult<Mutation$StartGame> result;
+}
+
+Mutation$StartGame$HookResult useMutation$StartGame(
+    [WidgetOptions$Mutation$StartGame? options]) {
+  final result = graphql_flutter
+      .useMutation(options ?? WidgetOptions$Mutation$StartGame());
+  return Mutation$StartGame$HookResult(
+    ({optimisticResult, typedOptimisticResult}) => result.runMutation(
+      const {},
+      optimisticResult: optimisticResult ?? typedOptimisticResult?.toJson(),
+    ),
+    result.result,
+  );
+}
+
+graphql.ObservableQuery<Mutation$StartGame> useWatchMutation$StartGame(
+        [WatchOptions$Mutation$StartGame? options]) =>
+    graphql_flutter
+        .useWatchMutation(options ?? WatchOptions$Mutation$StartGame());
+
+class WidgetOptions$Mutation$StartGame
+    extends graphql.MutationOptions<Mutation$StartGame> {
+  WidgetOptions$Mutation$StartGame({
+    String? operationName,
+    graphql.FetchPolicy? fetchPolicy,
+    graphql.ErrorPolicy? errorPolicy,
+    graphql.CacheRereadPolicy? cacheRereadPolicy,
+    Object? optimisticResult,
+    Mutation$StartGame? typedOptimisticResult,
+    graphql.Context? context,
+    OnMutationCompleted$Mutation$StartGame? onCompleted,
+    graphql.OnMutationUpdate<Mutation$StartGame>? update,
+    graphql.OnError? onError,
+  })  : onCompletedWithParsed = onCompleted,
+        super(
+          operationName: operationName,
+          fetchPolicy: fetchPolicy,
+          errorPolicy: errorPolicy,
+          cacheRereadPolicy: cacheRereadPolicy,
+          optimisticResult: optimisticResult ?? typedOptimisticResult?.toJson(),
+          context: context,
+          onCompleted: onCompleted == null
+              ? null
+              : (data) => onCompleted(
+                    data,
+                    data == null ? null : _parserFn$Mutation$StartGame(data),
+                  ),
+          update: update,
+          onError: onError,
+          document: documentNodeMutationStartGame,
+          parserFn: _parserFn$Mutation$StartGame,
+        );
+
+  final OnMutationCompleted$Mutation$StartGame? onCompletedWithParsed;
+
+  @override
+  List<Object?> get properties => [
+        ...super.onCompleted == null
+            ? super.properties
+            : super.properties.where((property) => property != onCompleted),
+        onCompletedWithParsed,
+      ];
+}
+
+typedef RunMutation$Mutation$StartGame
+    = graphql.MultiSourceResult<Mutation$StartGame> Function({
+  Object? optimisticResult,
+  Mutation$StartGame? typedOptimisticResult,
+});
+typedef Builder$Mutation$StartGame = widgets.Widget Function(
+  RunMutation$Mutation$StartGame,
+  graphql.QueryResult<Mutation$StartGame>?,
+);
+
+class Mutation$StartGame$Widget
+    extends graphql_flutter.Mutation<Mutation$StartGame> {
+  Mutation$StartGame$Widget({
+    widgets.Key? key,
+    WidgetOptions$Mutation$StartGame? options,
+    required Builder$Mutation$StartGame builder,
+  }) : super(
+          key: key,
+          options: options ?? WidgetOptions$Mutation$StartGame(),
+          builder: (
+            run,
+            result,
+          ) =>
+              builder(
+            ({
+              optimisticResult,
+              typedOptimisticResult,
+            }) =>
+                run(
+              const {},
+              optimisticResult:
+                  optimisticResult ?? typedOptimisticResult?.toJson(),
+            ),
+            result,
+          ),
+        );
+}
 
 class Variables$Mutation$Move {
   factory Variables$Mutation$Move({
@@ -583,41 +909,26 @@ class _CopyWithStubImpl$Variables$Mutation$Move<TRes>
 }
 
 class Mutation$Move {
-  Mutation$Move({
-    required this.move,
-    this.$__typename = 'Mutation',
-  });
+  Mutation$Move({required this.move});
 
   factory Mutation$Move.fromJson(Map<String, dynamic> json) {
     final l$move = json['move'];
-    final l$$__typename = json['__typename'];
-    return Mutation$Move(
-      move: (l$move as bool),
-      $__typename: (l$$__typename as String),
-    );
+    return Mutation$Move(move: (l$move as bool));
   }
 
   final bool move;
-
-  final String $__typename;
 
   Map<String, dynamic> toJson() {
     final _resultData = <String, dynamic>{};
     final l$move = move;
     _resultData['move'] = l$move;
-    final l$$__typename = $__typename;
-    _resultData['__typename'] = l$$__typename;
     return _resultData;
   }
 
   @override
   int get hashCode {
     final l$move = move;
-    final l$$__typename = $__typename;
-    return Object.hashAll([
-      l$move,
-      l$$__typename,
-    ]);
+    return Object.hashAll([l$move]);
   }
 
   @override
@@ -631,11 +942,6 @@ class Mutation$Move {
     final l$move = move;
     final lOther$move = other.move;
     if (l$move != lOther$move) {
-      return false;
-    }
-    final l$$__typename = $__typename;
-    final lOther$$__typename = other.$__typename;
-    if (l$$__typename != lOther$$__typename) {
       return false;
     }
     return true;
@@ -658,10 +964,7 @@ abstract class CopyWith$Mutation$Move<TRes> {
   factory CopyWith$Mutation$Move.stub(TRes res) =
       _CopyWithStubImpl$Mutation$Move;
 
-  TRes call({
-    bool? move,
-    String? $__typename,
-  });
+  TRes call({bool? move});
 }
 
 class _CopyWithImpl$Mutation$Move<TRes>
@@ -677,18 +980,10 @@ class _CopyWithImpl$Mutation$Move<TRes>
 
   static const _undefined = <dynamic, dynamic>{};
 
-  TRes call({
-    Object? move = _undefined,
-    Object? $__typename = _undefined,
-  }) =>
-      _then(Mutation$Move(
-        move: move == _undefined || move == null
-            ? _instance.move
-            : (move as bool),
-        $__typename: $__typename == _undefined || $__typename == null
-            ? _instance.$__typename
-            : ($__typename as String),
-      ));
+  TRes call({Object? move = _undefined}) => _then(Mutation$Move(
+      move: move == _undefined || move == null
+          ? _instance.move
+          : (move as bool)));
 }
 
 class _CopyWithStubImpl$Mutation$Move<TRes>
@@ -697,11 +992,7 @@ class _CopyWithStubImpl$Mutation$Move<TRes>
 
   TRes _res;
 
-  call({
-    bool? move,
-    String? $__typename,
-  }) =>
-      _res;
+  call({bool? move}) => _res;
 }
 
 const documentNodeMutationMove = DocumentNode(definitions: [
@@ -745,54 +1036,236 @@ const documentNodeMutationMove = DocumentNode(definitions: [
         ],
         directives: [],
         selectionSet: null,
-      ),
-      FieldNode(
-        name: NameNode(value: '__typename'),
-        alias: null,
-        arguments: [],
-        directives: [],
-        selectionSet: null,
-      ),
+      )
     ]),
   ),
 ]);
+Mutation$Move _parserFn$Mutation$Move(Map<String, dynamic> data) =>
+    Mutation$Move.fromJson(data);
+typedef OnMutationCompleted$Mutation$Move = FutureOr<void> Function(
+  Map<String, dynamic>?,
+  Mutation$Move?,
+);
+
+class Options$Mutation$Move extends graphql.MutationOptions<Mutation$Move> {
+  Options$Mutation$Move({
+    String? operationName,
+    required Variables$Mutation$Move variables,
+    graphql.FetchPolicy? fetchPolicy,
+    graphql.ErrorPolicy? errorPolicy,
+    graphql.CacheRereadPolicy? cacheRereadPolicy,
+    Object? optimisticResult,
+    Mutation$Move? typedOptimisticResult,
+    graphql.Context? context,
+    OnMutationCompleted$Mutation$Move? onCompleted,
+    graphql.OnMutationUpdate<Mutation$Move>? update,
+    graphql.OnError? onError,
+  })  : onCompletedWithParsed = onCompleted,
+        super(
+          variables: variables.toJson(),
+          operationName: operationName,
+          fetchPolicy: fetchPolicy,
+          errorPolicy: errorPolicy,
+          cacheRereadPolicy: cacheRereadPolicy,
+          optimisticResult: optimisticResult ?? typedOptimisticResult?.toJson(),
+          context: context,
+          onCompleted: onCompleted == null
+              ? null
+              : (data) => onCompleted(
+                    data,
+                    data == null ? null : _parserFn$Mutation$Move(data),
+                  ),
+          update: update,
+          onError: onError,
+          document: documentNodeMutationMove,
+          parserFn: _parserFn$Mutation$Move,
+        );
+
+  final OnMutationCompleted$Mutation$Move? onCompletedWithParsed;
+
+  @override
+  List<Object?> get properties => [
+        ...super.onCompleted == null
+            ? super.properties
+            : super.properties.where((property) => property != onCompleted),
+        onCompletedWithParsed,
+      ];
+}
+
+class WatchOptions$Mutation$Move
+    extends graphql.WatchQueryOptions<Mutation$Move> {
+  WatchOptions$Mutation$Move({
+    String? operationName,
+    required Variables$Mutation$Move variables,
+    graphql.FetchPolicy? fetchPolicy,
+    graphql.ErrorPolicy? errorPolicy,
+    graphql.CacheRereadPolicy? cacheRereadPolicy,
+    Object? optimisticResult,
+    Mutation$Move? typedOptimisticResult,
+    graphql.Context? context,
+    Duration? pollInterval,
+    bool? eagerlyFetchResults,
+    bool carryForwardDataOnException = true,
+    bool fetchResults = false,
+  }) : super(
+          variables: variables.toJson(),
+          operationName: operationName,
+          fetchPolicy: fetchPolicy,
+          errorPolicy: errorPolicy,
+          cacheRereadPolicy: cacheRereadPolicy,
+          optimisticResult: optimisticResult ?? typedOptimisticResult?.toJson(),
+          context: context,
+          document: documentNodeMutationMove,
+          pollInterval: pollInterval,
+          eagerlyFetchResults: eagerlyFetchResults,
+          carryForwardDataOnException: carryForwardDataOnException,
+          fetchResults: fetchResults,
+          parserFn: _parserFn$Mutation$Move,
+        );
+}
+
+extension ClientExtension$Mutation$Move on graphql.GraphQLClient {
+  Future<graphql.QueryResult<Mutation$Move>> mutate$Move(
+          Options$Mutation$Move options) async =>
+      await this.mutate(options);
+  graphql.ObservableQuery<Mutation$Move> watchMutation$Move(
+          WatchOptions$Mutation$Move options) =>
+      this.watchMutation(options);
+}
+
+class Mutation$Move$HookResult {
+  Mutation$Move$HookResult(
+    this.runMutation,
+    this.result,
+  );
+
+  final RunMutation$Mutation$Move runMutation;
+
+  final graphql.QueryResult<Mutation$Move> result;
+}
+
+Mutation$Move$HookResult useMutation$Move(
+    [WidgetOptions$Mutation$Move? options]) {
+  final result =
+      graphql_flutter.useMutation(options ?? WidgetOptions$Mutation$Move());
+  return Mutation$Move$HookResult(
+    (variables, {optimisticResult, typedOptimisticResult}) =>
+        result.runMutation(
+      variables.toJson(),
+      optimisticResult: optimisticResult ?? typedOptimisticResult?.toJson(),
+    ),
+    result.result,
+  );
+}
+
+graphql.ObservableQuery<Mutation$Move> useWatchMutation$Move(
+        WatchOptions$Mutation$Move options) =>
+    graphql_flutter.useWatchMutation(options);
+
+class WidgetOptions$Mutation$Move
+    extends graphql.MutationOptions<Mutation$Move> {
+  WidgetOptions$Mutation$Move({
+    String? operationName,
+    graphql.FetchPolicy? fetchPolicy,
+    graphql.ErrorPolicy? errorPolicy,
+    graphql.CacheRereadPolicy? cacheRereadPolicy,
+    Object? optimisticResult,
+    Mutation$Move? typedOptimisticResult,
+    graphql.Context? context,
+    OnMutationCompleted$Mutation$Move? onCompleted,
+    graphql.OnMutationUpdate<Mutation$Move>? update,
+    graphql.OnError? onError,
+  })  : onCompletedWithParsed = onCompleted,
+        super(
+          operationName: operationName,
+          fetchPolicy: fetchPolicy,
+          errorPolicy: errorPolicy,
+          cacheRereadPolicy: cacheRereadPolicy,
+          optimisticResult: optimisticResult ?? typedOptimisticResult?.toJson(),
+          context: context,
+          onCompleted: onCompleted == null
+              ? null
+              : (data) => onCompleted(
+                    data,
+                    data == null ? null : _parserFn$Mutation$Move(data),
+                  ),
+          update: update,
+          onError: onError,
+          document: documentNodeMutationMove,
+          parserFn: _parserFn$Mutation$Move,
+        );
+
+  final OnMutationCompleted$Mutation$Move? onCompletedWithParsed;
+
+  @override
+  List<Object?> get properties => [
+        ...super.onCompleted == null
+            ? super.properties
+            : super.properties.where((property) => property != onCompleted),
+        onCompletedWithParsed,
+      ];
+}
+
+typedef RunMutation$Mutation$Move = graphql.MultiSourceResult<Mutation$Move>
+    Function(
+  Variables$Mutation$Move, {
+  Object? optimisticResult,
+  Mutation$Move? typedOptimisticResult,
+});
+typedef Builder$Mutation$Move = widgets.Widget Function(
+  RunMutation$Mutation$Move,
+  graphql.QueryResult<Mutation$Move>?,
+);
+
+class Mutation$Move$Widget extends graphql_flutter.Mutation<Mutation$Move> {
+  Mutation$Move$Widget({
+    widgets.Key? key,
+    WidgetOptions$Mutation$Move? options,
+    required Builder$Mutation$Move builder,
+  }) : super(
+          key: key,
+          options: options ?? WidgetOptions$Mutation$Move(),
+          builder: (
+            run,
+            result,
+          ) =>
+              builder(
+            (
+              variables, {
+              optimisticResult,
+              typedOptimisticResult,
+            }) =>
+                run(
+              variables.toJson(),
+              optimisticResult:
+                  optimisticResult ?? typedOptimisticResult?.toJson(),
+            ),
+            result,
+          ),
+        );
+}
 
 class Mutation$PickCard {
-  Mutation$PickCard({
-    required this.pickCard,
-    this.$__typename = 'Mutation',
-  });
+  Mutation$PickCard({required this.pickCard});
 
   factory Mutation$PickCard.fromJson(Map<String, dynamic> json) {
     final l$pickCard = json['pickCard'];
-    final l$$__typename = json['__typename'];
-    return Mutation$PickCard(
-      pickCard: (l$pickCard as bool),
-      $__typename: (l$$__typename as String),
-    );
+    return Mutation$PickCard(pickCard: (l$pickCard as bool));
   }
 
   final bool pickCard;
-
-  final String $__typename;
 
   Map<String, dynamic> toJson() {
     final _resultData = <String, dynamic>{};
     final l$pickCard = pickCard;
     _resultData['pickCard'] = l$pickCard;
-    final l$$__typename = $__typename;
-    _resultData['__typename'] = l$$__typename;
     return _resultData;
   }
 
   @override
   int get hashCode {
     final l$pickCard = pickCard;
-    final l$$__typename = $__typename;
-    return Object.hashAll([
-      l$pickCard,
-      l$$__typename,
-    ]);
+    return Object.hashAll([l$pickCard]);
   }
 
   @override
@@ -806,11 +1279,6 @@ class Mutation$PickCard {
     final l$pickCard = pickCard;
     final lOther$pickCard = other.pickCard;
     if (l$pickCard != lOther$pickCard) {
-      return false;
-    }
-    final l$$__typename = $__typename;
-    final lOther$$__typename = other.$__typename;
-    if (l$$__typename != lOther$$__typename) {
       return false;
     }
     return true;
@@ -834,10 +1302,7 @@ abstract class CopyWith$Mutation$PickCard<TRes> {
   factory CopyWith$Mutation$PickCard.stub(TRes res) =
       _CopyWithStubImpl$Mutation$PickCard;
 
-  TRes call({
-    bool? pickCard,
-    String? $__typename,
-  });
+  TRes call({bool? pickCard});
 }
 
 class _CopyWithImpl$Mutation$PickCard<TRes>
@@ -853,18 +1318,10 @@ class _CopyWithImpl$Mutation$PickCard<TRes>
 
   static const _undefined = <dynamic, dynamic>{};
 
-  TRes call({
-    Object? pickCard = _undefined,
-    Object? $__typename = _undefined,
-  }) =>
-      _then(Mutation$PickCard(
-        pickCard: pickCard == _undefined || pickCard == null
-            ? _instance.pickCard
-            : (pickCard as bool),
-        $__typename: $__typename == _undefined || $__typename == null
-            ? _instance.$__typename
-            : ($__typename as String),
-      ));
+  TRes call({Object? pickCard = _undefined}) => _then(Mutation$PickCard(
+      pickCard: pickCard == _undefined || pickCard == null
+          ? _instance.pickCard
+          : (pickCard as bool)));
 }
 
 class _CopyWithStubImpl$Mutation$PickCard<TRes>
@@ -873,11 +1330,7 @@ class _CopyWithStubImpl$Mutation$PickCard<TRes>
 
   TRes _res;
 
-  call({
-    bool? pickCard,
-    String? $__typename,
-  }) =>
-      _res;
+  call({bool? pickCard}) => _res;
 }
 
 const documentNodeMutationPickCard = DocumentNode(definitions: [
@@ -893,54 +1346,232 @@ const documentNodeMutationPickCard = DocumentNode(definitions: [
         arguments: [],
         directives: [],
         selectionSet: null,
-      ),
-      FieldNode(
-        name: NameNode(value: '__typename'),
-        alias: null,
-        arguments: [],
-        directives: [],
-        selectionSet: null,
-      ),
+      )
     ]),
   ),
 ]);
+Mutation$PickCard _parserFn$Mutation$PickCard(Map<String, dynamic> data) =>
+    Mutation$PickCard.fromJson(data);
+typedef OnMutationCompleted$Mutation$PickCard = FutureOr<void> Function(
+  Map<String, dynamic>?,
+  Mutation$PickCard?,
+);
+
+class Options$Mutation$PickCard
+    extends graphql.MutationOptions<Mutation$PickCard> {
+  Options$Mutation$PickCard({
+    String? operationName,
+    graphql.FetchPolicy? fetchPolicy,
+    graphql.ErrorPolicy? errorPolicy,
+    graphql.CacheRereadPolicy? cacheRereadPolicy,
+    Object? optimisticResult,
+    Mutation$PickCard? typedOptimisticResult,
+    graphql.Context? context,
+    OnMutationCompleted$Mutation$PickCard? onCompleted,
+    graphql.OnMutationUpdate<Mutation$PickCard>? update,
+    graphql.OnError? onError,
+  })  : onCompletedWithParsed = onCompleted,
+        super(
+          operationName: operationName,
+          fetchPolicy: fetchPolicy,
+          errorPolicy: errorPolicy,
+          cacheRereadPolicy: cacheRereadPolicy,
+          optimisticResult: optimisticResult ?? typedOptimisticResult?.toJson(),
+          context: context,
+          onCompleted: onCompleted == null
+              ? null
+              : (data) => onCompleted(
+                    data,
+                    data == null ? null : _parserFn$Mutation$PickCard(data),
+                  ),
+          update: update,
+          onError: onError,
+          document: documentNodeMutationPickCard,
+          parserFn: _parserFn$Mutation$PickCard,
+        );
+
+  final OnMutationCompleted$Mutation$PickCard? onCompletedWithParsed;
+
+  @override
+  List<Object?> get properties => [
+        ...super.onCompleted == null
+            ? super.properties
+            : super.properties.where((property) => property != onCompleted),
+        onCompletedWithParsed,
+      ];
+}
+
+class WatchOptions$Mutation$PickCard
+    extends graphql.WatchQueryOptions<Mutation$PickCard> {
+  WatchOptions$Mutation$PickCard({
+    String? operationName,
+    graphql.FetchPolicy? fetchPolicy,
+    graphql.ErrorPolicy? errorPolicy,
+    graphql.CacheRereadPolicy? cacheRereadPolicy,
+    Object? optimisticResult,
+    Mutation$PickCard? typedOptimisticResult,
+    graphql.Context? context,
+    Duration? pollInterval,
+    bool? eagerlyFetchResults,
+    bool carryForwardDataOnException = true,
+    bool fetchResults = false,
+  }) : super(
+          operationName: operationName,
+          fetchPolicy: fetchPolicy,
+          errorPolicy: errorPolicy,
+          cacheRereadPolicy: cacheRereadPolicy,
+          optimisticResult: optimisticResult ?? typedOptimisticResult?.toJson(),
+          context: context,
+          document: documentNodeMutationPickCard,
+          pollInterval: pollInterval,
+          eagerlyFetchResults: eagerlyFetchResults,
+          carryForwardDataOnException: carryForwardDataOnException,
+          fetchResults: fetchResults,
+          parserFn: _parserFn$Mutation$PickCard,
+        );
+}
+
+extension ClientExtension$Mutation$PickCard on graphql.GraphQLClient {
+  Future<graphql.QueryResult<Mutation$PickCard>> mutate$PickCard(
+          [Options$Mutation$PickCard? options]) async =>
+      await this.mutate(options ?? Options$Mutation$PickCard());
+  graphql.ObservableQuery<Mutation$PickCard> watchMutation$PickCard(
+          [WatchOptions$Mutation$PickCard? options]) =>
+      this.watchMutation(options ?? WatchOptions$Mutation$PickCard());
+}
+
+class Mutation$PickCard$HookResult {
+  Mutation$PickCard$HookResult(
+    this.runMutation,
+    this.result,
+  );
+
+  final RunMutation$Mutation$PickCard runMutation;
+
+  final graphql.QueryResult<Mutation$PickCard> result;
+}
+
+Mutation$PickCard$HookResult useMutation$PickCard(
+    [WidgetOptions$Mutation$PickCard? options]) {
+  final result =
+      graphql_flutter.useMutation(options ?? WidgetOptions$Mutation$PickCard());
+  return Mutation$PickCard$HookResult(
+    ({optimisticResult, typedOptimisticResult}) => result.runMutation(
+      const {},
+      optimisticResult: optimisticResult ?? typedOptimisticResult?.toJson(),
+    ),
+    result.result,
+  );
+}
+
+graphql.ObservableQuery<Mutation$PickCard> useWatchMutation$PickCard(
+        [WatchOptions$Mutation$PickCard? options]) =>
+    graphql_flutter
+        .useWatchMutation(options ?? WatchOptions$Mutation$PickCard());
+
+class WidgetOptions$Mutation$PickCard
+    extends graphql.MutationOptions<Mutation$PickCard> {
+  WidgetOptions$Mutation$PickCard({
+    String? operationName,
+    graphql.FetchPolicy? fetchPolicy,
+    graphql.ErrorPolicy? errorPolicy,
+    graphql.CacheRereadPolicy? cacheRereadPolicy,
+    Object? optimisticResult,
+    Mutation$PickCard? typedOptimisticResult,
+    graphql.Context? context,
+    OnMutationCompleted$Mutation$PickCard? onCompleted,
+    graphql.OnMutationUpdate<Mutation$PickCard>? update,
+    graphql.OnError? onError,
+  })  : onCompletedWithParsed = onCompleted,
+        super(
+          operationName: operationName,
+          fetchPolicy: fetchPolicy,
+          errorPolicy: errorPolicy,
+          cacheRereadPolicy: cacheRereadPolicy,
+          optimisticResult: optimisticResult ?? typedOptimisticResult?.toJson(),
+          context: context,
+          onCompleted: onCompleted == null
+              ? null
+              : (data) => onCompleted(
+                    data,
+                    data == null ? null : _parserFn$Mutation$PickCard(data),
+                  ),
+          update: update,
+          onError: onError,
+          document: documentNodeMutationPickCard,
+          parserFn: _parserFn$Mutation$PickCard,
+        );
+
+  final OnMutationCompleted$Mutation$PickCard? onCompletedWithParsed;
+
+  @override
+  List<Object?> get properties => [
+        ...super.onCompleted == null
+            ? super.properties
+            : super.properties.where((property) => property != onCompleted),
+        onCompletedWithParsed,
+      ];
+}
+
+typedef RunMutation$Mutation$PickCard
+    = graphql.MultiSourceResult<Mutation$PickCard> Function({
+  Object? optimisticResult,
+  Mutation$PickCard? typedOptimisticResult,
+});
+typedef Builder$Mutation$PickCard = widgets.Widget Function(
+  RunMutation$Mutation$PickCard,
+  graphql.QueryResult<Mutation$PickCard>?,
+);
+
+class Mutation$PickCard$Widget
+    extends graphql_flutter.Mutation<Mutation$PickCard> {
+  Mutation$PickCard$Widget({
+    widgets.Key? key,
+    WidgetOptions$Mutation$PickCard? options,
+    required Builder$Mutation$PickCard builder,
+  }) : super(
+          key: key,
+          options: options ?? WidgetOptions$Mutation$PickCard(),
+          builder: (
+            run,
+            result,
+          ) =>
+              builder(
+            ({
+              optimisticResult,
+              typedOptimisticResult,
+            }) =>
+                run(
+              const {},
+              optimisticResult:
+                  optimisticResult ?? typedOptimisticResult?.toJson(),
+            ),
+            result,
+          ),
+        );
+}
 
 class Mutation$KeepCard {
-  Mutation$KeepCard({
-    required this.keepCard,
-    this.$__typename = 'Mutation',
-  });
+  Mutation$KeepCard({required this.keepCard});
 
   factory Mutation$KeepCard.fromJson(Map<String, dynamic> json) {
     final l$keepCard = json['keepCard'];
-    final l$$__typename = json['__typename'];
-    return Mutation$KeepCard(
-      keepCard: (l$keepCard as bool),
-      $__typename: (l$$__typename as String),
-    );
+    return Mutation$KeepCard(keepCard: (l$keepCard as bool));
   }
 
   final bool keepCard;
-
-  final String $__typename;
 
   Map<String, dynamic> toJson() {
     final _resultData = <String, dynamic>{};
     final l$keepCard = keepCard;
     _resultData['keepCard'] = l$keepCard;
-    final l$$__typename = $__typename;
-    _resultData['__typename'] = l$$__typename;
     return _resultData;
   }
 
   @override
   int get hashCode {
     final l$keepCard = keepCard;
-    final l$$__typename = $__typename;
-    return Object.hashAll([
-      l$keepCard,
-      l$$__typename,
-    ]);
+    return Object.hashAll([l$keepCard]);
   }
 
   @override
@@ -954,11 +1585,6 @@ class Mutation$KeepCard {
     final l$keepCard = keepCard;
     final lOther$keepCard = other.keepCard;
     if (l$keepCard != lOther$keepCard) {
-      return false;
-    }
-    final l$$__typename = $__typename;
-    final lOther$$__typename = other.$__typename;
-    if (l$$__typename != lOther$$__typename) {
       return false;
     }
     return true;
@@ -982,10 +1608,7 @@ abstract class CopyWith$Mutation$KeepCard<TRes> {
   factory CopyWith$Mutation$KeepCard.stub(TRes res) =
       _CopyWithStubImpl$Mutation$KeepCard;
 
-  TRes call({
-    bool? keepCard,
-    String? $__typename,
-  });
+  TRes call({bool? keepCard});
 }
 
 class _CopyWithImpl$Mutation$KeepCard<TRes>
@@ -1001,18 +1624,10 @@ class _CopyWithImpl$Mutation$KeepCard<TRes>
 
   static const _undefined = <dynamic, dynamic>{};
 
-  TRes call({
-    Object? keepCard = _undefined,
-    Object? $__typename = _undefined,
-  }) =>
-      _then(Mutation$KeepCard(
-        keepCard: keepCard == _undefined || keepCard == null
-            ? _instance.keepCard
-            : (keepCard as bool),
-        $__typename: $__typename == _undefined || $__typename == null
-            ? _instance.$__typename
-            : ($__typename as String),
-      ));
+  TRes call({Object? keepCard = _undefined}) => _then(Mutation$KeepCard(
+      keepCard: keepCard == _undefined || keepCard == null
+          ? _instance.keepCard
+          : (keepCard as bool)));
 }
 
 class _CopyWithStubImpl$Mutation$KeepCard<TRes>
@@ -1021,11 +1636,7 @@ class _CopyWithStubImpl$Mutation$KeepCard<TRes>
 
   TRes _res;
 
-  call({
-    bool? keepCard,
-    String? $__typename,
-  }) =>
-      _res;
+  call({bool? keepCard}) => _res;
 }
 
 const documentNodeMutationKeepCard = DocumentNode(definitions: [
@@ -1041,54 +1652,232 @@ const documentNodeMutationKeepCard = DocumentNode(definitions: [
         arguments: [],
         directives: [],
         selectionSet: null,
-      ),
-      FieldNode(
-        name: NameNode(value: '__typename'),
-        alias: null,
-        arguments: [],
-        directives: [],
-        selectionSet: null,
-      ),
+      )
     ]),
   ),
 ]);
+Mutation$KeepCard _parserFn$Mutation$KeepCard(Map<String, dynamic> data) =>
+    Mutation$KeepCard.fromJson(data);
+typedef OnMutationCompleted$Mutation$KeepCard = FutureOr<void> Function(
+  Map<String, dynamic>?,
+  Mutation$KeepCard?,
+);
+
+class Options$Mutation$KeepCard
+    extends graphql.MutationOptions<Mutation$KeepCard> {
+  Options$Mutation$KeepCard({
+    String? operationName,
+    graphql.FetchPolicy? fetchPolicy,
+    graphql.ErrorPolicy? errorPolicy,
+    graphql.CacheRereadPolicy? cacheRereadPolicy,
+    Object? optimisticResult,
+    Mutation$KeepCard? typedOptimisticResult,
+    graphql.Context? context,
+    OnMutationCompleted$Mutation$KeepCard? onCompleted,
+    graphql.OnMutationUpdate<Mutation$KeepCard>? update,
+    graphql.OnError? onError,
+  })  : onCompletedWithParsed = onCompleted,
+        super(
+          operationName: operationName,
+          fetchPolicy: fetchPolicy,
+          errorPolicy: errorPolicy,
+          cacheRereadPolicy: cacheRereadPolicy,
+          optimisticResult: optimisticResult ?? typedOptimisticResult?.toJson(),
+          context: context,
+          onCompleted: onCompleted == null
+              ? null
+              : (data) => onCompleted(
+                    data,
+                    data == null ? null : _parserFn$Mutation$KeepCard(data),
+                  ),
+          update: update,
+          onError: onError,
+          document: documentNodeMutationKeepCard,
+          parserFn: _parserFn$Mutation$KeepCard,
+        );
+
+  final OnMutationCompleted$Mutation$KeepCard? onCompletedWithParsed;
+
+  @override
+  List<Object?> get properties => [
+        ...super.onCompleted == null
+            ? super.properties
+            : super.properties.where((property) => property != onCompleted),
+        onCompletedWithParsed,
+      ];
+}
+
+class WatchOptions$Mutation$KeepCard
+    extends graphql.WatchQueryOptions<Mutation$KeepCard> {
+  WatchOptions$Mutation$KeepCard({
+    String? operationName,
+    graphql.FetchPolicy? fetchPolicy,
+    graphql.ErrorPolicy? errorPolicy,
+    graphql.CacheRereadPolicy? cacheRereadPolicy,
+    Object? optimisticResult,
+    Mutation$KeepCard? typedOptimisticResult,
+    graphql.Context? context,
+    Duration? pollInterval,
+    bool? eagerlyFetchResults,
+    bool carryForwardDataOnException = true,
+    bool fetchResults = false,
+  }) : super(
+          operationName: operationName,
+          fetchPolicy: fetchPolicy,
+          errorPolicy: errorPolicy,
+          cacheRereadPolicy: cacheRereadPolicy,
+          optimisticResult: optimisticResult ?? typedOptimisticResult?.toJson(),
+          context: context,
+          document: documentNodeMutationKeepCard,
+          pollInterval: pollInterval,
+          eagerlyFetchResults: eagerlyFetchResults,
+          carryForwardDataOnException: carryForwardDataOnException,
+          fetchResults: fetchResults,
+          parserFn: _parserFn$Mutation$KeepCard,
+        );
+}
+
+extension ClientExtension$Mutation$KeepCard on graphql.GraphQLClient {
+  Future<graphql.QueryResult<Mutation$KeepCard>> mutate$KeepCard(
+          [Options$Mutation$KeepCard? options]) async =>
+      await this.mutate(options ?? Options$Mutation$KeepCard());
+  graphql.ObservableQuery<Mutation$KeepCard> watchMutation$KeepCard(
+          [WatchOptions$Mutation$KeepCard? options]) =>
+      this.watchMutation(options ?? WatchOptions$Mutation$KeepCard());
+}
+
+class Mutation$KeepCard$HookResult {
+  Mutation$KeepCard$HookResult(
+    this.runMutation,
+    this.result,
+  );
+
+  final RunMutation$Mutation$KeepCard runMutation;
+
+  final graphql.QueryResult<Mutation$KeepCard> result;
+}
+
+Mutation$KeepCard$HookResult useMutation$KeepCard(
+    [WidgetOptions$Mutation$KeepCard? options]) {
+  final result =
+      graphql_flutter.useMutation(options ?? WidgetOptions$Mutation$KeepCard());
+  return Mutation$KeepCard$HookResult(
+    ({optimisticResult, typedOptimisticResult}) => result.runMutation(
+      const {},
+      optimisticResult: optimisticResult ?? typedOptimisticResult?.toJson(),
+    ),
+    result.result,
+  );
+}
+
+graphql.ObservableQuery<Mutation$KeepCard> useWatchMutation$KeepCard(
+        [WatchOptions$Mutation$KeepCard? options]) =>
+    graphql_flutter
+        .useWatchMutation(options ?? WatchOptions$Mutation$KeepCard());
+
+class WidgetOptions$Mutation$KeepCard
+    extends graphql.MutationOptions<Mutation$KeepCard> {
+  WidgetOptions$Mutation$KeepCard({
+    String? operationName,
+    graphql.FetchPolicy? fetchPolicy,
+    graphql.ErrorPolicy? errorPolicy,
+    graphql.CacheRereadPolicy? cacheRereadPolicy,
+    Object? optimisticResult,
+    Mutation$KeepCard? typedOptimisticResult,
+    graphql.Context? context,
+    OnMutationCompleted$Mutation$KeepCard? onCompleted,
+    graphql.OnMutationUpdate<Mutation$KeepCard>? update,
+    graphql.OnError? onError,
+  })  : onCompletedWithParsed = onCompleted,
+        super(
+          operationName: operationName,
+          fetchPolicy: fetchPolicy,
+          errorPolicy: errorPolicy,
+          cacheRereadPolicy: cacheRereadPolicy,
+          optimisticResult: optimisticResult ?? typedOptimisticResult?.toJson(),
+          context: context,
+          onCompleted: onCompleted == null
+              ? null
+              : (data) => onCompleted(
+                    data,
+                    data == null ? null : _parserFn$Mutation$KeepCard(data),
+                  ),
+          update: update,
+          onError: onError,
+          document: documentNodeMutationKeepCard,
+          parserFn: _parserFn$Mutation$KeepCard,
+        );
+
+  final OnMutationCompleted$Mutation$KeepCard? onCompletedWithParsed;
+
+  @override
+  List<Object?> get properties => [
+        ...super.onCompleted == null
+            ? super.properties
+            : super.properties.where((property) => property != onCompleted),
+        onCompletedWithParsed,
+      ];
+}
+
+typedef RunMutation$Mutation$KeepCard
+    = graphql.MultiSourceResult<Mutation$KeepCard> Function({
+  Object? optimisticResult,
+  Mutation$KeepCard? typedOptimisticResult,
+});
+typedef Builder$Mutation$KeepCard = widgets.Widget Function(
+  RunMutation$Mutation$KeepCard,
+  graphql.QueryResult<Mutation$KeepCard>?,
+);
+
+class Mutation$KeepCard$Widget
+    extends graphql_flutter.Mutation<Mutation$KeepCard> {
+  Mutation$KeepCard$Widget({
+    widgets.Key? key,
+    WidgetOptions$Mutation$KeepCard? options,
+    required Builder$Mutation$KeepCard builder,
+  }) : super(
+          key: key,
+          options: options ?? WidgetOptions$Mutation$KeepCard(),
+          builder: (
+            run,
+            result,
+          ) =>
+              builder(
+            ({
+              optimisticResult,
+              typedOptimisticResult,
+            }) =>
+                run(
+              const {},
+              optimisticResult:
+                  optimisticResult ?? typedOptimisticResult?.toJson(),
+            ),
+            result,
+          ),
+        );
+}
 
 class Mutation$RestartGame {
-  Mutation$RestartGame({
-    required this.restart,
-    this.$__typename = 'Mutation',
-  });
+  Mutation$RestartGame({required this.restart});
 
   factory Mutation$RestartGame.fromJson(Map<String, dynamic> json) {
     final l$restart = json['restart'];
-    final l$$__typename = json['__typename'];
-    return Mutation$RestartGame(
-      restart: (l$restart as bool),
-      $__typename: (l$$__typename as String),
-    );
+    return Mutation$RestartGame(restart: (l$restart as bool));
   }
 
   final bool restart;
-
-  final String $__typename;
 
   Map<String, dynamic> toJson() {
     final _resultData = <String, dynamic>{};
     final l$restart = restart;
     _resultData['restart'] = l$restart;
-    final l$$__typename = $__typename;
-    _resultData['__typename'] = l$$__typename;
     return _resultData;
   }
 
   @override
   int get hashCode {
     final l$restart = restart;
-    final l$$__typename = $__typename;
-    return Object.hashAll([
-      l$restart,
-      l$$__typename,
-    ]);
+    return Object.hashAll([l$restart]);
   }
 
   @override
@@ -1102,11 +1891,6 @@ class Mutation$RestartGame {
     final l$restart = restart;
     final lOther$restart = other.restart;
     if (l$restart != lOther$restart) {
-      return false;
-    }
-    final l$$__typename = $__typename;
-    final lOther$$__typename = other.$__typename;
-    if (l$$__typename != lOther$$__typename) {
       return false;
     }
     return true;
@@ -1130,10 +1914,7 @@ abstract class CopyWith$Mutation$RestartGame<TRes> {
   factory CopyWith$Mutation$RestartGame.stub(TRes res) =
       _CopyWithStubImpl$Mutation$RestartGame;
 
-  TRes call({
-    bool? restart,
-    String? $__typename,
-  });
+  TRes call({bool? restart});
 }
 
 class _CopyWithImpl$Mutation$RestartGame<TRes>
@@ -1149,18 +1930,10 @@ class _CopyWithImpl$Mutation$RestartGame<TRes>
 
   static const _undefined = <dynamic, dynamic>{};
 
-  TRes call({
-    Object? restart = _undefined,
-    Object? $__typename = _undefined,
-  }) =>
-      _then(Mutation$RestartGame(
-        restart: restart == _undefined || restart == null
-            ? _instance.restart
-            : (restart as bool),
-        $__typename: $__typename == _undefined || $__typename == null
-            ? _instance.$__typename
-            : ($__typename as String),
-      ));
+  TRes call({Object? restart = _undefined}) => _then(Mutation$RestartGame(
+      restart: restart == _undefined || restart == null
+          ? _instance.restart
+          : (restart as bool)));
 }
 
 class _CopyWithStubImpl$Mutation$RestartGame<TRes>
@@ -1169,11 +1942,7 @@ class _CopyWithStubImpl$Mutation$RestartGame<TRes>
 
   TRes _res;
 
-  call({
-    bool? restart,
-    String? $__typename,
-  }) =>
-      _res;
+  call({bool? restart}) => _res;
 }
 
 const documentNodeMutationRestartGame = DocumentNode(definitions: [
@@ -1189,55 +1958,235 @@ const documentNodeMutationRestartGame = DocumentNode(definitions: [
         arguments: [],
         directives: [],
         selectionSet: null,
-      ),
-      FieldNode(
-        name: NameNode(value: '__typename'),
-        alias: null,
-        arguments: [],
-        directives: [],
-        selectionSet: null,
-      ),
+      )
     ]),
   ),
 ]);
+Mutation$RestartGame _parserFn$Mutation$RestartGame(
+        Map<String, dynamic> data) =>
+    Mutation$RestartGame.fromJson(data);
+typedef OnMutationCompleted$Mutation$RestartGame = FutureOr<void> Function(
+  Map<String, dynamic>?,
+  Mutation$RestartGame?,
+);
+
+class Options$Mutation$RestartGame
+    extends graphql.MutationOptions<Mutation$RestartGame> {
+  Options$Mutation$RestartGame({
+    String? operationName,
+    graphql.FetchPolicy? fetchPolicy,
+    graphql.ErrorPolicy? errorPolicy,
+    graphql.CacheRereadPolicy? cacheRereadPolicy,
+    Object? optimisticResult,
+    Mutation$RestartGame? typedOptimisticResult,
+    graphql.Context? context,
+    OnMutationCompleted$Mutation$RestartGame? onCompleted,
+    graphql.OnMutationUpdate<Mutation$RestartGame>? update,
+    graphql.OnError? onError,
+  })  : onCompletedWithParsed = onCompleted,
+        super(
+          operationName: operationName,
+          fetchPolicy: fetchPolicy,
+          errorPolicy: errorPolicy,
+          cacheRereadPolicy: cacheRereadPolicy,
+          optimisticResult: optimisticResult ?? typedOptimisticResult?.toJson(),
+          context: context,
+          onCompleted: onCompleted == null
+              ? null
+              : (data) => onCompleted(
+                    data,
+                    data == null ? null : _parserFn$Mutation$RestartGame(data),
+                  ),
+          update: update,
+          onError: onError,
+          document: documentNodeMutationRestartGame,
+          parserFn: _parserFn$Mutation$RestartGame,
+        );
+
+  final OnMutationCompleted$Mutation$RestartGame? onCompletedWithParsed;
+
+  @override
+  List<Object?> get properties => [
+        ...super.onCompleted == null
+            ? super.properties
+            : super.properties.where((property) => property != onCompleted),
+        onCompletedWithParsed,
+      ];
+}
+
+class WatchOptions$Mutation$RestartGame
+    extends graphql.WatchQueryOptions<Mutation$RestartGame> {
+  WatchOptions$Mutation$RestartGame({
+    String? operationName,
+    graphql.FetchPolicy? fetchPolicy,
+    graphql.ErrorPolicy? errorPolicy,
+    graphql.CacheRereadPolicy? cacheRereadPolicy,
+    Object? optimisticResult,
+    Mutation$RestartGame? typedOptimisticResult,
+    graphql.Context? context,
+    Duration? pollInterval,
+    bool? eagerlyFetchResults,
+    bool carryForwardDataOnException = true,
+    bool fetchResults = false,
+  }) : super(
+          operationName: operationName,
+          fetchPolicy: fetchPolicy,
+          errorPolicy: errorPolicy,
+          cacheRereadPolicy: cacheRereadPolicy,
+          optimisticResult: optimisticResult ?? typedOptimisticResult?.toJson(),
+          context: context,
+          document: documentNodeMutationRestartGame,
+          pollInterval: pollInterval,
+          eagerlyFetchResults: eagerlyFetchResults,
+          carryForwardDataOnException: carryForwardDataOnException,
+          fetchResults: fetchResults,
+          parserFn: _parserFn$Mutation$RestartGame,
+        );
+}
+
+extension ClientExtension$Mutation$RestartGame on graphql.GraphQLClient {
+  Future<graphql.QueryResult<Mutation$RestartGame>> mutate$RestartGame(
+          [Options$Mutation$RestartGame? options]) async =>
+      await this.mutate(options ?? Options$Mutation$RestartGame());
+  graphql.ObservableQuery<Mutation$RestartGame> watchMutation$RestartGame(
+          [WatchOptions$Mutation$RestartGame? options]) =>
+      this.watchMutation(options ?? WatchOptions$Mutation$RestartGame());
+}
+
+class Mutation$RestartGame$HookResult {
+  Mutation$RestartGame$HookResult(
+    this.runMutation,
+    this.result,
+  );
+
+  final RunMutation$Mutation$RestartGame runMutation;
+
+  final graphql.QueryResult<Mutation$RestartGame> result;
+}
+
+Mutation$RestartGame$HookResult useMutation$RestartGame(
+    [WidgetOptions$Mutation$RestartGame? options]) {
+  final result = graphql_flutter
+      .useMutation(options ?? WidgetOptions$Mutation$RestartGame());
+  return Mutation$RestartGame$HookResult(
+    ({optimisticResult, typedOptimisticResult}) => result.runMutation(
+      const {},
+      optimisticResult: optimisticResult ?? typedOptimisticResult?.toJson(),
+    ),
+    result.result,
+  );
+}
+
+graphql.ObservableQuery<Mutation$RestartGame> useWatchMutation$RestartGame(
+        [WatchOptions$Mutation$RestartGame? options]) =>
+    graphql_flutter
+        .useWatchMutation(options ?? WatchOptions$Mutation$RestartGame());
+
+class WidgetOptions$Mutation$RestartGame
+    extends graphql.MutationOptions<Mutation$RestartGame> {
+  WidgetOptions$Mutation$RestartGame({
+    String? operationName,
+    graphql.FetchPolicy? fetchPolicy,
+    graphql.ErrorPolicy? errorPolicy,
+    graphql.CacheRereadPolicy? cacheRereadPolicy,
+    Object? optimisticResult,
+    Mutation$RestartGame? typedOptimisticResult,
+    graphql.Context? context,
+    OnMutationCompleted$Mutation$RestartGame? onCompleted,
+    graphql.OnMutationUpdate<Mutation$RestartGame>? update,
+    graphql.OnError? onError,
+  })  : onCompletedWithParsed = onCompleted,
+        super(
+          operationName: operationName,
+          fetchPolicy: fetchPolicy,
+          errorPolicy: errorPolicy,
+          cacheRereadPolicy: cacheRereadPolicy,
+          optimisticResult: optimisticResult ?? typedOptimisticResult?.toJson(),
+          context: context,
+          onCompleted: onCompleted == null
+              ? null
+              : (data) => onCompleted(
+                    data,
+                    data == null ? null : _parserFn$Mutation$RestartGame(data),
+                  ),
+          update: update,
+          onError: onError,
+          document: documentNodeMutationRestartGame,
+          parserFn: _parserFn$Mutation$RestartGame,
+        );
+
+  final OnMutationCompleted$Mutation$RestartGame? onCompletedWithParsed;
+
+  @override
+  List<Object?> get properties => [
+        ...super.onCompleted == null
+            ? super.properties
+            : super.properties.where((property) => property != onCompleted),
+        onCompletedWithParsed,
+      ];
+}
+
+typedef RunMutation$Mutation$RestartGame
+    = graphql.MultiSourceResult<Mutation$RestartGame> Function({
+  Object? optimisticResult,
+  Mutation$RestartGame? typedOptimisticResult,
+});
+typedef Builder$Mutation$RestartGame = widgets.Widget Function(
+  RunMutation$Mutation$RestartGame,
+  graphql.QueryResult<Mutation$RestartGame>?,
+);
+
+class Mutation$RestartGame$Widget
+    extends graphql_flutter.Mutation<Mutation$RestartGame> {
+  Mutation$RestartGame$Widget({
+    widgets.Key? key,
+    WidgetOptions$Mutation$RestartGame? options,
+    required Builder$Mutation$RestartGame builder,
+  }) : super(
+          key: key,
+          options: options ?? WidgetOptions$Mutation$RestartGame(),
+          builder: (
+            run,
+            result,
+          ) =>
+              builder(
+            ({
+              optimisticResult,
+              typedOptimisticResult,
+            }) =>
+                run(
+              const {},
+              optimisticResult:
+                  optimisticResult ?? typedOptimisticResult?.toJson(),
+            ),
+            result,
+          ),
+        );
+}
 
 class Mutation$CreateRoom {
-  Mutation$CreateRoom({
-    required this.createRoom,
-    this.$__typename = 'Mutation',
-  });
+  Mutation$CreateRoom({required this.createRoom});
 
   factory Mutation$CreateRoom.fromJson(Map<String, dynamic> json) {
     final l$createRoom = json['createRoom'];
-    final l$$__typename = json['__typename'];
     return Mutation$CreateRoom(
-      createRoom: Mutation$CreateRoom$createRoom.fromJson(
-          (l$createRoom as Map<String, dynamic>)),
-      $__typename: (l$$__typename as String),
-    );
+        createRoom: Mutation$CreateRoom$createRoom.fromJson(
+            (l$createRoom as Map<String, dynamic>)));
   }
 
   final Mutation$CreateRoom$createRoom createRoom;
-
-  final String $__typename;
 
   Map<String, dynamic> toJson() {
     final _resultData = <String, dynamic>{};
     final l$createRoom = createRoom;
     _resultData['createRoom'] = l$createRoom.toJson();
-    final l$$__typename = $__typename;
-    _resultData['__typename'] = l$$__typename;
     return _resultData;
   }
 
   @override
   int get hashCode {
     final l$createRoom = createRoom;
-    final l$$__typename = $__typename;
-    return Object.hashAll([
-      l$createRoom,
-      l$$__typename,
-    ]);
+    return Object.hashAll([l$createRoom]);
   }
 
   @override
@@ -1251,11 +2200,6 @@ class Mutation$CreateRoom {
     final l$createRoom = createRoom;
     final lOther$createRoom = other.createRoom;
     if (l$createRoom != lOther$createRoom) {
-      return false;
-    }
-    final l$$__typename = $__typename;
-    final lOther$$__typename = other.$__typename;
-    if (l$$__typename != lOther$$__typename) {
       return false;
     }
     return true;
@@ -1279,10 +2223,7 @@ abstract class CopyWith$Mutation$CreateRoom<TRes> {
   factory CopyWith$Mutation$CreateRoom.stub(TRes res) =
       _CopyWithStubImpl$Mutation$CreateRoom;
 
-  TRes call({
-    Mutation$CreateRoom$createRoom? createRoom,
-    String? $__typename,
-  });
+  TRes call({Mutation$CreateRoom$createRoom? createRoom});
   CopyWith$Mutation$CreateRoom$createRoom<TRes> get createRoom;
 }
 
@@ -1299,18 +2240,10 @@ class _CopyWithImpl$Mutation$CreateRoom<TRes>
 
   static const _undefined = <dynamic, dynamic>{};
 
-  TRes call({
-    Object? createRoom = _undefined,
-    Object? $__typename = _undefined,
-  }) =>
-      _then(Mutation$CreateRoom(
-        createRoom: createRoom == _undefined || createRoom == null
-            ? _instance.createRoom
-            : (createRoom as Mutation$CreateRoom$createRoom),
-        $__typename: $__typename == _undefined || $__typename == null
-            ? _instance.$__typename
-            : ($__typename as String),
-      ));
+  TRes call({Object? createRoom = _undefined}) => _then(Mutation$CreateRoom(
+      createRoom: createRoom == _undefined || createRoom == null
+          ? _instance.createRoom
+          : (createRoom as Mutation$CreateRoom$createRoom)));
 
   CopyWith$Mutation$CreateRoom$createRoom<TRes> get createRoom {
     final local$createRoom = _instance.createRoom;
@@ -1325,11 +2258,7 @@ class _CopyWithStubImpl$Mutation$CreateRoom<TRes>
 
   TRes _res;
 
-  call({
-    Mutation$CreateRoom$createRoom? createRoom,
-    String? $__typename,
-  }) =>
-      _res;
+  call({Mutation$CreateRoom$createRoom? createRoom}) => _res;
 
   CopyWith$Mutation$CreateRoom$createRoom<TRes> get createRoom =>
       CopyWith$Mutation$CreateRoom$createRoom.stub(_res);
@@ -1354,63 +2283,234 @@ const documentNodeMutationCreateRoom = DocumentNode(definitions: [
             arguments: [],
             directives: [],
             selectionSet: null,
-          ),
-          FieldNode(
-            name: NameNode(value: '__typename'),
-            alias: null,
-            arguments: [],
-            directives: [],
-            selectionSet: null,
-          ),
+          )
         ]),
-      ),
-      FieldNode(
-        name: NameNode(value: '__typename'),
-        alias: null,
-        arguments: [],
-        directives: [],
-        selectionSet: null,
-      ),
+      )
     ]),
   ),
 ]);
+Mutation$CreateRoom _parserFn$Mutation$CreateRoom(Map<String, dynamic> data) =>
+    Mutation$CreateRoom.fromJson(data);
+typedef OnMutationCompleted$Mutation$CreateRoom = FutureOr<void> Function(
+  Map<String, dynamic>?,
+  Mutation$CreateRoom?,
+);
+
+class Options$Mutation$CreateRoom
+    extends graphql.MutationOptions<Mutation$CreateRoom> {
+  Options$Mutation$CreateRoom({
+    String? operationName,
+    graphql.FetchPolicy? fetchPolicy,
+    graphql.ErrorPolicy? errorPolicy,
+    graphql.CacheRereadPolicy? cacheRereadPolicy,
+    Object? optimisticResult,
+    Mutation$CreateRoom? typedOptimisticResult,
+    graphql.Context? context,
+    OnMutationCompleted$Mutation$CreateRoom? onCompleted,
+    graphql.OnMutationUpdate<Mutation$CreateRoom>? update,
+    graphql.OnError? onError,
+  })  : onCompletedWithParsed = onCompleted,
+        super(
+          operationName: operationName,
+          fetchPolicy: fetchPolicy,
+          errorPolicy: errorPolicy,
+          cacheRereadPolicy: cacheRereadPolicy,
+          optimisticResult: optimisticResult ?? typedOptimisticResult?.toJson(),
+          context: context,
+          onCompleted: onCompleted == null
+              ? null
+              : (data) => onCompleted(
+                    data,
+                    data == null ? null : _parserFn$Mutation$CreateRoom(data),
+                  ),
+          update: update,
+          onError: onError,
+          document: documentNodeMutationCreateRoom,
+          parserFn: _parserFn$Mutation$CreateRoom,
+        );
+
+  final OnMutationCompleted$Mutation$CreateRoom? onCompletedWithParsed;
+
+  @override
+  List<Object?> get properties => [
+        ...super.onCompleted == null
+            ? super.properties
+            : super.properties.where((property) => property != onCompleted),
+        onCompletedWithParsed,
+      ];
+}
+
+class WatchOptions$Mutation$CreateRoom
+    extends graphql.WatchQueryOptions<Mutation$CreateRoom> {
+  WatchOptions$Mutation$CreateRoom({
+    String? operationName,
+    graphql.FetchPolicy? fetchPolicy,
+    graphql.ErrorPolicy? errorPolicy,
+    graphql.CacheRereadPolicy? cacheRereadPolicy,
+    Object? optimisticResult,
+    Mutation$CreateRoom? typedOptimisticResult,
+    graphql.Context? context,
+    Duration? pollInterval,
+    bool? eagerlyFetchResults,
+    bool carryForwardDataOnException = true,
+    bool fetchResults = false,
+  }) : super(
+          operationName: operationName,
+          fetchPolicy: fetchPolicy,
+          errorPolicy: errorPolicy,
+          cacheRereadPolicy: cacheRereadPolicy,
+          optimisticResult: optimisticResult ?? typedOptimisticResult?.toJson(),
+          context: context,
+          document: documentNodeMutationCreateRoom,
+          pollInterval: pollInterval,
+          eagerlyFetchResults: eagerlyFetchResults,
+          carryForwardDataOnException: carryForwardDataOnException,
+          fetchResults: fetchResults,
+          parserFn: _parserFn$Mutation$CreateRoom,
+        );
+}
+
+extension ClientExtension$Mutation$CreateRoom on graphql.GraphQLClient {
+  Future<graphql.QueryResult<Mutation$CreateRoom>> mutate$CreateRoom(
+          [Options$Mutation$CreateRoom? options]) async =>
+      await this.mutate(options ?? Options$Mutation$CreateRoom());
+  graphql.ObservableQuery<Mutation$CreateRoom> watchMutation$CreateRoom(
+          [WatchOptions$Mutation$CreateRoom? options]) =>
+      this.watchMutation(options ?? WatchOptions$Mutation$CreateRoom());
+}
+
+class Mutation$CreateRoom$HookResult {
+  Mutation$CreateRoom$HookResult(
+    this.runMutation,
+    this.result,
+  );
+
+  final RunMutation$Mutation$CreateRoom runMutation;
+
+  final graphql.QueryResult<Mutation$CreateRoom> result;
+}
+
+Mutation$CreateRoom$HookResult useMutation$CreateRoom(
+    [WidgetOptions$Mutation$CreateRoom? options]) {
+  final result = graphql_flutter
+      .useMutation(options ?? WidgetOptions$Mutation$CreateRoom());
+  return Mutation$CreateRoom$HookResult(
+    ({optimisticResult, typedOptimisticResult}) => result.runMutation(
+      const {},
+      optimisticResult: optimisticResult ?? typedOptimisticResult?.toJson(),
+    ),
+    result.result,
+  );
+}
+
+graphql.ObservableQuery<Mutation$CreateRoom> useWatchMutation$CreateRoom(
+        [WatchOptions$Mutation$CreateRoom? options]) =>
+    graphql_flutter
+        .useWatchMutation(options ?? WatchOptions$Mutation$CreateRoom());
+
+class WidgetOptions$Mutation$CreateRoom
+    extends graphql.MutationOptions<Mutation$CreateRoom> {
+  WidgetOptions$Mutation$CreateRoom({
+    String? operationName,
+    graphql.FetchPolicy? fetchPolicy,
+    graphql.ErrorPolicy? errorPolicy,
+    graphql.CacheRereadPolicy? cacheRereadPolicy,
+    Object? optimisticResult,
+    Mutation$CreateRoom? typedOptimisticResult,
+    graphql.Context? context,
+    OnMutationCompleted$Mutation$CreateRoom? onCompleted,
+    graphql.OnMutationUpdate<Mutation$CreateRoom>? update,
+    graphql.OnError? onError,
+  })  : onCompletedWithParsed = onCompleted,
+        super(
+          operationName: operationName,
+          fetchPolicy: fetchPolicy,
+          errorPolicy: errorPolicy,
+          cacheRereadPolicy: cacheRereadPolicy,
+          optimisticResult: optimisticResult ?? typedOptimisticResult?.toJson(),
+          context: context,
+          onCompleted: onCompleted == null
+              ? null
+              : (data) => onCompleted(
+                    data,
+                    data == null ? null : _parserFn$Mutation$CreateRoom(data),
+                  ),
+          update: update,
+          onError: onError,
+          document: documentNodeMutationCreateRoom,
+          parserFn: _parserFn$Mutation$CreateRoom,
+        );
+
+  final OnMutationCompleted$Mutation$CreateRoom? onCompletedWithParsed;
+
+  @override
+  List<Object?> get properties => [
+        ...super.onCompleted == null
+            ? super.properties
+            : super.properties.where((property) => property != onCompleted),
+        onCompletedWithParsed,
+      ];
+}
+
+typedef RunMutation$Mutation$CreateRoom
+    = graphql.MultiSourceResult<Mutation$CreateRoom> Function({
+  Object? optimisticResult,
+  Mutation$CreateRoom? typedOptimisticResult,
+});
+typedef Builder$Mutation$CreateRoom = widgets.Widget Function(
+  RunMutation$Mutation$CreateRoom,
+  graphql.QueryResult<Mutation$CreateRoom>?,
+);
+
+class Mutation$CreateRoom$Widget
+    extends graphql_flutter.Mutation<Mutation$CreateRoom> {
+  Mutation$CreateRoom$Widget({
+    widgets.Key? key,
+    WidgetOptions$Mutation$CreateRoom? options,
+    required Builder$Mutation$CreateRoom builder,
+  }) : super(
+          key: key,
+          options: options ?? WidgetOptions$Mutation$CreateRoom(),
+          builder: (
+            run,
+            result,
+          ) =>
+              builder(
+            ({
+              optimisticResult,
+              typedOptimisticResult,
+            }) =>
+                run(
+              const {},
+              optimisticResult:
+                  optimisticResult ?? typedOptimisticResult?.toJson(),
+            ),
+            result,
+          ),
+        );
+}
 
 class Mutation$CreateRoom$createRoom {
-  Mutation$CreateRoom$createRoom({
-    required this.id,
-    this.$__typename = 'Room',
-  });
+  Mutation$CreateRoom$createRoom({required this.id});
 
   factory Mutation$CreateRoom$createRoom.fromJson(Map<String, dynamic> json) {
     final l$id = json['id'];
-    final l$$__typename = json['__typename'];
-    return Mutation$CreateRoom$createRoom(
-      id: (l$id as String),
-      $__typename: (l$$__typename as String),
-    );
+    return Mutation$CreateRoom$createRoom(id: (l$id as String));
   }
 
   final String id;
-
-  final String $__typename;
 
   Map<String, dynamic> toJson() {
     final _resultData = <String, dynamic>{};
     final l$id = id;
     _resultData['id'] = l$id;
-    final l$$__typename = $__typename;
-    _resultData['__typename'] = l$$__typename;
     return _resultData;
   }
 
   @override
   int get hashCode {
     final l$id = id;
-    final l$$__typename = $__typename;
-    return Object.hashAll([
-      l$id,
-      l$$__typename,
-    ]);
+    return Object.hashAll([l$id]);
   }
 
   @override
@@ -1425,11 +2525,6 @@ class Mutation$CreateRoom$createRoom {
     final l$id = id;
     final lOther$id = other.id;
     if (l$id != lOther$id) {
-      return false;
-    }
-    final l$$__typename = $__typename;
-    final lOther$$__typename = other.$__typename;
-    if (l$$__typename != lOther$$__typename) {
       return false;
     }
     return true;
@@ -1454,10 +2549,7 @@ abstract class CopyWith$Mutation$CreateRoom$createRoom<TRes> {
   factory CopyWith$Mutation$CreateRoom$createRoom.stub(TRes res) =
       _CopyWithStubImpl$Mutation$CreateRoom$createRoom;
 
-  TRes call({
-    String? id,
-    String? $__typename,
-  });
+  TRes call({String? id});
 }
 
 class _CopyWithImpl$Mutation$CreateRoom$createRoom<TRes>
@@ -1473,16 +2565,8 @@ class _CopyWithImpl$Mutation$CreateRoom$createRoom<TRes>
 
   static const _undefined = <dynamic, dynamic>{};
 
-  TRes call({
-    Object? id = _undefined,
-    Object? $__typename = _undefined,
-  }) =>
-      _then(Mutation$CreateRoom$createRoom(
-        id: id == _undefined || id == null ? _instance.id : (id as String),
-        $__typename: $__typename == _undefined || $__typename == null
-            ? _instance.$__typename
-            : ($__typename as String),
-      ));
+  TRes call({Object? id = _undefined}) => _then(Mutation$CreateRoom$createRoom(
+      id: id == _undefined || id == null ? _instance.id : (id as String)));
 }
 
 class _CopyWithStubImpl$Mutation$CreateRoom$createRoom<TRes>
@@ -1491,9 +2575,5 @@ class _CopyWithStubImpl$Mutation$CreateRoom$createRoom<TRes>
 
   TRes _res;
 
-  call({
-    String? id,
-    String? $__typename,
-  }) =>
-      _res;
+  call({String? id}) => _res;
 }
