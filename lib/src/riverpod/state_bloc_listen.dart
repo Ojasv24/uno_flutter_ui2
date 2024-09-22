@@ -40,7 +40,9 @@ extension RoomStateBlocX on RoomStateBloc {
         print(perviousPlayer);
 
         if (isMyperviousMove) {
-          // TODO: Check for top Card
+          mePickedCard(gameState, perviousState);
+        } else {
+          otherPlayerPickedCard(gameState, perviousState);
         }
 
         if (isMyMove) {}
@@ -75,8 +77,6 @@ extension RoomStateBlocX on RoomStateBloc {
 
     if (currentCardCount < previousCardCount) {
       removeCardsForOtherPlayer(player, topCard);
-    } else {
-      addCardsForPlayer(player, currentCardCount);
     }
   }
 
@@ -91,6 +91,41 @@ extension RoomStateBlocX on RoomStateBloc {
       return true;
     }
     return false;
+  }
+
+  void mePickedCard(Subscription$ListenState$roomState$state gameState,
+      Subscription$ListenState$roomState$state perviousGameState) {
+    final cardCountInPerviousGameState = getCardCountForPlayer(
+        perviousGameState, perviousGameState.currentPlayer);
+    final cardCountInGameState =
+        getCardCountForPlayer(gameState, gameState.currentPlayer);
+    if (cardCountInPerviousGameState < cardCountInGameState) {
+      pickCards(getPickedCards(gameState, perviousGameState));
+    }
+  }
+
+  void otherPlayerPickedCard(Subscription$ListenState$roomState$state gameState,
+      Subscription$ListenState$roomState$state perviousGameState) {
+    final cardCountInPerviousGameState = getCardCountForPlayer(
+        perviousGameState, perviousGameState.currentPlayer);
+    final cardCountInGameState =
+        getCardCountForPlayer(gameState, gameState.currentPlayer);
+    if (cardCountInPerviousGameState < cardCountInGameState) {
+      pickOtherPlayerCards(cardCountInGameState - cardCountInPerviousGameState,
+          getPlayerUsingName(getWhichPlayerTurn(perviousGameState)));
+    }
+  }
+
+  List<Fragment$CardFragmnet> getPickedCards(
+      Subscription$ListenState$roomState$state gameState,
+      Subscription$ListenState$roomState$state perviousGameState) {
+    List<Fragment$CardFragmnet> cards = [];
+    for (final card in gameState.cards) {
+      if (!perviousGameState.cards.contains(card)) {
+        cards.add(card);
+      }
+    }
+    return cards;
   }
 
   void startGame(Subscription$ListenState$roomState roomState) {
@@ -122,20 +157,7 @@ extension RoomStateBlocX on RoomStateBloc {
 
     var players = state.players.toList();
     var noOfPlayers = gameState.players.length;
-    var positions = <OtherPlayerConstants>[];
-    if (noOfPlayers == 2) {
-      positions = twoPlayerPostitons;
-    }
-    if (noOfPlayers == 3) {
-      positions = threePlayerPostitons;
-    }
-    if (noOfPlayers == 4) {
-      positions = fourPlayerPostitons;
-    }
-
-    if (noOfPlayers == 5) {
-      positions = fivePlayerPostitons;
-    }
+    var positions = getOtherPlayersPosition(noOfPlayers);
     var postionIndex = 0;
     for (int i = 0; i < noOfPlayers; i++) {
       if (gameState.players[i].name == ref.read(nameProvider)) continue;
@@ -174,5 +196,26 @@ extension RoomStateBlocX on RoomStateBloc {
     for (int i = 0; i < noOfPlayers - 1; i++) {
       setOtherPlayerCards(state.players[i]);
     }
+  }
+
+  List<OtherPlayerConstants> getOtherPlayersPosition(int noOfPlayers) {
+    switch (noOfPlayers) {
+      case 2:
+        return twoPlayerPostitons;
+      case 3:
+        return threePlayerPostitons;
+      case 4:
+        return fourPlayerPostitons;
+      case 5:
+        return fivePlayerPostitons;
+      default:
+        return twoPlayerPostitons;
+    }
+  }
+
+  int getCardCountForPlayer(
+      Subscription$ListenState$roomState$state roomState, String playerIndex) {
+    final playerPlayed = int.parse(playerIndex);
+    return roomState.players[playerPlayed].cardCount;
   }
 }

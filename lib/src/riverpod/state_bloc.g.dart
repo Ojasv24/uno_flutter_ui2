@@ -22,7 +22,7 @@ final listenStateProvider =
 
 typedef ListenStateRef
     = AutoDisposeStreamProviderRef<Subscription$ListenState$roomState>;
-String _$roomStateBlocHash() => r'd23778aae81f6b8516196c30df124f4785bd9611';
+String _$roomStateBlocHash() => r'fe2870dbb78b16b079aba306394d3d3c57ca0f50';
 
 /// See also [RoomStateBloc].
 @ProviderFor(RoomStateBloc)

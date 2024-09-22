@@ -1,5 +1,6 @@
 import 'dart:math';
 
+import 'package:fast_immutable_collections/fast_immutable_collections.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
@@ -13,8 +14,13 @@ import 'package:uno_flutter_ui2/src/page/components/main_player_cards.dart';
 import 'package:uno_flutter_ui2/src/page/components/other_player.dart';
 import 'package:uno_flutter_ui2/src/page/components/white_board.dart';
 import 'package:uno_flutter_ui2/src/riverpod/constants/screen_constants.dart';
+import 'package:uno_flutter_ui2/src/riverpod/new_player.dart';
 import 'package:uno_flutter_ui2/src/riverpod/state_bloc.dart';
 import 'package:uno_flutter_ui2/src/riverpod/state_bloc_listen.dart';
+
+import '../riverpod/constants/main_player_cards_constants.dart';
+import '../riverpod/new_card.dart';
+import 'components/pick_cards.dart';
 
 class Gamepage extends HookConsumerWidget {
   const Gamepage({super.key});
@@ -24,6 +30,7 @@ class Gamepage extends HookConsumerWidget {
     final state = ref.watch(roomStateBlocProvider);
     final stateNotifier = ref.watch(roomStateBlocProvider.notifier);
     final start = useMutation$StartGame();
+    final pick = useMutation$PickCard();
     return SafeArea(
       child: GestureDetector(
         onTap: () {
@@ -54,16 +61,39 @@ class Gamepage extends HookConsumerWidget {
                   ),
                   ...getCenterCards(ref),
                   ...getMainPlayerCards(ref),
-                  Center(
-                    child: ElevatedButton(
+                  ...getPickCards(ref),
+                  Positioned(
+                      top: 300,
+                      left: 500,
+                      child: ElevatedButton(
                         onPressed: () {
-                          stateNotifier.shiftLeftCards();
+                          // stateNotifier.pickOtherPlayerCards(
+                          //     10, state.players.first);
+                          pick.runMutation();
                         },
-                        child: Text("Start")),
+                        child: const Text(
+                          "Pick Card",
+                          style: TextStyle(fontSize: 32),
+                        ),
+                      )),
+                  Center(
+                    child:
+                        ElevatedButton(onPressed: () {}, child: Text("Start")),
                   ),
                   Align(
                     alignment: Alignment.bottomRight,
-                    child: Text(ref.watch(roomProvider)),
+                    child: Column(
+                      children: [
+                        state.pickedCards.isNotEmpty
+                            ? Text(
+                                state.pickedCards.first.cardPostion.toString())
+                            : Text("No card"),
+                        Text(playerCardCenterX.toString() +
+                            " " +
+                            playerCardCenterY.toString()),
+                        Text(ref.watch(roomProvider)),
+                      ],
+                    ),
                   ),
                   Align(
                     alignment: Alignment.bottomLeft,

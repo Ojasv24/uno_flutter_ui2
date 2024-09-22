@@ -31,6 +31,7 @@ List<Widget> getMainPlayerCards(WidgetRef ref) {
                 if (!state.isFirstTap) {
                   stateNotifier.makeBigForSelection(card.key);
                 }
+                print(stateNotifier.isCardAllowedToPlayed(card.card.id));
                 if (state.isFirstTap &&
                     state.cards[i].isSelected &&
                     stateNotifier.isCardAllowedToPlayed(card.card.id)) {

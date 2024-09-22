@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:math';
 import 'package:fast_immutable_collections/fast_immutable_collections.dart';
 import 'package:flutter/material.dart';
@@ -53,6 +54,7 @@ class RoomState with _$RoomState {
     required Subscription$ListenState$roomState? currentState,
     required Subscription$ListenState$roomState? prevState,
     required bool isGameStarted,
+    required IList<NewCard> pickedCards,
   }) = _RoomState;
 }
 
@@ -87,9 +89,9 @@ class RoomStateBloc extends _$RoomStateBloc {
       currentState: null,
       prevState: null,
       isGameStarted: false,
+      pickedCards: <NewCard>[].lock,
     );
   }
-
 
   void firstTimeSetCards(Subscription$ListenState$roomState$state gameState) {
     List<NewCard> cards = [];
@@ -141,7 +143,7 @@ class RoomStateBloc extends _$RoomStateBloc {
 
   void setOtherPlayerCards(NewPlayer player) {
     final newPlayer = player;
-
+    print(player.cardCount);
     final cardsLen = newPlayer.cardCount;
     final List<(double, double)> cardPos = [];
     var startCardPos = (0.0, 0.0);
@@ -220,6 +222,9 @@ class RoomStateBloc extends _$RoomStateBloc {
       for (int i = 0; i < cardsLen; i++) {
         cards.add(newPlayer.cards[i].copyWith(
           cardPostion: cardPos[i],
+          cardRotaion: newPlayer.isVertical ? -0.25 : 0,
+          cardHeight: otherPlayerCardHeight,
+          cardWidth: otherPlayerCardWidth,
         ));
       }
     }
@@ -383,5 +388,158 @@ class RoomStateBloc extends _$RoomStateBloc {
       return false;
     }
     return true;
+  }
+
+  void pickCards(List<Fragment$CardFragmnet> cards) {
+    for (final card in cards) {
+      NewCard newCard = NewCard(
+        key: GlobalKey(),
+        card: card,
+        cardPostion: (300, 500),
+        cardRotaion:
+            atan((playerCardCenterY - 500) / (playerCardCenterX - 300) * -0.05),
+        cardHeight: playerCardHeight,
+        cardWidth: playerCardWidth,
+        isSelected: false,
+      );
+      state = state.copyWith(pickedCards: state.pickedCards.add(newCard));
+    }
+
+    for (var i = 0; i < state.pickedCards.length; i++) {
+      final card = state.pickedCards[i];
+      final cardLen = state.cards.length;
+      final startCardPos = cardLen <= 15
+          ? (playerCardCenterX, playerCardCenterY + (cardLen / 2) * offset)
+          : (playerCardCenterX, playerCardCenterY + (15 / 2) * offset);
+      if (i == 0) {
+        Future.delayed(const Duration(milliseconds: 20), () {
+          state = state.copyWith(
+            pickedCards: state.pickedCards.map((e) {
+              if (e.key == card.key) {
+                // Move this card to the target position (playerCardCenterX, playerCardCenterY)
+                return e.copyWith(
+                  cardPostion: startCardPos,
+                );
+              }
+              return e;
+            }).toIList(),
+          );
+        });
+      } else {
+        Future.delayed(Duration(milliseconds: i * 150), () {
+          state = state.copyWith(
+            pickedCards: state.pickedCards.map((e) {
+              if (e.key == card.key) {
+                return e.copyWith(
+                  cardPostion: startCardPos,
+                );
+              }
+              return e;
+            }).toIList(),
+          );
+        });
+      }
+    }
+    Future.delayed(const Duration(milliseconds: 200), () {
+      state = state.copyWith(
+        cards: state.cards.addAll(state.pickedCards),
+        pickedCards: <NewCard>[].lock,
+      );
+      restPlayerCards();
+    });
+  }
+
+  void pickOtherPlayerCards(int noOfCards, NewPlayer player) {
+    for (int i = 0; i < noOfCards; i++) {
+      NewCard newCard = NewCard(
+        key: GlobalKey(),
+        card: Fragment$CardFragmnet(
+          color: Enum$Color.BLUE,
+          id: "6",
+          number: "5",
+          cardType: Enum$CardType.NUMBER_CARD,
+        ),
+        cardPostion: (300, 500),
+        cardRotaion:
+            atan((player.postion.$2 - 500) / (player.postion.$1 - 300) * -0.05),
+        cardHeight: otherPlayerCardHeight,
+        cardWidth: otherPlayerCardWidth,
+        isSelected: false,
+      );
+      state = state.copyWith(pickedCards: state.pickedCards.add(newCard));
+    }
+
+    for (var i = 0; i < state.pickedCards.length; i++) {
+      final card = state.pickedCards[i];
+      final cardsLen = player.cardCount;
+      (double, double) startCardPos;
+      if (player.isVertical) {
+        startCardPos = cardsLen <= 8
+            ? (
+                player.postion.$1 - (cardsLen / 2) * (offset - 10),
+                player.postion.$2
+              )
+            : (player.postion.$1 - (8 / 2) * (offset - 10), player.postion.$2);
+      } else {
+        startCardPos = cardsLen <= 8
+            ? (
+                player.postion.$1,
+                player.postion.$2 - (cardsLen / 2) * (offset - 10),
+              )
+            : (player.postion.$1, player.postion.$2 - (8 / 2) * (offset - 10));
+      }
+      if (i == 0) {
+        Future.delayed(const Duration(milliseconds: 20), () {
+          state = state.copyWith(
+            pickedCards: state.pickedCards.map((e) {
+              if (e.key == card.key) {
+                return e.copyWith(
+                  cardPostion: (
+                    startCardPos.$1,
+                    player.cardCount <= 8
+                        ? startCardPos.$2 + player.cardCount * (offset - 20)
+                        : startCardPos.$2 + 7 * (offset - 20)
+                  ),
+                );
+              }
+              return e;
+            }).toIList(),
+          );
+        });
+      } else {
+        Future.delayed(Duration(milliseconds: i * 150), () {
+          state = state.copyWith(
+            pickedCards: state.pickedCards.map((e) {
+              if (e.key == card.key) {
+                return e.copyWith(
+                  cardPostion: (
+                    startCardPos.$1,
+                    player.cardCount <= 8
+                        ? startCardPos.$2 + player.cardCount * (offset - 20)
+                        : startCardPos.$2 + 7 * (offset - 20)
+                  ),
+                );
+              }
+              return e;
+            }).toIList(),
+          );
+        });
+      }
+    }
+    Future.delayed(const Duration(seconds: 1), () {
+      state = state.copyWith(
+        players: state.players.map((e) {
+          if (e.key == player.key) {
+            return e.copyWith(
+                cardCount: e.cardCount + noOfCards,
+                cards: player.cards.addAll(state.pickedCards));
+          }
+          return e;
+        }).toIList(),
+        pickedCards: <NewCard>[].lock,
+      );
+      setOtherPlayerCards(
+          state.players.where((e) => e.key == player.key).first);
+    });
   }
 }
