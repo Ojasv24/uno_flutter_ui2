@@ -22,5 +22,6 @@ class NewPlayer with _$NewPlayer {
     required bool isVertical,
     required Key key,
     required double cardHeight,
+    required bool isMyTurn,
   }) = _NewPlayer;
 }

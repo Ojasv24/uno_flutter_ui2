@@ -38,6 +38,7 @@ mixin _$RoomState {
       throw _privateConstructorUsedError;
   bool get isGameStarted => throw _privateConstructorUsedError;
   IList<NewCard> get pickedCards => throw _privateConstructorUsedError;
+  bool get wildCardPlayed => throw _privateConstructorUsedError;
 
   @JsonKey(ignore: true)
   $RoomStateCopyWith<RoomState> get copyWith =>
@@ -68,7 +69,8 @@ abstract class $RoomStateCopyWith<$Res> {
       Subscription$ListenState$roomState? currentState,
       Subscription$ListenState$roomState? prevState,
       bool isGameStarted,
-      IList<NewCard> pickedCards});
+      IList<NewCard> pickedCards,
+      bool wildCardPlayed});
 }
 
 /// @nodoc
@@ -103,6 +105,7 @@ class _$RoomStateCopyWithImpl<$Res, $Val extends RoomState>
     Object? prevState = freezed,
     Object? isGameStarted = null,
     Object? pickedCards = null,
+    Object? wildCardPlayed = null,
   }) {
     return _then(_value.copyWith(
       id: null == id
@@ -181,6 +184,10 @@ class _$RoomStateCopyWithImpl<$Res, $Val extends RoomState>
           ? _value.pickedCards
           : pickedCards // ignore: cast_nullable_to_non_nullable
               as IList<NewCard>,
+      wildCardPlayed: null == wildCardPlayed
+          ? _value.wildCardPlayed
+          : wildCardPlayed // ignore: cast_nullable_to_non_nullable
+              as bool,
     ) as $Val);
   }
 }
@@ -212,7 +219,8 @@ abstract class _$$RoomStateImplCopyWith<$Res>
       Subscription$ListenState$roomState? currentState,
       Subscription$ListenState$roomState? prevState,
       bool isGameStarted,
-      IList<NewCard> pickedCards});
+      IList<NewCard> pickedCards,
+      bool wildCardPlayed});
 }
 
 /// @nodoc
@@ -245,6 +253,7 @@ class __$$RoomStateImplCopyWithImpl<$Res>
     Object? prevState = freezed,
     Object? isGameStarted = null,
     Object? pickedCards = null,
+    Object? wildCardPlayed = null,
   }) {
     return _then(_$RoomStateImpl(
       id: null == id
@@ -323,6 +332,10 @@ class __$$RoomStateImplCopyWithImpl<$Res>
           ? _value.pickedCards
           : pickedCards // ignore: cast_nullable_to_non_nullable
               as IList<NewCard>,
+      wildCardPlayed: null == wildCardPlayed
+          ? _value.wildCardPlayed
+          : wildCardPlayed // ignore: cast_nullable_to_non_nullable
+              as bool,
     ));
   }
 }
@@ -349,7 +362,8 @@ class _$RoomStateImpl implements _RoomState {
       required this.currentState,
       required this.prevState,
       required this.isGameStarted,
-      required this.pickedCards});
+      required this.pickedCards,
+      required this.wildCardPlayed});
 
   @override
   final String id;
@@ -389,10 +403,12 @@ class _$RoomStateImpl implements _RoomState {
   final bool isGameStarted;
   @override
   final IList<NewCard> pickedCards;
+  @override
+  final bool wildCardPlayed;
 
   @override
   String toString() {
-    return 'RoomState(id: $id, playerName: $playerName, winnerName: $winnerName, topCard: $topCard, lastColor: $lastColor, lastNumber: $lastNumber, players: $players, cards: $cards, currentPlayer: $currentPlayer, gameDirection: $gameDirection, validmoves: $validmoves, pickCount: $pickCount, requireChoose: $requireChoose, isFirstTap: $isFirstTap, cardOffset: $cardOffset, currentState: $currentState, prevState: $prevState, isGameStarted: $isGameStarted, pickedCards: $pickedCards)';
+    return 'RoomState(id: $id, playerName: $playerName, winnerName: $winnerName, topCard: $topCard, lastColor: $lastColor, lastNumber: $lastNumber, players: $players, cards: $cards, currentPlayer: $currentPlayer, gameDirection: $gameDirection, validmoves: $validmoves, pickCount: $pickCount, requireChoose: $requireChoose, isFirstTap: $isFirstTap, cardOffset: $cardOffset, currentState: $currentState, prevState: $prevState, isGameStarted: $isGameStarted, pickedCards: $pickedCards, wildCardPlayed: $wildCardPlayed)';
   }
 
   @override
@@ -433,7 +449,9 @@ class _$RoomStateImpl implements _RoomState {
             (identical(other.isGameStarted, isGameStarted) ||
                 other.isGameStarted == isGameStarted) &&
             const DeepCollectionEquality()
-                .equals(other.pickedCards, pickedCards));
+                .equals(other.pickedCards, pickedCards) &&
+            (identical(other.wildCardPlayed, wildCardPlayed) ||
+                other.wildCardPlayed == wildCardPlayed));
   }
 
   @override
@@ -457,7 +475,8 @@ class _$RoomStateImpl implements _RoomState {
         currentState,
         prevState,
         isGameStarted,
-        const DeepCollectionEquality().hash(pickedCards)
+        const DeepCollectionEquality().hash(pickedCards),
+        wildCardPlayed
       ]);
 
   @JsonKey(ignore: true)
@@ -487,7 +506,8 @@ abstract class _RoomState implements RoomState {
       required final Subscription$ListenState$roomState? currentState,
       required final Subscription$ListenState$roomState? prevState,
       required final bool isGameStarted,
-      required final IList<NewCard> pickedCards}) = _$RoomStateImpl;
+      required final IList<NewCard> pickedCards,
+      required final bool wildCardPlayed}) = _$RoomStateImpl;
 
   @override
   String get id;
@@ -527,6 +547,8 @@ abstract class _RoomState implements RoomState {
   bool get isGameStarted;
   @override
   IList<NewCard> get pickedCards;
+  @override
+  bool get wildCardPlayed;
   @override
   @JsonKey(ignore: true)
   _$$RoomStateImplCopyWith<_$RoomStateImpl> get copyWith =>

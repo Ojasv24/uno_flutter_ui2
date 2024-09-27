@@ -7,11 +7,13 @@ class WhiteBoard extends HookConsumerWidget {
       required this.top,
       required this.left,
       required this.width,
-      required this.height});
+      required this.height,
+      required this.color});
   final double top;
   final double left;
   final double width;
   final double height;
+  final Color color;
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     return Positioned(
@@ -34,7 +36,7 @@ class WhiteBoard extends HookConsumerWidget {
               )
             ],
             border: Border.all(color: Colors.black),
-            color: const Color(0xffD9D9D9),
+            color: color,
             borderRadius: BorderRadius.circular(50),
           ),
         ));

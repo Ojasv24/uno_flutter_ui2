@@ -15,9 +15,6 @@ import 'constants/screen_constants.dart';
 extension RoomStateBlocX on RoomStateBloc {
   void noob() {
     ref.listen(listenStateProvider, (previous, current) {
-      print(previous);
-      print(current);
-      print(current.value);
       if (previous != null && current.value != null && !state.isGameStarted) {
         if (current.value!.state!.cards.isNotEmpty) {
           startGame(current.value!);
@@ -30,17 +27,19 @@ extension RoomStateBlocX on RoomStateBloc {
         final gameState = current.value!.state!;
         final perviousState = previous!.value!.state!;
 
-        final currentPlayer = getWhichPlayerTurn(gameState);
-        final perviousPlayer = getWhichPlayerTurn(perviousState);
+        final currentPlayer = getWhichPlayerTurnName(gameState);
+        final perviousPlayer = getWhichPlayerTurnName(perviousState);
 
         bool isMyMove = getIsMyMove(currentPlayer);
         bool isMyperviousMove = getIsMyMove(perviousPlayer);
 
-        print(isMyperviousMove);
-        print(perviousPlayer);
-
         if (isMyperviousMove) {
-          mePickedCard(gameState, perviousState);
+          if (gameState.requireChoose) {
+            pickedCardRequiredChoose(
+                getPickedCards(gameState, perviousState).first);
+          } else {
+            mePickedCard(gameState, perviousState);
+          }
         } else {
           otherPlayerPickedCard(gameState, perviousState);
         }
@@ -51,9 +50,12 @@ extension RoomStateBlocX on RoomStateBloc {
           makePerviousPlayerMove(perviousPlayer, gameState, perviousState);
         }
         state = state.copyWith(
-            prevState: previous.value, currentState: current.value);
+          prevState: previous.value,
+          currentState: current.value,
+          currentPlayer: gameState.currentPlayer,
+          requireChoose: gameState.requireChoose,
+        );
       }
-      print(state.isGameStarted);
     });
   }
 
@@ -80,7 +82,7 @@ extension RoomStateBlocX on RoomStateBloc {
     }
   }
 
-  String getWhichPlayerTurn(
+  String getWhichPlayerTurnName(
       Subscription$ListenState$roomState$state gameState) {
     final curPlayer = int.parse(gameState.currentPlayer);
     return gameState.players[curPlayer].name;
@@ -98,7 +100,7 @@ extension RoomStateBlocX on RoomStateBloc {
     final cardCountInPerviousGameState = getCardCountForPlayer(
         perviousGameState, perviousGameState.currentPlayer);
     final cardCountInGameState =
-        getCardCountForPlayer(gameState, gameState.currentPlayer);
+        getCardCountForPlayer(gameState, perviousGameState.currentPlayer);
     if (cardCountInPerviousGameState < cardCountInGameState) {
       pickCards(getPickedCards(gameState, perviousGameState));
     }
@@ -109,10 +111,10 @@ extension RoomStateBlocX on RoomStateBloc {
     final cardCountInPerviousGameState = getCardCountForPlayer(
         perviousGameState, perviousGameState.currentPlayer);
     final cardCountInGameState =
-        getCardCountForPlayer(gameState, gameState.currentPlayer);
+        getCardCountForPlayer(gameState, perviousGameState.currentPlayer);
     if (cardCountInPerviousGameState < cardCountInGameState) {
       pickOtherPlayerCards(cardCountInGameState - cardCountInPerviousGameState,
-          getPlayerUsingName(getWhichPlayerTurn(perviousGameState)));
+          getPlayerUsingName(getWhichPlayerTurnName(perviousGameState)));
     }
   }
 
@@ -188,6 +190,7 @@ extension RoomStateBlocX on RoomStateBloc {
                 ),
           key: GlobalKey(),
           cards: <NewCard>[].lock,
+          isMyTurn: false,
         ),
       );
       postionIndex += 1;

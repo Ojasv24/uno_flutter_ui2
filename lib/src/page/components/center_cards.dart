@@ -7,22 +7,24 @@ List<Widget> getCenterCards(WidgetRef ref) {
   final state = ref.watch(roomStateBlocProvider);
   List<Widget> cards = <Widget>[];
   for (var i = 0; i < state.topCard.length; i++) {
+    final card = state.topCard[i];
+    print(card.cardHeight);
     cards.add(
       AnimatedPositioned(
-        key: state.topCard[i].key,
-        height: state.topCard[i].cardHeight,
-        width: state.topCard[i].cardWidth,
+        key: card.key,
+        height: card.cardHeight,
+        width: card.cardWidth,
         duration: const Duration(milliseconds: 500),
-        top: state.topCard[i].cardPostion.$1,
-        left: state.topCard[i].cardPostion.$2,
+        top: card.cardPostion.$1,
+        left: card.cardPostion.$2,
         curve: Curves.easeInOut,
         child: LayoutBuilder(builder: (context, BoxConstraints constraints) {
           return AnimatedRotation(
             duration: const Duration(milliseconds: 500),
-            turns: state.topCard[i].cardRotaion,
+            turns: card.cardRotaion,
             curve: Curves.easeInOut,
             child: UnoCardModel(
-              card: state.topCard[i].card,
+              card: card.card,
               height: constraints.maxHeight,
               width: constraints.maxWidth,
             ),

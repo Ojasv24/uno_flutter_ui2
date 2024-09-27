@@ -55,6 +55,7 @@ class RoomState with _$RoomState {
     required Subscription$ListenState$roomState? prevState,
     required bool isGameStarted,
     required IList<NewCard> pickedCards,
+    required bool wildCardPlayed,
   }) = _RoomState;
 }
 
@@ -79,7 +80,7 @@ class RoomStateBloc extends _$RoomStateBloc {
       lastNumber: 0,
       players: <NewPlayer>[].lock,
       cards: <NewCard>[].lock,
-      currentPlayer: '',
+      currentPlayer: '1',
       gameDirection: Enum$Direction.$unknown,
       validmoves: <Fragment$CardFragmnet>[].lock,
       pickCount: 0,
@@ -90,6 +91,7 @@ class RoomStateBloc extends _$RoomStateBloc {
       prevState: null,
       isGameStarted: false,
       pickedCards: <NewCard>[].lock,
+      wildCardPlayed: false,
     );
   }
 
@@ -143,7 +145,6 @@ class RoomStateBloc extends _$RoomStateBloc {
 
   void setOtherPlayerCards(NewPlayer player) {
     final newPlayer = player;
-    print(player.cardCount);
     final cardsLen = newPlayer.cardCount;
     final List<(double, double)> cardPos = [];
     var startCardPos = (0.0, 0.0);
@@ -376,7 +377,7 @@ class RoomStateBloc extends _$RoomStateBloc {
       return false;
     }
 
-    final currentPlayer = getWhichPlayerTurn(currentState.state!);
+    final currentPlayer = getWhichPlayerTurnName(currentState.state!);
     if (!getIsMyMove(currentPlayer)) {
       return false;
     }
@@ -384,7 +385,38 @@ class RoomStateBloc extends _$RoomStateBloc {
     final validMoves = currentState.state!.validmoves
         .where((element) => element.id == cardID)
         .toList();
-    if (validMoves.isEmpty) {
+    if (validMoves.isEmpty && !currentState.state!.requireChoose) {
+      return false;
+    }
+    return true;
+  }
+
+  bool myTurn() {
+    final currentState = state.currentState;
+
+    if (currentState == null) {
+      return false;
+    }
+
+    final currentPlayer = getWhichPlayerTurnName(currentState.state!);
+    if (!getIsMyMove(currentPlayer)) {
+      return false;
+    }
+    return true;
+  }
+
+  bool myTurnForOtherPlayers(NewPlayer player) {
+    final currentState = state.currentState;
+
+    if (currentState == null) {
+      return false;
+    }
+
+    final currentPlayer = getWhichPlayerTurnName(currentState.state!);
+    if (getIsMyMove(currentPlayer)) {
+      return false;
+    }
+    if (player.key != getPlayerUsingName(currentPlayer).key) {
       return false;
     }
     return true;
@@ -541,5 +573,96 @@ class RoomStateBloc extends _$RoomStateBloc {
       setOtherPlayerCards(
           state.players.where((e) => e.key == player.key).first);
     });
+  }
+
+  void pickedCardRequiredChoose(Fragment$CardFragmnet card) {
+    NewCard newCard = NewCard(
+      key: GlobalKey(),
+      card: card,
+      cardPostion: (300, 500),
+      cardRotaion: atan((centerCardY - 500) / (centerCardX - 300) * -0.05),
+      cardHeight: playerCardHeight,
+      cardWidth: playerCardWidth,
+      isSelected: false,
+    );
+    state = state.copyWith(
+      pickedCards: state.pickedCards.add(newCard),
+      requireChoose: true,
+    );
+
+    Future.delayed(const Duration(milliseconds: 20), () {
+      state = state.copyWith(
+        pickedCards: state.pickedCards.map((e) {
+          if (e.key == newCard.key) {
+            return e.copyWith(
+              cardPostion: (
+                centerCardX + Random().nextInt(30),
+                centerCardY + Random().nextInt(30)
+              ),
+              cardHeight: 300,
+              cardWidth: 200,
+              cardRotaion:
+                  atan((centerCardY - 500) / (centerCardX - 300) * -0.05) + 1.1,
+            );
+          }
+          return e;
+        }).toIList(),
+      );
+    });
+  }
+
+  void playRequiredChooseCard() {
+    final card = state.pickedCards.first;
+
+    state = state.copyWith(
+      requireChoose: false,
+      cards: state.cards.addAll(state.pickedCards),
+      pickedCards: <NewCard>[].lock,
+    );
+    removeCard(card.key);
+  }
+
+  void takeCard() {
+    final card = state.pickedCards.first;
+    final cardLen = state.cards.length;
+    final startCardPos = cardLen <= 15
+        ? (playerCardCenterX, playerCardCenterY + (cardLen / 2) * offset)
+        : (playerCardCenterX, playerCardCenterY + (15 / 2) * offset);
+    state = state.copyWith(
+      pickedCards: state.pickedCards.map((e) {
+        if (e.key == card.key) {
+          return e.copyWith(
+            cardPostion: startCardPos,
+          );
+        }
+        return e;
+      }).toIList(),
+    );
+    Future.delayed(const Duration(milliseconds: 1), () {
+      state = state.copyWith(
+        cards: state.cards.addAll(state.pickedCards),
+        pickedCards: <NewCard>[].lock,
+        requireChoose: false,
+      );
+      restPlayerCards();
+    });
+  }
+
+  void wildCardChangeTopCardColor(Enum$Color color) {
+    state = state.copyWith(
+      wildCardPlayed: false,
+      topCard: state.topCard.map((e) {
+        if (e.key == state.topCard.last.key) {
+          return e.copyWith(card: e.card.copyWith(color: color));
+        }
+        return e;
+      }).toIList(),
+    );
+  }
+
+  void playedWildCard() {
+    state = state.copyWith(
+      wildCardPlayed: true,
+    );
   }
 }

@@ -25,6 +25,7 @@ mixin _$NewPlayer {
   bool get isVertical => throw _privateConstructorUsedError;
   Key get key => throw _privateConstructorUsedError;
   double get cardHeight => throw _privateConstructorUsedError;
+  bool get isMyTurn => throw _privateConstructorUsedError;
 
   @JsonKey(ignore: true)
   $NewPlayerCopyWith<NewPlayer> get copyWith =>
@@ -44,7 +45,8 @@ abstract class $NewPlayerCopyWith<$Res> {
       IList<NewCard> cards,
       bool isVertical,
       Key key,
-      double cardHeight});
+      double cardHeight,
+      bool isMyTurn});
 }
 
 /// @nodoc
@@ -68,6 +70,7 @@ class _$NewPlayerCopyWithImpl<$Res, $Val extends NewPlayer>
     Object? isVertical = null,
     Object? key = null,
     Object? cardHeight = null,
+    Object? isMyTurn = null,
   }) {
     return _then(_value.copyWith(
       playerInfo: null == playerInfo
@@ -102,6 +105,10 @@ class _$NewPlayerCopyWithImpl<$Res, $Val extends NewPlayer>
           ? _value.cardHeight
           : cardHeight // ignore: cast_nullable_to_non_nullable
               as double,
+      isMyTurn: null == isMyTurn
+          ? _value.isMyTurn
+          : isMyTurn // ignore: cast_nullable_to_non_nullable
+              as bool,
     ) as $Val);
   }
 }
@@ -122,7 +129,8 @@ abstract class _$$NewPlayerImplCopyWith<$Res>
       IList<NewCard> cards,
       bool isVertical,
       Key key,
-      double cardHeight});
+      double cardHeight,
+      bool isMyTurn});
 }
 
 /// @nodoc
@@ -144,6 +152,7 @@ class __$$NewPlayerImplCopyWithImpl<$Res>
     Object? isVertical = null,
     Object? key = null,
     Object? cardHeight = null,
+    Object? isMyTurn = null,
   }) {
     return _then(_$NewPlayerImpl(
       playerInfo: null == playerInfo
@@ -178,6 +187,10 @@ class __$$NewPlayerImplCopyWithImpl<$Res>
           ? _value.cardHeight
           : cardHeight // ignore: cast_nullable_to_non_nullable
               as double,
+      isMyTurn: null == isMyTurn
+          ? _value.isMyTurn
+          : isMyTurn // ignore: cast_nullable_to_non_nullable
+              as bool,
     ));
   }
 }
@@ -193,7 +206,8 @@ class _$NewPlayerImpl implements _NewPlayer {
       required this.cards,
       required this.isVertical,
       required this.key,
-      required this.cardHeight});
+      required this.cardHeight,
+      required this.isMyTurn});
 
   @override
   final Fragment$PlayerFragment playerInfo;
@@ -211,10 +225,12 @@ class _$NewPlayerImpl implements _NewPlayer {
   final Key key;
   @override
   final double cardHeight;
+  @override
+  final bool isMyTurn;
 
   @override
   String toString() {
-    return 'NewPlayer(playerInfo: $playerInfo, postion: $postion, whiteBoxSize: $whiteBoxSize, cardCount: $cardCount, cards: $cards, isVertical: $isVertical, key: $key, cardHeight: $cardHeight)';
+    return 'NewPlayer(playerInfo: $playerInfo, postion: $postion, whiteBoxSize: $whiteBoxSize, cardCount: $cardCount, cards: $cards, isVertical: $isVertical, key: $key, cardHeight: $cardHeight, isMyTurn: $isMyTurn)';
   }
 
   @override
@@ -234,7 +250,9 @@ class _$NewPlayerImpl implements _NewPlayer {
                 other.isVertical == isVertical) &&
             (identical(other.key, key) || other.key == key) &&
             (identical(other.cardHeight, cardHeight) ||
-                other.cardHeight == cardHeight));
+                other.cardHeight == cardHeight) &&
+            (identical(other.isMyTurn, isMyTurn) ||
+                other.isMyTurn == isMyTurn));
   }
 
   @override
@@ -247,7 +265,8 @@ class _$NewPlayerImpl implements _NewPlayer {
       const DeepCollectionEquality().hash(cards),
       isVertical,
       key,
-      cardHeight);
+      cardHeight,
+      isMyTurn);
 
   @JsonKey(ignore: true)
   @override
@@ -270,7 +289,8 @@ abstract class _NewPlayer implements NewPlayer {
       required final IList<NewCard> cards,
       required final bool isVertical,
       required final Key key,
-      required final double cardHeight}) = _$NewPlayerImpl;
+      required final double cardHeight,
+      required final bool isMyTurn}) = _$NewPlayerImpl;
 
   @override
   Fragment$PlayerFragment get playerInfo;
@@ -288,6 +308,8 @@ abstract class _NewPlayer implements NewPlayer {
   Key get key;
   @override
   double get cardHeight;
+  @override
+  bool get isMyTurn;
   @override
   @JsonKey(ignore: true)
   _$$NewPlayerImplCopyWith<_$NewPlayerImpl> get copyWith =>
