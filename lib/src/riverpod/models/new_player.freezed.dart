@@ -20,6 +20,12 @@ mixin _$NewPlayer {
   (double, double) get postion => throw _privateConstructorUsedError;
   ({double height, double left, double top, double width}) get whiteBoxSize =>
       throw _privateConstructorUsedError;
+  ({
+    double leftForBox,
+    double leftForSmallBox,
+    double topForBox,
+    double topForSmallBox
+  }) get playerInfoTab => throw _privateConstructorUsedError;
   int get cardCount => throw _privateConstructorUsedError;
   IList<NewCard> get cards => throw _privateConstructorUsedError;
   bool get isVertical => throw _privateConstructorUsedError;
@@ -41,6 +47,12 @@ abstract class $NewPlayerCopyWith<$Res> {
       {Fragment$PlayerFragment playerInfo,
       (double, double) postion,
       ({double height, double left, double top, double width}) whiteBoxSize,
+      ({
+        double leftForBox,
+        double leftForSmallBox,
+        double topForBox,
+        double topForSmallBox
+      }) playerInfoTab,
       int cardCount,
       IList<NewCard> cards,
       bool isVertical,
@@ -65,6 +77,7 @@ class _$NewPlayerCopyWithImpl<$Res, $Val extends NewPlayer>
     Object? playerInfo = null,
     Object? postion = null,
     Object? whiteBoxSize = null,
+    Object? playerInfoTab = null,
     Object? cardCount = null,
     Object? cards = null,
     Object? isVertical = null,
@@ -85,6 +98,15 @@ class _$NewPlayerCopyWithImpl<$Res, $Val extends NewPlayer>
           ? _value.whiteBoxSize
           : whiteBoxSize // ignore: cast_nullable_to_non_nullable
               as ({double height, double left, double top, double width}),
+      playerInfoTab: null == playerInfoTab
+          ? _value.playerInfoTab
+          : playerInfoTab // ignore: cast_nullable_to_non_nullable
+              as ({
+              double leftForBox,
+              double leftForSmallBox,
+              double topForBox,
+              double topForSmallBox
+            }),
       cardCount: null == cardCount
           ? _value.cardCount
           : cardCount // ignore: cast_nullable_to_non_nullable
@@ -125,6 +147,12 @@ abstract class _$$NewPlayerImplCopyWith<$Res>
       {Fragment$PlayerFragment playerInfo,
       (double, double) postion,
       ({double height, double left, double top, double width}) whiteBoxSize,
+      ({
+        double leftForBox,
+        double leftForSmallBox,
+        double topForBox,
+        double topForSmallBox
+      }) playerInfoTab,
       int cardCount,
       IList<NewCard> cards,
       bool isVertical,
@@ -147,6 +175,7 @@ class __$$NewPlayerImplCopyWithImpl<$Res>
     Object? playerInfo = null,
     Object? postion = null,
     Object? whiteBoxSize = null,
+    Object? playerInfoTab = null,
     Object? cardCount = null,
     Object? cards = null,
     Object? isVertical = null,
@@ -167,6 +196,15 @@ class __$$NewPlayerImplCopyWithImpl<$Res>
           ? _value.whiteBoxSize
           : whiteBoxSize // ignore: cast_nullable_to_non_nullable
               as ({double height, double left, double top, double width}),
+      playerInfoTab: null == playerInfoTab
+          ? _value.playerInfoTab
+          : playerInfoTab // ignore: cast_nullable_to_non_nullable
+              as ({
+              double leftForBox,
+              double leftForSmallBox,
+              double topForBox,
+              double topForSmallBox
+            }),
       cardCount: null == cardCount
           ? _value.cardCount
           : cardCount // ignore: cast_nullable_to_non_nullable
@@ -202,6 +240,7 @@ class _$NewPlayerImpl implements _NewPlayer {
       {required this.playerInfo,
       required this.postion,
       required this.whiteBoxSize,
+      required this.playerInfoTab,
       required this.cardCount,
       required this.cards,
       required this.isVertical,
@@ -215,6 +254,13 @@ class _$NewPlayerImpl implements _NewPlayer {
   final (double, double) postion;
   @override
   final ({double height, double left, double top, double width}) whiteBoxSize;
+  @override
+  final ({
+    double leftForBox,
+    double leftForSmallBox,
+    double topForBox,
+    double topForSmallBox
+  }) playerInfoTab;
   @override
   final int cardCount;
   @override
@@ -230,7 +276,7 @@ class _$NewPlayerImpl implements _NewPlayer {
 
   @override
   String toString() {
-    return 'NewPlayer(playerInfo: $playerInfo, postion: $postion, whiteBoxSize: $whiteBoxSize, cardCount: $cardCount, cards: $cards, isVertical: $isVertical, key: $key, cardHeight: $cardHeight, isMyTurn: $isMyTurn)';
+    return 'NewPlayer(playerInfo: $playerInfo, postion: $postion, whiteBoxSize: $whiteBoxSize, playerInfoTab: $playerInfoTab, cardCount: $cardCount, cards: $cards, isVertical: $isVertical, key: $key, cardHeight: $cardHeight, isMyTurn: $isMyTurn)';
   }
 
   @override
@@ -243,6 +289,8 @@ class _$NewPlayerImpl implements _NewPlayer {
             (identical(other.postion, postion) || other.postion == postion) &&
             (identical(other.whiteBoxSize, whiteBoxSize) ||
                 other.whiteBoxSize == whiteBoxSize) &&
+            (identical(other.playerInfoTab, playerInfoTab) ||
+                other.playerInfoTab == playerInfoTab) &&
             (identical(other.cardCount, cardCount) ||
                 other.cardCount == cardCount) &&
             const DeepCollectionEquality().equals(other.cards, cards) &&
@@ -261,6 +309,7 @@ class _$NewPlayerImpl implements _NewPlayer {
       playerInfo,
       postion,
       whiteBoxSize,
+      playerInfoTab,
       cardCount,
       const DeepCollectionEquality().hash(cards),
       isVertical,
@@ -285,6 +334,12 @@ abstract class _NewPlayer implements NewPlayer {
         double top,
         double width
       }) whiteBoxSize,
+      required final ({
+        double leftForBox,
+        double leftForSmallBox,
+        double topForBox,
+        double topForSmallBox
+      }) playerInfoTab,
       required final int cardCount,
       required final IList<NewCard> cards,
       required final bool isVertical,
@@ -298,6 +353,13 @@ abstract class _NewPlayer implements NewPlayer {
   (double, double) get postion;
   @override
   ({double height, double left, double top, double width}) get whiteBoxSize;
+  @override
+  ({
+    double leftForBox,
+    double leftForSmallBox,
+    double topForBox,
+    double topForSmallBox
+  }) get playerInfoTab;
   @override
   int get cardCount;
   @override

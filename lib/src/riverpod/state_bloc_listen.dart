@@ -4,12 +4,11 @@ import 'package:uno_flutter_ui2/client.dart';
 import 'package:uno_flutter_ui2/schema.graphql.dart';
 import 'package:uno_flutter_ui2/src/graphql/subscription.graphql.dart';
 import 'package:uno_flutter_ui2/src/riverpod/constants/other_player_constants.dart';
-import 'package:uno_flutter_ui2/src/riverpod/new_card.dart';
-import 'package:uno_flutter_ui2/src/riverpod/new_player.dart';
+import 'package:uno_flutter_ui2/src/riverpod/models/new_card.dart';
+import 'package:uno_flutter_ui2/src/riverpod/models/new_player.dart';
 import 'package:uno_flutter_ui2/src/riverpod/state_bloc.dart';
 
 import 'constants/center_cards_constants.dart';
-import 'constants/main_player_cards_constants.dart';
 import 'constants/screen_constants.dart';
 
 extension RoomStateBlocX on RoomStateBloc {
@@ -44,17 +43,30 @@ extension RoomStateBlocX on RoomStateBloc {
           otherPlayerPickedCard(gameState, perviousState);
         }
 
-        if (isMyMove) {}
-
         if (!isMyperviousMove) {
           makePerviousPlayerMove(perviousPlayer, gameState, perviousState);
         }
+        // if (isMyMove) {
+        //   validCardPosition(gameState.validmoves.toIList());
+        // }
         state = state.copyWith(
           prevState: previous.value,
           currentState: current.value,
           currentPlayer: gameState.currentPlayer,
           requireChoose: gameState.requireChoose,
+          gameDirection: gameState.gameDirection,
+          pickCount: gameState.pickCount,
+          validmoves: gameState.validmoves.toIList(),
         );
+        Future.microtask(() {
+          print(gameState.validmoves.toIList());
+          validCardPosition(gameState.validmoves.toIList());
+        });
+        if (gameState.topcard != perviousState.topcard &&
+            (gameState.topcard.cardType == Enum$CardType.REVERSE_CARD ||
+                gameState.topcard.cardType == Enum$CardType.SKIP_CARD)) {
+          playPopUpAnimation();
+        }
       }
     });
   }
@@ -176,6 +188,12 @@ extension RoomStateBlocX on RoomStateBloc {
             left: pos.left,
             top: pos.top,
             width: pos.width
+          ),
+          playerInfoTab: (
+            topForBox: pos.topForBox,
+            leftForBox: pos.leftForBox,
+            topForSmallBox: pos.topForSmallBox,
+            leftForSmallBox: pos.leftForSmallBox,
           ),
           cardHeight: pos.cardHeight,
           isVertical: pos.isVertical,

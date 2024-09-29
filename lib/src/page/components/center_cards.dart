@@ -8,7 +8,6 @@ List<Widget> getCenterCards(WidgetRef ref) {
   List<Widget> cards = <Widget>[];
   for (var i = 0; i < state.topCard.length; i++) {
     final card = state.topCard[i];
-    print(card.cardHeight);
     cards.add(
       AnimatedPositioned(
         key: card.key,

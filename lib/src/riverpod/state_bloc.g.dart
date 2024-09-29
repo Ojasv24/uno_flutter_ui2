@@ -6,7 +6,7 @@ part of 'state_bloc.dart';
 // RiverpodGenerator
 // **************************************************************************
 
-String _$listenStateHash() => r'61264356cff63aabe84da52da4d29d877f48bf17';
+String _$listenStateHash() => r'31f610d368f40a0ec45e1462d6570fff8e71f870';
 
 /// See also [listenState].
 @ProviderFor(listenState)
@@ -22,7 +22,7 @@ final listenStateProvider =
 
 typedef ListenStateRef
     = AutoDisposeStreamProviderRef<Subscription$ListenState$roomState>;
-String _$roomStateBlocHash() => r'6275372bf47379b1c5503d8020c37b6e7b6cdc18';
+String _$roomStateBlocHash() => r'b2a67da41dfaa5d5ce5686bbad616ccde038d20a';
 
 /// See also [RoomStateBloc].
 @ProviderFor(RoomStateBloc)

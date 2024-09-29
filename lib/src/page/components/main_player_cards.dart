@@ -1,7 +1,10 @@
+import 'package:fast_immutable_collections/fast_immutable_collections.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:uno_flutter_ui2/schema.graphql.dart';
 import 'package:uno_flutter_ui2/src/graphql/mutations.graphql.dart';
+import 'package:uno_flutter_ui2/src/graphql/subscription.graphql.dart';
 import 'package:uno_flutter_ui2/src/model/card_model.dart';
 import 'package:uno_flutter_ui2/src/riverpod/state_bloc.dart';
 
@@ -30,11 +33,15 @@ List<Widget> getMainPlayerCards(WidgetRef ref) {
         child: LayoutBuilder(
           builder: (context, BoxConstraints constraints) {
             return UnoCardModel(
+              bordercolor: state.validmoves.contains(state.cards[i].card)
+                  ? Color.fromARGB(254, 39, 71, 2)
+                  : Colors.white,
               card: state.cards[i].card,
               onPressed: () {
                 final card = state.cards[i];
                 if (!state.isFirstTap) {
                   stateNotifier.makeBigForSelection(card.key);
+                  stateNotifier.validCardPosition(state.validmoves);
                 }
                 if (state.isFirstTap &&
                     state.cards[i].isSelected &&
@@ -50,6 +57,7 @@ List<Widget> getMainPlayerCards(WidgetRef ref) {
                 if (state.isFirstTap && !state.cards[i].isSelected) {
                   stateNotifier.restPlayerCards();
                   stateNotifier.makeBigForSelection(card.key);
+                  stateNotifier.validCardPosition(state.validmoves);
                 }
               },
               height: constraints.maxHeight,
@@ -61,5 +69,4 @@ List<Widget> getMainPlayerCards(WidgetRef ref) {
     ));
   }
   return cardList;
-  // return Text("${state.cards.length}");
 }

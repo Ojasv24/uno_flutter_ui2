@@ -11,3 +11,5 @@ const double growMainCardWidth = 175;
 
 const double growSecondcardHeight = 250;
 const double growSecondcardWidth = 150;
+
+const double validCardPositionX = playerCardCenterX - 40;

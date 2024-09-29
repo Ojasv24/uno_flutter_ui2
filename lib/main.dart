@@ -4,7 +4,7 @@ import 'package:graphql_flutter/graphql_flutter.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:uno_flutter_ui2/client.dart';
 import 'package:uno_flutter_ui2/home_page.dart';
-import 'package:uno_flutter_ui2/src/page/game_page.dart';
+import 'package:google_fonts/google_fonts.dart';
 
 void main() {
   runApp(const ProviderScope(
@@ -27,6 +27,7 @@ class MyApp extends HookConsumerWidget {
       child: MaterialApp(
           title: 'OUNO',
           theme: ThemeData(
+              fontFamily: GoogleFonts.titanOne().fontFamily,
               primarySwatch: Colors.blue,
               colorScheme: const ColorScheme.dark()),
           home: const HomePage()),

@@ -1,20 +1,36 @@
+import 'dart:math';
+
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
-import 'package:uno_flutter_ui2/client.dart';
 import 'package:uno_flutter_ui2/schema.graphql.dart';
 import 'package:uno_flutter_ui2/src/graphql/mutations.graphql.dart';
 import 'package:uno_flutter_ui2/src/graphql/subscription.graphql.dart';
+import 'package:uno_flutter_ui2/src/model/card_model.dart';
 import 'package:uno_flutter_ui2/src/page/components/center_cards.dart';
 import 'package:uno_flutter_ui2/src/page/components/main_player_cards.dart';
 import 'package:uno_flutter_ui2/src/page/components/other_player.dart';
+import 'package:uno_flutter_ui2/src/page/components/widgets/keep_play_widget.dart';
+import 'package:uno_flutter_ui2/src/page/components/widgets/pick_card_widget.dart';
+import 'package:uno_flutter_ui2/src/page/components/pick_up_count.dart';
+import 'package:uno_flutter_ui2/src/page/components/widgets/player_info_widget.dart';
+import 'package:uno_flutter_ui2/src/page/components/widgets/rotation_widget.dart';
 import 'package:uno_flutter_ui2/src/page/components/white_board.dart';
-import 'package:uno_flutter_ui2/src/page/components/wild_card_selection.dart';
+import 'package:uno_flutter_ui2/src/page/components/widgets/shift_card_widget.dart';
+import 'package:uno_flutter_ui2/src/page/components/widgets/wild_card_selection.dart';
+import 'package:uno_flutter_ui2/src/riverpod/constants/center_cards_constants.dart';
 import 'package:uno_flutter_ui2/src/riverpod/constants/color_constants.dart';
+import 'package:uno_flutter_ui2/src/riverpod/constants/main_player_cards_constants.dart';
+import 'package:uno_flutter_ui2/src/riverpod/constants/other_player_constants.dart';
 import 'package:uno_flutter_ui2/src/riverpod/constants/screen_constants.dart';
 import 'package:uno_flutter_ui2/src/riverpod/state_bloc.dart';
+import 'package:flutter_animate/flutter_animate.dart';
 
-import '../riverpod/constants/main_player_cards_constants.dart';
 import 'components/pick_cards.dart';
+import 'package:flutter_svg/flutter_svg.dart';
+
+import 'components/widgets/popup_animation_widget.dart';
 
 class Gamepage extends HookConsumerWidget {
   const Gamepage({super.key});
@@ -23,6 +39,7 @@ class Gamepage extends HookConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final state = ref.watch(roomStateBlocProvider);
     final stateNotifier = ref.watch(roomStateBlocProvider.notifier);
+
     final start = useMutation$StartGame();
     final pick = useMutation$PickCard();
     final move = useMutation$Move();
@@ -37,6 +54,7 @@ class Gamepage extends HookConsumerWidget {
         onTap: () {
           if (state.isFirstTap) {
             stateNotifier.restPlayerCards();
+            stateNotifier.validCardPosition(state.validmoves);
           }
         },
         child: Container(
@@ -64,34 +82,17 @@ class Gamepage extends HookConsumerWidget {
                         : whiteBoardWhiteColor,
                   ),
                   ...getCenterCards(ref),
+                  const RotationWidget(),
                   ...getMainPlayerCards(ref),
                   ...getPickCards(ref),
                   Positioned(
-                      top: 300,
-                      left: 500,
-                      child: ElevatedButton(
-                        onPressed: () {
-                          pick.runMutation();
-                        },
-                        child: const Text(
-                          "Pick Card",
-                          style: TextStyle(fontSize: 32),
-                        ),
-                      )),
-                  Center(
-                    child: ElevatedButton(
-                        onPressed: () {}, child: const Text("Start")),
-                  ),
-                  Align(
-                    alignment: Alignment.bottomRight,
-                    child: Column(
-                      children: [
-                        state.pickedCards.isNotEmpty
-                            ? Text(
-                                state.pickedCards.first.cardPostion.toString())
-                            : const Text("No card"),
-                        Text(ref.watch(roomProvider)),
-                      ],
+                    top: 300,
+                    left: 500,
+                    child: GestureDetector(
+                      onTap: () {
+                        pick.runMutation();
+                      },
+                      child: const PickCardWidget(),
                     ),
                   ),
                   Align(
@@ -102,78 +103,11 @@ class Gamepage extends HookConsumerWidget {
                           start.runMutation();
                         }),
                   ),
-                  Positioned(
-                      top: 500,
-                      left: 400,
-                      child: AnimatedOpacity(
-                        duration: const Duration(milliseconds: 500),
-                        opacity: state.requireChoose ? 1 : 0,
-                        child: AnimatedScale(
-                          duration: const Duration(milliseconds: 500),
-                          scale: state.requireChoose ? 1 : 0,
-                          child: ElevatedButton(
-                            onPressed: () {
-                              stateNotifier.takeCard();
-                              pick.runMutation();
-                            },
-                            child: const Text(
-                              "Keep",
-                              style: TextStyle(fontSize: 72),
-                            ),
-                          ),
-                        ),
-                      )),
-                  Positioned(
-                      top: 500,
-                      left: 1225,
-                      child: AnimatedOpacity(
-                        duration: const Duration(milliseconds: 500),
-                        opacity: state.requireChoose ? 1 : 0,
-                        child: AnimatedScale(
-                          duration: const Duration(milliseconds: 500),
-                          scale: state.requireChoose ? 1 : 0,
-                          child: ElevatedButton(
-                            onPressed: () {
-                              final card = state.pickedCards.first;
-                              if (card.card.cardType !=
-                                      Enum$CardType.WILD_CARD &&
-                                  card.card.cardType !=
-                                      Enum$CardType.WILD_DRAW_FOUR_CARD) {
-                                runMoveMutations(card.card.id, card.card.color);
-                              } else {
-                                stateNotifier.playedWildCard();
-                              }
-                              stateNotifier.playRequiredChooseCard();
-                            },
-                            child: const Text(
-                              "Play",
-                              style: TextStyle(fontSize: 72),
-                            ),
-                          ),
-                        ),
-                      )),
-                  Positioned(
-                      top: 500,
-                      left: 400,
-                      child: AnimatedOpacity(
-                        duration: const Duration(milliseconds: 500),
-                        opacity: state.requireChoose ? 1 : 0,
-                        child: AnimatedScale(
-                          duration: const Duration(milliseconds: 500),
-                          scale: state.requireChoose ? 1 : 0,
-                          child: ElevatedButton(
-                            onPressed: () {
-                              stateNotifier.takeCard();
-                              keep.runMutation();
-                            },
-                            child: const Text(
-                              "Keep",
-                              style: TextStyle(fontSize: 72),
-                            ),
-                          ),
-                        ),
-                      )),
                   const WildCardSelection(),
+                  const PickCountWidget(),
+                  const ShiftCardWidget(),
+                  const KeepPlayWidget(),
+                  const PopupAnimationWidget(),
                 ],
               ),
             ),

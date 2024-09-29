@@ -8,8 +8,8 @@ import 'package:uno_flutter_ui2/client.dart';
 import 'package:uno_flutter_ui2/schema.graphql.dart';
 import 'package:uno_flutter_ui2/src/graphql/subscription.graphql.dart';
 import 'package:uno_flutter_ui2/src/riverpod/constants/other_player_constants.dart';
-import 'package:uno_flutter_ui2/src/riverpod/new_card.dart';
-import 'package:uno_flutter_ui2/src/riverpod/new_player.dart';
+import 'package:uno_flutter_ui2/src/riverpod/models/new_card.dart';
+import 'package:uno_flutter_ui2/src/riverpod/models/new_player.dart';
 import 'package:uno_flutter_ui2/src/riverpod/state_bloc_listen.dart';
 
 import 'constants/center_cards_constants.dart';
@@ -22,12 +22,8 @@ part 'state_bloc.g.dart';
 Stream<Subscription$ListenState$roomState> listenState(
     ListenStateRef ref) async* {
   final client = ref.read(clientProvider);
-  // final prev = ref.read(prevStateProvider.state);
-  Subscription$ListenState$roomState? value;
-
   await for (final val in client.subscribe$ListenState()) {
     if (val.parsedData != null) {
-      value = val.parsedData!.roomState;
       yield val.parsedData!.roomState;
     }
   }
@@ -35,28 +31,28 @@ Stream<Subscription$ListenState$roomState> listenState(
 
 @freezed
 class RoomState with _$RoomState {
-  factory RoomState({
-    required String id,
-    required Fragment$PlayerFragment playerName,
-    required Fragment$PlayerFragment winnerName,
-    required IList<NewCard> topCard,
-    required String lastColor,
-    required int lastNumber,
-    required IList<NewPlayer> players,
-    required IList<NewCard> cards,
-    required String currentPlayer,
-    required Enum$Direction gameDirection,
-    required IList<Fragment$CardFragmnet> validmoves,
-    required int pickCount,
-    required bool requireChoose,
-    required bool isFirstTap,
-    required int cardOffset,
-    required Subscription$ListenState$roomState? currentState,
-    required Subscription$ListenState$roomState? prevState,
-    required bool isGameStarted,
-    required IList<NewCard> pickedCards,
-    required bool wildCardPlayed,
-  }) = _RoomState;
+  factory RoomState(
+      {required String id,
+      required Fragment$PlayerFragment playerName,
+      required Fragment$PlayerFragment winnerName,
+      required IList<NewCard> topCard,
+      required String lastColor,
+      required int lastNumber,
+      required IList<NewPlayer> players,
+      required IList<NewCard> cards,
+      required String currentPlayer,
+      required Enum$Direction gameDirection,
+      required IList<Fragment$CardFragmnet> validmoves,
+      required int pickCount,
+      required bool requireChoose,
+      required bool isFirstTap,
+      required int cardOffset,
+      required Subscription$ListenState$roomState? currentState,
+      required Subscription$ListenState$roomState? prevState,
+      required bool isGameStarted,
+      required IList<NewCard> pickedCards,
+      required bool wildCardPlayed,
+      required bool playPopUpAnimation}) = _RoomState;
 }
 
 @riverpod
@@ -92,6 +88,7 @@ class RoomStateBloc extends _$RoomStateBloc {
       isGameStarted: false,
       pickedCards: <NewCard>[].lock,
       wildCardPlayed: false,
+      playPopUpAnimation: false,
     );
   }
 
@@ -118,8 +115,10 @@ class RoomStateBloc extends _$RoomStateBloc {
     }
     state = state.copyWith(
       cards: cards.lock,
+      validmoves: gameState.validmoves.toIList(),
     );
     resetCardPosition();
+    validCardPosition(gameState.validmoves.toIList());
   }
 
   void shiftLeftCards() {
@@ -662,7 +661,29 @@ class RoomStateBloc extends _$RoomStateBloc {
 
   void playedWildCard() {
     state = state.copyWith(
-      wildCardPlayed: true,
+      wildCardPlayed: !state.wildCardPlayed,
     );
+  }
+
+  void validCardPosition(IList<Fragment$CardFragmnet> validMoves) {
+    state = state.copyWith(
+        cards: state.cards.map((e) {
+      if (validMoves.contains(e.card) &&
+          e.cardHeight != growMainCardHeight &&
+          e.cardHeight != growSecondcardHeight) {
+        return e.copyWith(
+            cardWidth: playerCardWidth + 10,
+            cardHeight: playerCardHeight + 10,
+            cardPostion: (validCardPositionX, e.cardPostion.$2));
+      }
+      return e;
+    }).toIList());
+  }
+
+  void playPopUpAnimation() {
+    state = state.copyWith(playPopUpAnimation: true);
+    Future.delayed(const Duration(seconds: 1), () {
+      state = state.copyWith(playPopUpAnimation: false);
+    });
   }
 }
