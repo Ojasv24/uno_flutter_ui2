@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'dart:math';
+import 'package:audioplayers/audioplayers.dart';
 import 'package:fast_immutable_collections/fast_immutable_collections.dart';
 import 'package:flutter/material.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
@@ -54,6 +55,7 @@ class RoomState with _$RoomState {
     required IList<NewCard> pickedCards,
     required bool wildCardPlayed,
     required bool playPopUpAnimation,
+    required AudioPlayer audioPlayer,
   }) = _RoomState;
 }
 
@@ -69,7 +71,7 @@ class RoomStateBloc extends _$RoomStateBloc {
         name: '',
         cardCount: 0,
       ),
-      winnerName: "OJASV",
+      winnerName: null,
       topCard: <NewCard>[].lock,
       lastColor: '',
       lastNumber: 0,
@@ -89,10 +91,12 @@ class RoomStateBloc extends _$RoomStateBloc {
       wildCardPlayed: false,
       playPopUpAnimation: false,
       otherPlayers: <Fragment$PlayerFragment>[].lock,
+      audioPlayer: AudioPlayer(),
     );
   }
 
   void firstTimeSetCards(Subscription$ListenState$roomState$state gameState) {
+    state.audioPlayer.play(AssetSource('game_starting.mp3'));
     List<NewCard> cards = [];
     final cardlen = gameState.cards.length;
     for (int i = 0; i < cardlen; i++) {
@@ -244,6 +248,7 @@ class RoomStateBloc extends _$RoomStateBloc {
 
   void removeCardsForOtherPlayer(
       NewPlayer player, Fragment$CardFragmnet aCard) {
+    state.audioPlayer.play(AssetSource('placing_card.mp3'));
     final card = player.cards.elementAt(Random().nextInt(player.cardCount));
     final updatePlayer = player.copyWith(
         cards: player.cards.remove(card), cardCount: player.cardCount - 1);
@@ -321,6 +326,7 @@ class RoomStateBloc extends _$RoomStateBloc {
   }
 
   void removeCard(Key key) {
+    state.audioPlayer.play(AssetSource('placing_card.mp3'));
     final card = state.cards.where((element) => element.key == key).first;
     state = state.copyWith(
       topCard: state.topCard.add(card.copyWith(
@@ -436,6 +442,10 @@ class RoomStateBloc extends _$RoomStateBloc {
   }
 
   void pickCards(List<Fragment$CardFragmnet> cards) {
+    state.audioPlayer.play(AssetSource('pick_card.mp3'));
+    if (cards.length > 2) {
+      playPickUmUPSound();
+    }
     for (final card in cards) {
       NewCard newCard = NewCard(
         key: GlobalKey(),
@@ -495,6 +505,10 @@ class RoomStateBloc extends _$RoomStateBloc {
   }
 
   void pickOtherPlayerCards(int noOfCards, NewPlayer player) {
+    state.audioPlayer.play(AssetSource('pick_card.mp3'));
+    if (noOfCards > 2) {
+      playPickUmUPSound();
+    }
     for (int i = 0; i < noOfCards; i++) {
       NewCard newCard = NewCard(
         key: GlobalKey(),
@@ -589,6 +603,7 @@ class RoomStateBloc extends _$RoomStateBloc {
   }
 
   void pickedCardRequiredChoose(Fragment$CardFragmnet card) {
+    state.audioPlayer.play(AssetSource('pick_card.mp3'));
     NewCard newCard = NewCard(
       key: GlobalKey(),
       card: card,
@@ -729,5 +744,33 @@ class RoomStateBloc extends _$RoomStateBloc {
       playPopUpAnimation: false,
       otherPlayers: <Fragment$PlayerFragment>[].lock,
     );
+  }
+
+  void test() {
+    state.audioPlayer.play(AssetSource('pick_card.mp3'));
+  }
+
+  void playSkipCardSound() {
+    state.audioPlayer.play(AssetSource('skip.mp3'));
+  }
+
+  void playReverseCardSound() {
+    state.audioPlayer.play(AssetSource('reverse.mp3'));
+  }
+
+  void playWildCardSound() {
+    state.audioPlayer.play(AssetSource('wild_card.mp3'));
+  }
+
+  void playlastCardSound() {
+    state.audioPlayer.play(AssetSource('last_card.mp3'));
+  }
+
+  void playPickUmUPSound() {
+    state.audioPlayer.play(AssetSource('pick_up.mp3'));
+  }
+
+  void playerWinSound(){
+    state.audioPlayer.play(AssetSource('win.mp3'));
   }
 }

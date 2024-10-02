@@ -11,7 +11,9 @@ class WinnerPage extends HookConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final state = ref.watch(roomStateBlocProvider);
+    final stateNotifier = ref.watch(roomStateBlocProvider.notifier);
     final restart = useMutation$RestartGame();
+    stateNotifier.playerWinSound();
     return Scaffold(
       body: Container(
         decoration: const BoxDecoration(
@@ -84,6 +86,7 @@ class WinnerPage extends HookConsumerWidget {
                     backgroundColor: const Color(0x0000ff4c),
                   ),
                   onPressed: () {
+                    stateNotifier.clearState();
                     restart.runMutation();
                   },
                   child: const Text(

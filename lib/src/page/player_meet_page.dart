@@ -1,4 +1,6 @@
+import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/svg.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:uno_flutter_ui2/client.dart';
 import 'package:uno_flutter_ui2/src/graphql/mutations.graphql.dart';
@@ -61,6 +63,8 @@ class PlayerMeetPage extends HookConsumerWidget {
                               ],
                             ),
                           ),
+                          child: SvgPicture.network(
+                              "https://api.dicebear.com/9.x/bottts/svg?seed=${state.otherPlayers[i].name}"),
                         ),
                         const SizedBox(
                             height:
@@ -91,6 +95,8 @@ class PlayerMeetPage extends HookConsumerWidget {
                     backgroundColor: const Color(0x0000ff4c),
                   ),
                   onPressed: () {
+                    state.audioPlayer.play(AssetSource('button_click.mp3'));
+
                     start.runMutation();
                   },
                   child: const Text(
@@ -98,6 +104,12 @@ class PlayerMeetPage extends HookConsumerWidget {
                     style: TextStyle(color: Colors.white),
                   ),
                 ),
+              ),
+              Text(
+                "1. Minimum 2 Players Required And Maximum 5 Players can play (Including You)",
+              ),
+              Text(
+                "2. All Uno game rules are same , except there are few changes 😛(which are my rules)",
               ),
             ],
           ),

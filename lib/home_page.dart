@@ -1,3 +1,4 @@
+import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
@@ -21,7 +22,7 @@ class HomePage extends HookConsumerWidget {
     // final createroomController = useTextEditingController();
     final createRoom = useState(false);
     final joinRoom = useState(true);
-
+    AudioPlayer audioPlayer = AudioPlayer();
     useQueryErrorSnackbar(createGame.result, ref);
     useQueryErrorSnackbar(joinGame.result, ref);
 
@@ -91,7 +92,7 @@ class HomePage extends HookConsumerWidget {
                 style: TextStyle(fontSize: 70),
               ),
               const SizedBox(
-                height: 60,
+                height: 30,
               ),
               Column(
                 mainAxisAlignment: MainAxisAlignment.end,
@@ -141,6 +142,8 @@ class HomePage extends HookConsumerWidget {
                           onPressed: createGame.result.isLoading
                               ? null
                               : () {
+                                  audioPlayer
+                                      .play(AssetSource('button_click.mp3'));
                                   if (nameController.text.isEmpty) {
                                     ref
                                         .read(scaffoldMessageProvider.notifier)
@@ -207,6 +210,7 @@ class HomePage extends HookConsumerWidget {
                   ),
                   ElevatedButton(
                       onPressed: () {
+                        audioPlayer.play(AssetSource('button_click.mp3'));
                         if (nameController.text.isEmpty) {
                           ref.read(scaffoldMessageProvider.notifier).state =
                               SnackBarClas(
@@ -262,6 +266,8 @@ class HomePage extends HookConsumerWidget {
                               const Text("OR"),
                               ElevatedButton(
                                 onPressed: () async {
+                                  audioPlayer
+                                      .play(AssetSource('button_click.mp3'));
                                   joinRoom.value = true;
                                   createRoom.value = false;
                                   joinroomController.text = '';
@@ -276,6 +282,8 @@ class HomePage extends HookConsumerWidget {
                           ? Container()
                           : ElevatedButton(
                               onPressed: () async {
+                                audioPlayer
+                                    .play(AssetSource('button_click.mp3'));
                                 joinRoom.value = true;
                                 createRoom.value = false;
                                 joinroomController.text = '';

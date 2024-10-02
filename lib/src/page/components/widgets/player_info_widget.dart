@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:uno_flutter_ui2/schema.graphql.dart';
 import 'package:uno_flutter_ui2/src/model/uno_colors.dart';
@@ -37,30 +38,31 @@ class PlayerInfoWidget extends HookConsumerWidget {
           child: Column(
             children: [
               Container(
-                height: 150,
-                width: 150,
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(50),
-                  color: Colors.red,
-                  boxShadow: [
-                    BoxShadow(
-                      color: Colors.black.withOpacity(0.2),
-                      spreadRadius: 5,
+                  height: 150,
+                  width: 150,
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(50),
+                    color: Colors.red,
+                    boxShadow: [
+                      BoxShadow(
+                        color: Colors.black.withOpacity(0.2),
+                        spreadRadius: 5,
 
-                      offset:
-                          const Offset(20, 20), // changes position of shadow
-                    )
-                  ],
-                  gradient: const LinearGradient(
-                    begin: Alignment.topLeft,
-                    end: Alignment.center,
-                    colors: [
-                      Color(0xFFD9D9D9),
-                      Color(0xFFED24FF),
+                        offset:
+                            const Offset(20, 20), // changes position of shadow
+                      )
                     ],
+                    gradient: const LinearGradient(
+                      begin: Alignment.topLeft,
+                      end: Alignment.center,
+                      colors: [
+                        Color(0xFFD9D9D9),
+                        Color(0xFFED24FF),
+                      ],
+                    ),
                   ),
-                ),
-              ),
+                  child: SvgPicture.network(
+                      "https://api.dicebear.com/9.x/bottts/svg?seed=$name")),
               Material(
                 color: Colors.transparent,
                 child: Text(

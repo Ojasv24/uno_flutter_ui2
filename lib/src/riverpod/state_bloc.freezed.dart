@@ -42,6 +42,7 @@ mixin _$RoomState {
   IList<NewCard> get pickedCards => throw _privateConstructorUsedError;
   bool get wildCardPlayed => throw _privateConstructorUsedError;
   bool get playPopUpAnimation => throw _privateConstructorUsedError;
+  AudioPlayer get audioPlayer => throw _privateConstructorUsedError;
 
   @JsonKey(ignore: true)
   $RoomStateCopyWith<RoomState> get copyWith =>
@@ -75,7 +76,8 @@ abstract class $RoomStateCopyWith<$Res> {
       bool isGameStarted,
       IList<NewCard> pickedCards,
       bool wildCardPlayed,
-      bool playPopUpAnimation});
+      bool playPopUpAnimation,
+      AudioPlayer audioPlayer});
 }
 
 /// @nodoc
@@ -113,6 +115,7 @@ class _$RoomStateCopyWithImpl<$Res, $Val extends RoomState>
     Object? pickedCards = null,
     Object? wildCardPlayed = null,
     Object? playPopUpAnimation = null,
+    Object? audioPlayer = null,
   }) {
     return _then(_value.copyWith(
       id: null == id
@@ -203,6 +206,10 @@ class _$RoomStateCopyWithImpl<$Res, $Val extends RoomState>
           ? _value.playPopUpAnimation
           : playPopUpAnimation // ignore: cast_nullable_to_non_nullable
               as bool,
+      audioPlayer: null == audioPlayer
+          ? _value.audioPlayer
+          : audioPlayer // ignore: cast_nullable_to_non_nullable
+              as AudioPlayer,
     ) as $Val);
   }
 }
@@ -237,7 +244,8 @@ abstract class _$$RoomStateImplCopyWith<$Res>
       bool isGameStarted,
       IList<NewCard> pickedCards,
       bool wildCardPlayed,
-      bool playPopUpAnimation});
+      bool playPopUpAnimation,
+      AudioPlayer audioPlayer});
 }
 
 /// @nodoc
@@ -273,6 +281,7 @@ class __$$RoomStateImplCopyWithImpl<$Res>
     Object? pickedCards = null,
     Object? wildCardPlayed = null,
     Object? playPopUpAnimation = null,
+    Object? audioPlayer = null,
   }) {
     return _then(_$RoomStateImpl(
       id: null == id
@@ -363,6 +372,10 @@ class __$$RoomStateImplCopyWithImpl<$Res>
           ? _value.playPopUpAnimation
           : playPopUpAnimation // ignore: cast_nullable_to_non_nullable
               as bool,
+      audioPlayer: null == audioPlayer
+          ? _value.audioPlayer
+          : audioPlayer // ignore: cast_nullable_to_non_nullable
+              as AudioPlayer,
     ));
   }
 }
@@ -392,7 +405,8 @@ class _$RoomStateImpl implements _RoomState {
       required this.isGameStarted,
       required this.pickedCards,
       required this.wildCardPlayed,
-      required this.playPopUpAnimation});
+      required this.playPopUpAnimation,
+      required this.audioPlayer});
 
   @override
   final String id;
@@ -438,10 +452,12 @@ class _$RoomStateImpl implements _RoomState {
   final bool wildCardPlayed;
   @override
   final bool playPopUpAnimation;
+  @override
+  final AudioPlayer audioPlayer;
 
   @override
   String toString() {
-    return 'RoomState(id: $id, playerName: $playerName, otherPlayers: $otherPlayers, winnerName: $winnerName, topCard: $topCard, lastColor: $lastColor, lastNumber: $lastNumber, players: $players, cards: $cards, currentPlayer: $currentPlayer, gameDirection: $gameDirection, validmoves: $validmoves, pickCount: $pickCount, requireChoose: $requireChoose, isFirstTap: $isFirstTap, cardOffset: $cardOffset, currentState: $currentState, prevState: $prevState, isGameStarted: $isGameStarted, pickedCards: $pickedCards, wildCardPlayed: $wildCardPlayed, playPopUpAnimation: $playPopUpAnimation)';
+    return 'RoomState(id: $id, playerName: $playerName, otherPlayers: $otherPlayers, winnerName: $winnerName, topCard: $topCard, lastColor: $lastColor, lastNumber: $lastNumber, players: $players, cards: $cards, currentPlayer: $currentPlayer, gameDirection: $gameDirection, validmoves: $validmoves, pickCount: $pickCount, requireChoose: $requireChoose, isFirstTap: $isFirstTap, cardOffset: $cardOffset, currentState: $currentState, prevState: $prevState, isGameStarted: $isGameStarted, pickedCards: $pickedCards, wildCardPlayed: $wildCardPlayed, playPopUpAnimation: $playPopUpAnimation, audioPlayer: $audioPlayer)';
   }
 
   @override
@@ -488,7 +504,9 @@ class _$RoomStateImpl implements _RoomState {
             (identical(other.wildCardPlayed, wildCardPlayed) ||
                 other.wildCardPlayed == wildCardPlayed) &&
             (identical(other.playPopUpAnimation, playPopUpAnimation) ||
-                other.playPopUpAnimation == playPopUpAnimation));
+                other.playPopUpAnimation == playPopUpAnimation) &&
+            (identical(other.audioPlayer, audioPlayer) ||
+                other.audioPlayer == audioPlayer));
   }
 
   @override
@@ -515,7 +533,8 @@ class _$RoomStateImpl implements _RoomState {
         isGameStarted,
         const DeepCollectionEquality().hash(pickedCards),
         wildCardPlayed,
-        playPopUpAnimation
+        playPopUpAnimation,
+        audioPlayer
       ]);
 
   @JsonKey(ignore: true)
@@ -548,7 +567,8 @@ abstract class _RoomState implements RoomState {
       required final bool isGameStarted,
       required final IList<NewCard> pickedCards,
       required final bool wildCardPlayed,
-      required final bool playPopUpAnimation}) = _$RoomStateImpl;
+      required final bool playPopUpAnimation,
+      required final AudioPlayer audioPlayer}) = _$RoomStateImpl;
 
   @override
   String get id;
@@ -594,6 +614,8 @@ abstract class _RoomState implements RoomState {
   bool get wildCardPlayed;
   @override
   bool get playPopUpAnimation;
+  @override
+  AudioPlayer get audioPlayer;
   @override
   @JsonKey(ignore: true)
   _$$RoomStateImplCopyWith<_$RoomStateImpl> get copyWith =>

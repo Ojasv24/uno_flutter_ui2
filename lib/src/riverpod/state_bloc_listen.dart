@@ -56,6 +56,16 @@ extension RoomStateBlocX on RoomStateBloc {
         // if (isMyMove) {
         //   validCardPosition(gameState.validmoves.toIList());
         // }
+
+        // check if any player has last card
+
+        for (final player in gameState.players) {
+          if (player.cardCount == 1) {
+            playlastCardSound();
+            break;
+          }
+        }
+
         state = state.copyWith(
           prevState: previous.value,
           currentState: current.value,
@@ -64,9 +74,7 @@ extension RoomStateBlocX on RoomStateBloc {
           gameDirection: gameState.gameDirection,
           pickCount: gameState.pickCount,
           validmoves: gameState.validmoves.toIList(),
-          winnerName: current.value!.winner == null
-              ? null
-              : current.value!.winner!.name,
+          winnerName: current.value!.winner?.name,
         );
         Future.microtask(() {
           validCardPosition(gameState.validmoves.toIList());
@@ -76,6 +84,16 @@ extension RoomStateBlocX on RoomStateBloc {
             (gameState.topcard.cardType == Enum$CardType.REVERSE_CARD ||
                 gameState.topcard.cardType == Enum$CardType.SKIP_CARD)) {
           playPopUpAnimation();
+          if (gameState.topcard.cardType == Enum$CardType.REVERSE_CARD) {
+            playReverseCardSound();
+          } else {
+            playSkipCardSound();
+          }
+        }
+        if (gameState.topcard != perviousState.topcard &&
+                gameState.topcard.cardType == Enum$CardType.WILD_CARD ||
+            gameState.topcard.cardType == Enum$CardType.WILD_DRAW_FOUR_CARD) {
+          playWildCardSound();
         }
       }
     });

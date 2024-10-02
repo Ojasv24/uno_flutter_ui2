@@ -110,7 +110,7 @@ class Gamepage extends HookConsumerWidget {
                                   duration: Durations.extralong2,
                                   child: const Icon(
                                       Icons.arrow_downward_rounded,
-                                      size: 200))
+                                      size: 200)),
                             ],
                           ),
                         ),
@@ -118,7 +118,7 @@ class Gamepage extends HookConsumerWidget {
                     ),
                   ),
                 ))
-            : WinnerPage()
+            : const WinnerPage()
         : const PlayerMeetPage();
   }
 }

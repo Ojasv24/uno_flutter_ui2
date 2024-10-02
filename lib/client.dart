@@ -15,8 +15,8 @@ final roomProvider = StateProvider((ref) {
 
 final clientProvider = Provider((ref) {
   final httpLink = HttpLink(
-    // 'https://myuno.azurewebsites.net/graphql',
-    'http://192.168.29.245:8000/graphql',
+    'https://uno-ekduhvh4b7h8cbfn.centralindia-01.azurewebsites.net/graphql',
+    // 'http://192.168.29.245:8000/graphql',
     // 'http://10.115.77.67:8000/graphql',
   );
 
@@ -27,8 +27,8 @@ final clientProvider = Provider((ref) {
   Link link = authLink.concat(httpLink);
 
   final wsLink = WebSocketLink(
-    // 'wss://myuno.azurewebsites.net/graphql',
-    'ws://192.168.29.245:8000/graphql',
+    'wss://uno-ekduhvh4b7h8cbfn.centralindia-01.azurewebsites.net/graphql',
+    // 'ws://192.168.29.245:8000/graphql',
     // 'ws://10.115.77.67:8000/graphql',
     config: SocketClientConfig(
       autoReconnect: true,
