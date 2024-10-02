@@ -18,7 +18,9 @@ final _privateConstructorUsedError = UnsupportedError(
 mixin _$RoomState {
   String get id => throw _privateConstructorUsedError;
   Fragment$PlayerFragment get playerName => throw _privateConstructorUsedError;
-  Fragment$PlayerFragment get winnerName => throw _privateConstructorUsedError;
+  IList<Fragment$PlayerFragment> get otherPlayers =>
+      throw _privateConstructorUsedError;
+  String? get winnerName => throw _privateConstructorUsedError;
   IList<NewCard> get topCard => throw _privateConstructorUsedError;
   String get lastColor => throw _privateConstructorUsedError;
   int get lastNumber => throw _privateConstructorUsedError;
@@ -54,7 +56,8 @@ abstract class $RoomStateCopyWith<$Res> {
   $Res call(
       {String id,
       Fragment$PlayerFragment playerName,
-      Fragment$PlayerFragment winnerName,
+      IList<Fragment$PlayerFragment> otherPlayers,
+      String? winnerName,
       IList<NewCard> topCard,
       String lastColor,
       int lastNumber,
@@ -90,7 +93,8 @@ class _$RoomStateCopyWithImpl<$Res, $Val extends RoomState>
   $Res call({
     Object? id = null,
     Object? playerName = null,
-    Object? winnerName = null,
+    Object? otherPlayers = null,
+    Object? winnerName = freezed,
     Object? topCard = null,
     Object? lastColor = null,
     Object? lastNumber = null,
@@ -119,10 +123,14 @@ class _$RoomStateCopyWithImpl<$Res, $Val extends RoomState>
           ? _value.playerName
           : playerName // ignore: cast_nullable_to_non_nullable
               as Fragment$PlayerFragment,
-      winnerName: null == winnerName
+      otherPlayers: null == otherPlayers
+          ? _value.otherPlayers
+          : otherPlayers // ignore: cast_nullable_to_non_nullable
+              as IList<Fragment$PlayerFragment>,
+      winnerName: freezed == winnerName
           ? _value.winnerName
           : winnerName // ignore: cast_nullable_to_non_nullable
-              as Fragment$PlayerFragment,
+              as String?,
       topCard: null == topCard
           ? _value.topCard
           : topCard // ignore: cast_nullable_to_non_nullable
@@ -210,7 +218,8 @@ abstract class _$$RoomStateImplCopyWith<$Res>
   $Res call(
       {String id,
       Fragment$PlayerFragment playerName,
-      Fragment$PlayerFragment winnerName,
+      IList<Fragment$PlayerFragment> otherPlayers,
+      String? winnerName,
       IList<NewCard> topCard,
       String lastColor,
       int lastNumber,
@@ -244,7 +253,8 @@ class __$$RoomStateImplCopyWithImpl<$Res>
   $Res call({
     Object? id = null,
     Object? playerName = null,
-    Object? winnerName = null,
+    Object? otherPlayers = null,
+    Object? winnerName = freezed,
     Object? topCard = null,
     Object? lastColor = null,
     Object? lastNumber = null,
@@ -273,10 +283,14 @@ class __$$RoomStateImplCopyWithImpl<$Res>
           ? _value.playerName
           : playerName // ignore: cast_nullable_to_non_nullable
               as Fragment$PlayerFragment,
-      winnerName: null == winnerName
+      otherPlayers: null == otherPlayers
+          ? _value.otherPlayers
+          : otherPlayers // ignore: cast_nullable_to_non_nullable
+              as IList<Fragment$PlayerFragment>,
+      winnerName: freezed == winnerName
           ? _value.winnerName
           : winnerName // ignore: cast_nullable_to_non_nullable
-              as Fragment$PlayerFragment,
+              as String?,
       topCard: null == topCard
           ? _value.topCard
           : topCard // ignore: cast_nullable_to_non_nullable
@@ -359,6 +373,7 @@ class _$RoomStateImpl implements _RoomState {
   _$RoomStateImpl(
       {required this.id,
       required this.playerName,
+      required this.otherPlayers,
       required this.winnerName,
       required this.topCard,
       required this.lastColor,
@@ -384,7 +399,9 @@ class _$RoomStateImpl implements _RoomState {
   @override
   final Fragment$PlayerFragment playerName;
   @override
-  final Fragment$PlayerFragment winnerName;
+  final IList<Fragment$PlayerFragment> otherPlayers;
+  @override
+  final String? winnerName;
   @override
   final IList<NewCard> topCard;
   @override
@@ -424,7 +441,7 @@ class _$RoomStateImpl implements _RoomState {
 
   @override
   String toString() {
-    return 'RoomState(id: $id, playerName: $playerName, winnerName: $winnerName, topCard: $topCard, lastColor: $lastColor, lastNumber: $lastNumber, players: $players, cards: $cards, currentPlayer: $currentPlayer, gameDirection: $gameDirection, validmoves: $validmoves, pickCount: $pickCount, requireChoose: $requireChoose, isFirstTap: $isFirstTap, cardOffset: $cardOffset, currentState: $currentState, prevState: $prevState, isGameStarted: $isGameStarted, pickedCards: $pickedCards, wildCardPlayed: $wildCardPlayed, playPopUpAnimation: $playPopUpAnimation)';
+    return 'RoomState(id: $id, playerName: $playerName, otherPlayers: $otherPlayers, winnerName: $winnerName, topCard: $topCard, lastColor: $lastColor, lastNumber: $lastNumber, players: $players, cards: $cards, currentPlayer: $currentPlayer, gameDirection: $gameDirection, validmoves: $validmoves, pickCount: $pickCount, requireChoose: $requireChoose, isFirstTap: $isFirstTap, cardOffset: $cardOffset, currentState: $currentState, prevState: $prevState, isGameStarted: $isGameStarted, pickedCards: $pickedCards, wildCardPlayed: $wildCardPlayed, playPopUpAnimation: $playPopUpAnimation)';
   }
 
   @override
@@ -435,6 +452,8 @@ class _$RoomStateImpl implements _RoomState {
             (identical(other.id, id) || other.id == id) &&
             (identical(other.playerName, playerName) ||
                 other.playerName == playerName) &&
+            const DeepCollectionEquality()
+                .equals(other.otherPlayers, otherPlayers) &&
             (identical(other.winnerName, winnerName) ||
                 other.winnerName == winnerName) &&
             const DeepCollectionEquality().equals(other.topCard, topCard) &&
@@ -477,6 +496,7 @@ class _$RoomStateImpl implements _RoomState {
         runtimeType,
         id,
         playerName,
+        const DeepCollectionEquality().hash(otherPlayers),
         winnerName,
         const DeepCollectionEquality().hash(topCard),
         lastColor,
@@ -509,7 +529,8 @@ abstract class _RoomState implements RoomState {
   factory _RoomState(
       {required final String id,
       required final Fragment$PlayerFragment playerName,
-      required final Fragment$PlayerFragment winnerName,
+      required final IList<Fragment$PlayerFragment> otherPlayers,
+      required final String? winnerName,
       required final IList<NewCard> topCard,
       required final String lastColor,
       required final int lastNumber,
@@ -534,7 +555,9 @@ abstract class _RoomState implements RoomState {
   @override
   Fragment$PlayerFragment get playerName;
   @override
-  Fragment$PlayerFragment get winnerName;
+  IList<Fragment$PlayerFragment> get otherPlayers;
+  @override
+  String? get winnerName;
   @override
   IList<NewCard> get topCard;
   @override

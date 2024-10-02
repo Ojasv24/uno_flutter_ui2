@@ -33,7 +33,8 @@ class ShiftCardWidget extends HookConsumerWidget {
                         ),
                       )),
                   onTap: () {
-                    stateNotifier.shiftRightCards();
+                    stateNotifier.shiftLeftCards();
+
                     stateNotifier.validCardPosition(state.validmoves);
                   },
                 ))),
@@ -52,7 +53,7 @@ class ShiftCardWidget extends HookConsumerWidget {
                         height: 80,
                       )),
                   onTap: () {
-                    stateNotifier.shiftLeftCards();
+                    stateNotifier.shiftRightCards();
                     stateNotifier.validCardPosition(state.validmoves);
                   },
                 ))),

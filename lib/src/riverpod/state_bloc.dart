@@ -31,28 +31,30 @@ Stream<Subscription$ListenState$roomState> listenState(
 
 @freezed
 class RoomState with _$RoomState {
-  factory RoomState(
-      {required String id,
-      required Fragment$PlayerFragment playerName,
-      required Fragment$PlayerFragment winnerName,
-      required IList<NewCard> topCard,
-      required String lastColor,
-      required int lastNumber,
-      required IList<NewPlayer> players,
-      required IList<NewCard> cards,
-      required String currentPlayer,
-      required Enum$Direction gameDirection,
-      required IList<Fragment$CardFragmnet> validmoves,
-      required int pickCount,
-      required bool requireChoose,
-      required bool isFirstTap,
-      required int cardOffset,
-      required Subscription$ListenState$roomState? currentState,
-      required Subscription$ListenState$roomState? prevState,
-      required bool isGameStarted,
-      required IList<NewCard> pickedCards,
-      required bool wildCardPlayed,
-      required bool playPopUpAnimation}) = _RoomState;
+  factory RoomState({
+    required String id,
+    required Fragment$PlayerFragment playerName,
+    required IList<Fragment$PlayerFragment> otherPlayers,
+    required String? winnerName,
+    required IList<NewCard> topCard,
+    required String lastColor,
+    required int lastNumber,
+    required IList<NewPlayer> players,
+    required IList<NewCard> cards,
+    required String currentPlayer,
+    required Enum$Direction gameDirection,
+    required IList<Fragment$CardFragmnet> validmoves,
+    required int pickCount,
+    required bool requireChoose,
+    required bool isFirstTap,
+    required int cardOffset,
+    required Subscription$ListenState$roomState? currentState,
+    required Subscription$ListenState$roomState? prevState,
+    required bool isGameStarted,
+    required IList<NewCard> pickedCards,
+    required bool wildCardPlayed,
+    required bool playPopUpAnimation,
+  }) = _RoomState;
 }
 
 @riverpod
@@ -67,10 +69,7 @@ class RoomStateBloc extends _$RoomStateBloc {
         name: '',
         cardCount: 0,
       ),
-      winnerName: Fragment$PlayerFragment(
-        cardCount: 0,
-        name: '',
-      ),
+      winnerName: "OJASV",
       topCard: <NewCard>[].lock,
       lastColor: '',
       lastNumber: 0,
@@ -89,6 +88,7 @@ class RoomStateBloc extends _$RoomStateBloc {
       pickedCards: <NewCard>[].lock,
       wildCardPlayed: false,
       playPopUpAnimation: false,
+      otherPlayers: <Fragment$PlayerFragment>[].lock,
     );
   }
 
@@ -404,6 +404,20 @@ class RoomStateBloc extends _$RoomStateBloc {
     return true;
   }
 
+  bool myTurnINPrevious() {
+    final prevState = state.prevState;
+
+    if (prevState == null) {
+      return false;
+    }
+
+    final currentPlayer = getWhichPlayerTurnName(prevState.state!);
+    if (!getIsMyMove(currentPlayer)) {
+      return false;
+    }
+    return true;
+  }
+
   bool myTurnForOtherPlayers(NewPlayer player) {
     final currentState = state.currentState;
 
@@ -685,5 +699,35 @@ class RoomStateBloc extends _$RoomStateBloc {
     Future.delayed(const Duration(seconds: 1), () {
       state = state.copyWith(playPopUpAnimation: false);
     });
+  }
+
+  void clearState() {
+    state = state.copyWith(
+      id: '',
+      playerName: Fragment$PlayerFragment(
+        name: '',
+        cardCount: 0,
+      ),
+      winnerName: null,
+      topCard: <NewCard>[].lock,
+      lastColor: '',
+      lastNumber: 0,
+      players: <NewPlayer>[].lock,
+      cards: <NewCard>[].lock,
+      currentPlayer: '1',
+      gameDirection: Enum$Direction.$unknown,
+      validmoves: <Fragment$CardFragmnet>[].lock,
+      pickCount: 0,
+      requireChoose: false,
+      isFirstTap: false,
+      cardOffset: 0,
+      currentState: null,
+      prevState: null,
+      isGameStarted: false,
+      pickedCards: <NewCard>[].lock,
+      wildCardPlayed: false,
+      playPopUpAnimation: false,
+      otherPlayers: <Fragment$PlayerFragment>[].lock,
+    );
   }
 }

@@ -15,12 +15,19 @@ extension RoomStateBlocX on RoomStateBloc {
   void noob() {
     ref.listen(listenStateProvider, (previous, current) {
       if (previous != null && current.value != null && !state.isGameStarted) {
-        if (current.value!.state!.cards.isNotEmpty) {
+        if (current.value != null) {
+          state =
+              state.copyWith(otherPlayers: current.value!.players.toIList());
+        }
+
+        if (current.value!.state != null &&
+            current.value!.state!.cards.isNotEmpty) {
           startGame(current.value!);
           state = state.copyWith(
-              prevState: null,
-              currentState: current.value,
-              isGameStarted: true);
+            prevState: null,
+            currentState: current.value,
+            isGameStarted: true,
+          );
         }
       } else if (state.isGameStarted) {
         final gameState = current.value!.state!;
@@ -57,10 +64,13 @@ extension RoomStateBlocX on RoomStateBloc {
           gameDirection: gameState.gameDirection,
           pickCount: gameState.pickCount,
           validmoves: gameState.validmoves.toIList(),
+          winnerName: current.value!.winner == null
+              ? null
+              : current.value!.winner!.name,
         );
         Future.microtask(() {
-          print(gameState.validmoves.toIList());
           validCardPosition(gameState.validmoves.toIList());
+          if (gameState.validmoves.isEmpty && isMyMove) {}
         });
         if (gameState.topcard != perviousState.topcard &&
             (gameState.topcard.cardType == Enum$CardType.REVERSE_CARD ||

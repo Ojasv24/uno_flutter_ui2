@@ -18,8 +18,9 @@ class HomePage extends HookConsumerWidget {
 
     final nameController = useTextEditingController();
     final joinroomController = useTextEditingController();
-    final createroomController = useTextEditingController();
+    // final createroomController = useTextEditingController();
     final createRoom = useState(false);
+    final joinRoom = useState(true);
 
     useQueryErrorSnackbar(createGame.result, ref);
     useQueryErrorSnackbar(joinGame.result, ref);
@@ -41,8 +42,9 @@ class HomePage extends HookConsumerWidget {
     useAsyncEffect(() {
       if (createGame.result.parsedData != null) {
         final roomId = createGame.result.parsedData!.createRoom.id;
-        createroomController.text = roomId;
+        joinroomController.text = roomId;
         createRoom.value = true;
+        joinRoom.value = false;
       }
       return Future.value();
     }, [createGame.result.parsedData]);
@@ -72,125 +74,219 @@ class HomePage extends HookConsumerWidget {
       },
     );
 
-    return Scaffold(
-      appBar: AppBar(title: const Text('OUNO')),
-      body: Padding(
-        padding: const EdgeInsets.all(8.0),
-        child: Column(
-          children: [
-            TextField(
-                controller: nameController,
-                decoration: const InputDecoration(
-                  hintText: "Name",
-                  border: OutlineInputBorder(),
-                )),
-            const SizedBox(
-              height: 20,
-            ),
-            Column(
-              children: [
-                Padding(
-                  padding: const EdgeInsets.all(8.0),
-                  child: Row(
-                    children: [
-                      Expanded(
-                          child: TextField(
-                        decoration: const InputDecoration(
-                          hintText: "Room Id",
+    return Container(
+      decoration: const BoxDecoration(
+          image: DecorationImage(
+        fit: BoxFit.fill,
+        image: AssetImage('assets/bg.jpg'),
+      )),
+      child: Scaffold(
+        backgroundColor: Colors.transparent,
+        body: Center(
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.start,
+            children: [
+              const Text(
+                "OUNO",
+                style: TextStyle(fontSize: 70),
+              ),
+              const SizedBox(
+                height: 60,
+              ),
+              Column(
+                mainAxisAlignment: MainAxisAlignment.end,
+                children: [
+                  ConstrainedBox(
+                      constraints:
+                          const BoxConstraints(maxHeight: 200, maxWidth: 300),
+                      child: TextField(
+                        textAlign: TextAlign.center,
+                        controller: nameController,
+                        maxLength: 6,
+                        cursorColor: Colors.white,
+                        decoration: InputDecoration(
+                          counterText: "",
+                          fillColor: const Color(0xFF4C0D78),
+                          filled: true,
+                          hintText: "Your Name",
+                          border: OutlineInputBorder(
+                            borderRadius: BorderRadius.circular(30),
+                          ),
+                          enabledBorder: OutlineInputBorder(
+                            borderRadius: BorderRadius.circular(30),
+                            borderSide: const BorderSide(
+                                width: 4,
+                                color: Colors
+                                    .black), // Border color when not focused
+                          ),
+                          focusedBorder: OutlineInputBorder(
+                            borderRadius: BorderRadius.circular(30),
+                            borderSide: const BorderSide(
+                                width: 4,
+                                color:
+                                    Colors.black), // Border color when focused
+                          ),
                         ),
-                        controller: joinroomController,
                       )),
-                      const SizedBox(
-                        width: 20,
-                      ),
-                      ElevatedButton(
-                          onPressed: () {
-                            FocusManager.instance.primaryFocus?.unfocus();
-                            if (_joinGame(ref, joinGame, nameController.text,
-                                joinroomController.text)) {
-                              Navigator.push(
-                                context,
-                                MaterialPageRoute(
-                                    builder: (context) => const Gamepage()),
-                              );
-                            }
-                          },
-                          child: const Text('Join Room')),
-                    ],
-                  ),
-                ),
-                Padding(
-                  padding: const EdgeInsets.all(8.0),
-                  child: Column(
+                  joinRoom.value
+                      ? const SizedBox(
+                          height: 20,
+                        )
+                      : Container(),
+                  Column(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      const Text(
-                        'OR',
-                        style: TextStyle(
-                            fontWeight: FontWeight.bold, fontSize: 20),
-                      ),
-                      if (createRoom.value)
-                        Align(
-                          alignment: Alignment.topRight,
-                          child: IconButton(
-                              onPressed: () {
-                                createRoom.value = false;
-                              },
-                              icon: const Icon(Icons.logout_rounded)),
-                        ),
-                      if (!createRoom.value)
+                      if (joinRoom.value)
                         ElevatedButton(
                           onPressed: createGame.result.isLoading
                               ? null
-                              : () => createGame.runMutation(),
-                          child: const Text('Create Room'),
-                        )
-                      else
-                        Row(
-                          children: [
-                            Expanded(
-                              child: TextField(
-                                readOnly: true,
-                                controller: createroomController,
-                              ),
-                            ),
-                            const SizedBox(
-                              width: 20,
-                            ),
-                            ElevatedButton(
-                              onPressed: () async {
-                                await Clipboard.setData(ClipboardData(
-                                    text: createroomController.text));
-                              },
-                              child: const Text('Copy'),
-                            ),
-                            const SizedBox(
-                              width: 20,
-                            ),
-                            ElevatedButton(
-                                onPressed: () {
-                                  FocusManager.instance.primaryFocus?.unfocus();
-                                  if (_joinGame(
-                                      ref,
-                                      joinGame,
-                                      nameController.text,
-                                      createroomController.text)) {
-                                    Navigator.push(
-                                      context,
-                                      MaterialPageRoute(
-                                          builder: (context) =>
-                                              const Gamepage()),
+                              : () {
+                                  if (nameController.text.isEmpty) {
+                                    ref
+                                        .read(scaffoldMessageProvider.notifier)
+                                        .state = SnackBarClas(
+                                      type: SnackBarType.error,
+                                      message: 'Player name cannot be empty.',
                                     );
+                                  } else if (nameController.text.length > 6) {
+                                    ref
+                                        .read(scaffoldMessageProvider.notifier)
+                                        .state = SnackBarClas(
+                                      type: SnackBarType.error,
+                                      message:
+                                          'Player name cannot be greater than 6.',
+                                    );
+                                  } else {
+                                    createGame.runMutation();
                                   }
                                 },
-                                child: const Text('Play')),
-                          ],
+                          child: const Text(
+                            'Create Room',
+                            style: TextStyle(color: Colors.white),
+                          ),
+                        ),
+                      if (!joinRoom.value)
+                        ConstrainedBox(
+                          constraints: const BoxConstraints(
+                            maxWidth: 200,
+                          ),
+                          child: Column(
+                            mainAxisAlignment: MainAxisAlignment.start,
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              TextField(
+                                readOnly: createRoom.value,
+                                controller: joinroomController,
+                                textAlign: TextAlign.center,
+                                cursorColor: Colors.white,
+                                maxLength: 4,
+                                decoration: const InputDecoration(
+                                  border: InputBorder.none,
+                                  counterText: "",
+                                  contentPadding: EdgeInsets.zero,
+                                  hintText: "Enter Room Id",
+                                ),
+                              ),
+                              Transform.translate(
+                                offset: const Offset(0, -8),
+                                child: Container(
+                                  height: 2,
+                                  decoration: BoxDecoration(
+                                    color: Colors.white,
+                                    borderRadius: BorderRadius.circular(30),
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
                         ),
                     ],
                   ),
-                ),
-              ],
-            )
-          ],
+                  const SizedBox(
+                    height: 10,
+                  ),
+                  ElevatedButton(
+                      onPressed: () {
+                        if (nameController.text.isEmpty) {
+                          ref.read(scaffoldMessageProvider.notifier).state =
+                              SnackBarClas(
+                            type: SnackBarType.error,
+                            message: 'Player name cannot be empty.',
+                          );
+                        } else if (nameController.text.length > 6) {
+                          ref.read(scaffoldMessageProvider.notifier).state =
+                              SnackBarClas(
+                            type: SnackBarType.error,
+                            message: 'Player name cannot be greater than 6.',
+                          );
+                        } else {
+                          FocusManager.instance.primaryFocus?.unfocus();
+                          if (!joinRoom.value &&
+                              _joinGame(ref, joinGame, nameController.text,
+                                  joinroomController.text) &&
+                              !joinRoom.value) {
+                            Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                  builder: (context) => const Gamepage()),
+                            );
+                          }
+                          if (joinRoom.value) {
+                            joinRoom.value = false;
+                          }
+                        }
+                      },
+                      child: Text(
+                        joinRoom.value
+                            ? 'Join Room'
+                            : '           Play            ',
+                        style: const TextStyle(color: Colors.white),
+                      )),
+                  const SizedBox(
+                    height: 10,
+                  ),
+                  createRoom.value
+                      ? SizedBox(
+                          width: 250,
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                            children: [
+                              ElevatedButton(
+                                onPressed: () async {
+                                  await Clipboard.setData(ClipboardData(
+                                      text: joinroomController.text));
+                                },
+                                child: const Text('Copy',
+                                    style: TextStyle(color: Colors.white)),
+                              ),
+                              const Text("OR"),
+                              ElevatedButton(
+                                onPressed: () async {
+                                  joinRoom.value = true;
+                                  createRoom.value = false;
+                                  joinroomController.text = '';
+                                },
+                                child: const Text('Back',
+                                    style: TextStyle(color: Colors.white)),
+                              ),
+                            ],
+                          ),
+                        )
+                      : joinRoom.value
+                          ? Container()
+                          : ElevatedButton(
+                              onPressed: () async {
+                                joinRoom.value = true;
+                                createRoom.value = false;
+                                joinroomController.text = '';
+                              },
+                              child: const Text('Back',
+                                  style: TextStyle(color: Colors.white)),
+                            ),
+                ],
+              )
+            ],
+          ),
         ),
       ),
     );
@@ -199,10 +295,14 @@ class HomePage extends HookConsumerWidget {
 
 bool _joinGame(WidgetRef ref, Mutation$JoinGame$HookResult joinGame,
     String name, String roomId) {
-  if (ref.read(nameProvider) == name && ref.read(roomProvider) == roomId) {
+  if (name != '' &&
+      roomId != '' &&
+      ref.read(nameProvider) == name &&
+      ref.read(roomProvider) == roomId) {
     return true;
   }
   ref.read(roomProvider.notifier).state = roomId;
   joinGame.runMutation(Variables$Mutation$JoinGame(name: name, roomID: roomId));
+
   return false;
 }
