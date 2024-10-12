@@ -1,5 +1,6 @@
 import 'package:flutter/foundation.dart';
 import 'package:graphql/client.dart';
+import 'package:graphql/src/utilities/platform.dart';
 import 'package:graphql_flutter/graphql_flutter.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
@@ -15,7 +16,7 @@ final roomProvider = StateProvider((ref) {
 
 final clientProvider = Provider((ref) {
   final httpLink = HttpLink(
-    'https://uno-ekduhvh4b7h8cbfn.centralindia-01.azurewebsites.net/graphql',
+    'https://ojasvuno-gdchg8f6gkdyfdce.centralindia-01.azurewebsites.net/graphql',
     // 'http://192.168.29.245:8000/graphql',
     // 'http://10.115.77.67:8000/graphql',
   );
@@ -27,7 +28,7 @@ final clientProvider = Provider((ref) {
   Link link = authLink.concat(httpLink);
 
   final wsLink = WebSocketLink(
-    'wss://uno-ekduhvh4b7h8cbfn.centralindia-01.azurewebsites.net/graphql',
+    'wss://ojasvuno-gdchg8f6gkdyfdce.centralindia-01.azurewebsites.net/graphql',
     // 'ws://192.168.29.245:8000/graphql',
     // 'ws://10.115.77.67:8000/graphql',
     config: SocketClientConfig(
@@ -40,7 +41,12 @@ final clientProvider = Provider((ref) {
         // };
         return {"Authorization": ref.watch(tokenProvider)};
       },
+      // connectFn: (uri, protocols) {
+      //   var channel = defaultConnectPlatform(uri, null);
+      //   return channel;
+      // },
     ),
+    // subProtocol: GraphQLProtocol.graphqlTransportWs,
   );
 
   link = Link.split((request) {

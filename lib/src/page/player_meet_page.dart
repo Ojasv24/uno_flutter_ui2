@@ -29,7 +29,7 @@ class PlayerMeetPage extends HookConsumerWidget {
                 style: TextStyle(fontSize: 70),
               ),
               const SizedBox(
-                height: 60,
+                height: 30,
               ),
               Row(
                 mainAxisAlignment: MainAxisAlignment.center,

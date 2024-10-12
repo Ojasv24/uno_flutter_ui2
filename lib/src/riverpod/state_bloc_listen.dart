@@ -21,7 +21,9 @@ extension RoomStateBlocX on RoomStateBloc {
         }
 
         if (current.value!.state != null &&
-            current.value!.state!.cards.isNotEmpty) {
+                current.value!.state!.cards.isNotEmpty ||
+            (previous!.value!.winner != null &&
+                current.value!.winner == null)) {
           startGame(current.value!);
           state = state.copyWith(
             prevState: null,
