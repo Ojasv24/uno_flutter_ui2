@@ -16,7 +16,7 @@ final roomProvider = StateProvider((ref) {
 
 final clientProvider = Provider((ref) {
   final httpLink = HttpLink(
-    'https://ojasvuno-gdchg8f6gkdyfdce.centralindia-01.azurewebsites.net/graphql',
+    'https://uno.rathore.uk/graphql',
     // 'http://192.168.29.245:8000/graphql',
     // 'http://10.115.77.67:8000/graphql',
   );
@@ -28,17 +28,13 @@ final clientProvider = Provider((ref) {
   Link link = authLink.concat(httpLink);
 
   final wsLink = WebSocketLink(
-    'wss://ojasvuno-gdchg8f6gkdyfdce.centralindia-01.azurewebsites.net/graphql',
+    'wss://uno.rathore.uk/graphql',
     // 'ws://192.168.29.245:8000/graphql',
     // 'ws://10.115.77.67:8000/graphql',
     config: SocketClientConfig(
       autoReconnect: true,
       inactivityTimeout: const Duration(hours: 1),
       initialPayload: () async {
-        // return {
-        //   "Authorization":
-        //       "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJyb29tSWQiOiI4N2QxIiwidXNlcklkIjoiUGxheWVyIDEifQ.bW4IKRWctNknbqmyHVxo0Zti9U6RXhSc2f2f7VsJkhs"
-        // };
         return {"Authorization": ref.watch(tokenProvider)};
       },
       // connectFn: (uri, protocols) {
