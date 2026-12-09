@@ -18,7 +18,6 @@ import 'package:uno_flutter_ui2/src/page/winner_page.dart';
 import 'package:uno_flutter_ui2/src/riverpod/constants/color_constants.dart';
 import 'package:uno_flutter_ui2/src/riverpod/constants/screen_constants.dart';
 import 'package:uno_flutter_ui2/src/riverpod/state_bloc.dart';
-import 'package:uno_flutter_ui2/src/riverpod/state_bloc_listen.dart';
 
 import 'components/pick_cards.dart';
 

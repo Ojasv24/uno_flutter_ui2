@@ -16,14 +16,7 @@ List<Widget> showOtherPlayer(WidgetRef ref, NewPlayer player) {
       left: player.whiteBoxSize.left,
       width: player.whiteBoxSize.width,
       height: player.whiteBoxSize.height,
-      color: stateNotifier.myTurnForOtherPlayers(player)
-          ? whiteBoardYellowColor
-          : whiteBoardWhiteColor,
-    ),
-    Positioned(
-      top: player.whiteBoxSize.top,
-      left: player.whiteBoxSize.left,
-      child: Text(state.currentPlayer),
+      color: whiteBoardWhiteColor,
     ),
     PlayerInfoWidget(
       topForBox: player.playerInfoTab.topForBox,
@@ -52,6 +45,9 @@ List<Widget> showOtherPlayer(WidgetRef ref, NewPlayer player) {
               return BackCardModel(
                 height: constraints.maxHeight,
                 width: constraints.maxWidth,
+                color: !stateNotifier.myTurnForOtherPlayers(player)
+                    ? blackCardsColor
+                    : blackCardsYellowColor,
               );
             },
           ),

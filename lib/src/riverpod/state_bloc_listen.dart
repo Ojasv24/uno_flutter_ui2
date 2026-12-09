@@ -16,14 +16,15 @@ extension RoomStateBlocX on RoomStateBloc {
     ref.listen(listenStateProvider, (previous, current) {
       if (previous != null && current.value != null && !state.isGameStarted) {
         if (current.value != null) {
-          state =
-              state.copyWith(otherPlayers: current.value!.players.toIList());
+          state = state.copyWith(
+            otherPlayers: current.value!.players.toIList(),
+            id: current.value!.id,
+          );
         }
 
         if (current.value!.state != null &&
                 current.value!.state!.cards.isNotEmpty ||
-            (previous!.value!.winner != null &&
-                current.value!.winner == null)) {
+            (previous.value!.winner != null && current.value!.winner == null)) {
           startGame(current.value!);
           state = state.copyWith(
             prevState: null,
@@ -69,15 +70,16 @@ extension RoomStateBlocX on RoomStateBloc {
         }
 
         state = state.copyWith(
-          prevState: previous.value,
-          currentState: current.value,
-          currentPlayer: gameState.currentPlayer,
-          requireChoose: gameState.requireChoose,
-          gameDirection: gameState.gameDirection,
-          pickCount: gameState.pickCount,
-          validmoves: gameState.validmoves.toIList(),
-          winnerName: current.value!.winner?.name,
-        );
+            id: current.value!.id,
+            prevState: previous.value,
+            currentState: current.value,
+            currentPlayer: gameState.currentPlayer,
+            requireChoose: gameState.requireChoose,
+            gameDirection: gameState.gameDirection,
+            pickCount: gameState.pickCount,
+            validmoves: gameState.validmoves.toIList(),
+            winnerName: current.value!.winner?.name,
+            isGameStarted: current.value!.winner == null ? true : false);
         Future.microtask(() {
           validCardPosition(gameState.validmoves.toIList());
           if (gameState.validmoves.isEmpty && isMyMove) {}

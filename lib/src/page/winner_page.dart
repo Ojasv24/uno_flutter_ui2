@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/svg.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:uno_flutter_ui2/client.dart';
 import 'package:uno_flutter_ui2/src/graphql/mutations.graphql.dart';
@@ -61,6 +62,8 @@ class WinnerPage extends HookConsumerWidget {
                           ],
                         ),
                       ),
+                      child: SvgPicture.network(
+                          "https://api.dicebear.com/9.x/bottts/svg?seed=${state.winnerName}"),
                     ),
                     const SizedBox(
                         height:
@@ -86,7 +89,7 @@ class WinnerPage extends HookConsumerWidget {
                     backgroundColor: const Color(0x0000ff4c),
                   ),
                   onPressed: () {
-                    stateNotifier.clearState();
+                    // stateNotifier.clearState();
                     restart.runMutation();
                   },
                   child: const Text(

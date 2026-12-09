@@ -1,5 +1,6 @@
 import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:uno_flutter_ui2/client.dart';
@@ -24,9 +25,29 @@ class PlayerMeetPage extends HookConsumerWidget {
           child: Column(
             mainAxisAlignment: MainAxisAlignment.start,
             children: [
-              const Text(
-                "OUNO",
-                style: TextStyle(fontSize: 70),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Padding(
+                    padding: const EdgeInsets.all(8.0),
+                    child: ElevatedButton(
+                      onPressed: () async {
+                        print(state.id);
+                        await Clipboard.setData(
+                            ClipboardData(text: state.id.toString()));
+                      },
+                      child: const Text('Copy Room ID',
+                          style: TextStyle(color: Colors.white)),
+                    ),
+                  ),
+                  const Text(
+                    "OUNO",
+                    style: TextStyle(fontSize: 70),
+                  ),
+                  SizedBox(
+                    width: 100,
+                  )
+                ],
               ),
               const SizedBox(
                 height: 30,
